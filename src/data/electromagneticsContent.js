@@ -123,7 +123,7 @@ export const ELECTROMAGNETICS_CONTENT = {
         },
       ],
       modelAnswer:
-        '誘導電流が発生するためには、電荷に作用する力 $\\boldsymbol{F} = q(\\boldsymbol{E} + \\boldsymbol{v} \\times \\boldsymbol{B})$ が働く必要がある。本回路では、(1) 磁場 $\\boldsymbol{B}$ は時間変化しないため $\\text{rot}\\,\\boldsymbol{E} = -\\partial\\boldsymbol{B}/\\partial t = \\boldsymbol{0}$ となり誘導電場は生じない。また、(2) スイッチを順に切り替えているだけであり、導線自体は磁場中を物理的に運動していない（$\\boldsymbol{v} = \\boldsymbol{0}$）ため、導線内の電荷にローレンツ力 $q(\\boldsymbol{v} \\times \\boldsymbol{B})$ も働かない。見かけ上は閉回路が囲む磁束が変化しているように見えるが、同一導体が磁束を横切っているわけではないため、誘導起電力も誘導電流も一切発生しない。',
+        '電荷を動かす力は $\\boldsymbol{F} = q(\\boldsymbol{E} + \\boldsymbol{v} \\times \\boldsymbol{B})$ である。本回路では、(1) 磁場が時間変化しないため $\\text{rot}\\,\\boldsymbol{E} = -\\partial\\boldsymbol{B}/\\partial t = \\boldsymbol{0}$ で誘導電場が生じず、(2) スイッチ切替のみで導線自体は運動していないため $\\boldsymbol{v} = \\boldsymbol{0}$ でローレンツ力も働かない。よって $\\boldsymbol{F} = \\boldsymbol{0}$ となり誘導電流は発生しない。',
     },
     {
       id: 'homopolar-induction',
@@ -179,7 +179,7 @@ export const ELECTROMAGNETICS_CONTENT = {
         },
       ],
       modelAnswer:
-        '単極誘導は磁場の時間変化（$-d\\Phi/dt$）ではなく、磁場中を運動する導体内の電荷に働くローレンツ力 $\\boldsymbol{F} = q(\\boldsymbol{E} + \\boldsymbol{v} \\times \\boldsymbol{B})$ によって説明される現象である。磁石が静止し円盤のみが回転する場合、円盤内の電荷に半径方向のローレンツ力 $q(\\boldsymbol{v}\\times\\boldsymbol{B})$ が働くため、静止した外部導線を通じて誘導電流が流れる。一方、円盤を静止させて軸対称な磁石だけを回転させた場合は、磁場の時間変化（$\\partial\\boldsymbol{B}/\\partial t = \\boldsymbol{0}$）も円盤内電荷の運動（$\\boldsymbol{v}=\\boldsymbol{0}$）も存在せず $\\boldsymbol{F}=\\boldsymbol{0}$ となるため誘導電流は発生しない。また、外部回路ごと円盤と一緒に回転させた場合も、円盤と外部導線の起電力が互いに打ち消し合い（$\\oint (\\boldsymbol{v}\\times\\boldsymbol{B})\\cdot d\\boldsymbol{l} = 0$）電流は流れない。',
+        '単極誘導は $-d\\Phi/dt$ ではなくローレンツ力 $\\boldsymbol{F} = q(\\boldsymbol{E} + \\boldsymbol{v} \\times \\boldsymbol{B})$ で説明する。円盤のみ回転すると円盤内の電荷に $q(\\boldsymbol{v}\\times\\boldsymbol{B})$ が働き電流が流れる。一方、円盤静止・磁石のみ回転時は $\\partial\\boldsymbol{B}/\\partial t = \\boldsymbol{0}$ かつ $\\boldsymbol{v} = \\boldsymbol{0}$ で $\\boldsymbol{F} = \\boldsymbol{0}$ となり、外部回路ごと一体回転時も起電力が打ち消し合うため誘導電流は発生しない。',
     },
   ],
 
