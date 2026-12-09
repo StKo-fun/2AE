@@ -1,0 +1,192 @@
+<!DOCTYPE html>
+<html lang="ja">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Lumina Notes — 授業解説・補足アーカイブ</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=Noto+Sans+JP:wght@300;400;500;700&display=swap"
+      rel="stylesheet"
+    />
+    <script type="module" crossorigin src="/assets/index-DiFSD4g1.js"></script>
+    <link rel="stylesheet" crossorigin href="/assets/index-BNp0IvKN.css">
+  </head>
+  <body class="intro-active">
+    <!-- Fullscreen 3D Particle Canvas -->
+    <canvas id="whale-canvas" aria-label="3D Particle Whale Effect"></canvas>
+
+    <!-- Subtle Intro HUD (visible during opening effect) -->
+    <div id="intro-hud" class="intro-hud">
+      <div class="phase-indicator">
+        <span class="phase-dot"></span>
+        <span id="phase-label">PARTICLES SCATTERED</span>
+      </div>
+      <button id="skip-btn" class="ghost-pill interactive-ui" type="button">
+        Skip Intro
+      </button>
+    </div>
+
+    <!-- Main Site Navigation (fades in after whale forms) -->
+    <header id="site-header" class="site-header interactive-ui">
+      <a href="#top" class="brand">
+        <span class="brand-mark"></span>
+        <span class="brand-name">Lumina Notes</span>
+      </a>
+      <nav class="site-nav">
+        <a href="#lectures">授業解説</a>
+        <a href="#supplements">補足ノート</a>
+        <a href="#glossary">重要用語</a>
+        <button id="replay-btn" class="replay-btn" type="button" title="オープニングエフェクトを再生">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M3 12a9 9 0 1 0 3-6.7L3 8" />
+            <path d="M3 3v5h5" />
+          </svg>
+          <span>演出を再生</span>
+        </button>
+      </nav>
+    </header>
+
+    <!-- Hero Section over the Swimming 3D Whale -->
+    <main id="top" class="site-content">
+      <section class="hero-section">
+        <div class="hero-bottom">
+          <div class="hero-copy">
+            <p class="hero-eyebrow">LECTURE EXPLANATION &amp; SUPPLEMENT</p>
+            <h1 class="hero-title">
+              授業の要点と、<br />
+              その先にある深い理解へ。
+            </h1>
+            <p class="hero-desc">
+              講義で扱った内容をわかりやすく整理し、授業時間だけでは触れきれなかった背景知識・具体例・図解を補足する学習アーカイブです。
+            </p>
+            <div class="hero-actions interactive-ui">
+              <a href="#lectures" class="primary-btn">授業ノートを見る</a>
+              <button id="hero-replay-btn" class="secondary-btn" type="button">
+                粒子エフェクトをもう一度見る
+              </button>
+            </div>
+          </div>
+
+          <div class="hero-hints">
+            <span class="hint-chip">ドラッグで3Dクジラを回転</span>
+            <a href="#lectures" class="scroll-cue interactive-ui" aria-label="下へスクロール">
+              <span>SCROLL</span>
+              <span class="scroll-line"></span>
+            </a>
+          </div>
+        </div>
+      </section>
+
+      <!-- Lectures & Supplements Section -->
+      <section id="lectures" class="content-section">
+        <div class="section-container">
+          <div class="section-header">
+            <div>
+              <p class="section-kicker">LECTURE ARCHIVE</p>
+              <h2 class="section-title">授業内容の解説・補足</h2>
+            </div>
+            <div class="filter-bar interactive-ui" role="tablist" aria-label="カテゴリ絞り込み">
+              <button class="filter-chip active" data-filter="all" type="button">すべて</button>
+              <button class="filter-chip" data-filter="explanation" type="button">本編解説</button>
+              <button class="filter-chip" data-filter="supplement" type="button">発展・補足</button>
+              <button class="filter-chip" data-filter="review" type="button">復習ポイント</button>
+            </div>
+          </div>
+
+          <div class="notes-grid interactive-ui" id="notes-grid">
+            <!-- Sample structured lecture cards (ready to be replaced with actual class content) -->
+            <article class="note-card" data-category="explanation">
+              <div class="note-meta">
+                <span class="note-badge">第1回・本編解説</span>
+                <span class="note-date">講義ノート</span>
+              </div>
+              <h3 class="note-title">導入と全体像：基本概念の整理</h3>
+              <p class="note-summary">
+                授業で最初に扱うコア概念を、直感的なイメージと要点の3ステップに分解して解説しています。
+              </p>
+              <details class="note-details">
+                <summary>補足解説を開く</summary>
+                <div class="note-details-body">
+                  <p>
+                    ここに具体的な授業の補足テキスト、数式、図解、参考リンクなどを追記できます。まずは全体の流れを掴んでから細部を確認するのがポイントです。
+                  </p>
+                </div>
+              </details>
+            </article>
+
+            <article class="note-card" data-category="supplement">
+              <div class="note-meta">
+                <span class="note-badge badge-accent">第2回・発展補足</span>
+                <span class="note-date">深掘りコラム</span>
+              </div>
+              <h3 class="note-title">なぜこの仕組みが成り立つのか？</h3>
+              <p class="note-summary">
+                板書だけでは省略されがちな「前提条件」や「歴史的背景・具体例」を丁寧に補足します。
+              </p>
+              <details class="note-details">
+                <summary>補足解説を開く</summary>
+                <div class="note-details-body">
+                  <p>
+                    授業中に疑問が出やすいポイントを Q&amp;A 形式でまとめるエリアとしても活用できます。
+                  </p>
+                </div>
+              </details>
+            </article>
+
+            <article class="note-card" data-category="review">
+              <div class="note-meta">
+                <span class="note-badge badge-soft">復習ポイント</span>
+                <span class="note-date">チェックリスト</span>
+              </div>
+              <h3 class="note-title">つまずきやすいポイント総まとめ</h3>
+              <p class="note-summary">
+                課題やテスト前に見返せるよう、混同しやすい用語の違いや頻出パターンを一覧化しています。
+              </p>
+              <details class="note-details">
+                <summary>補足解説を開く</summary>
+                <div class="note-details-body">
+                  <p>
+                    ・用語Aと用語Bの定義の違いを確認する<br />
+                    ・具体例を自分の言葉で1つ説明できるようにする
+                  </p>
+                </div>
+              </details>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <!-- Supplement & Glossary Placeholder Section -->
+      <section id="supplements" class="content-section section-compact">
+        <div class="section-container">
+          <div class="callout-panel interactive-ui">
+            <div class="callout-text">
+              <p class="section-kicker">READY FOR YOUR CURRICULUM</p>
+              <h2 class="callout-title">授業内容をどんどん追加できます</h2>
+              <p class="callout-desc">
+                科目名・講義回ごとの解説ページ・図解・数式・クイズなど、扱いたい授業テーマに合わせてこれから自由にカスタマイズしていきましょう。
+              </p>
+            </div>
+            <div class="callout-stats" id="glossary">
+              <div class="stat-box">
+                <span class="stat-num">22,000</span>
+                <span class="stat-label">3D Light Particles</span>
+              </div>
+              <div class="stat-box">
+                <span class="stat-num">60 fps</span>
+                <span class="stat-label">WebGL Shader</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <footer class="site-footer">
+        <p>&copy; 2026 Lumina Notes — Lecture Explanation &amp; Supplement</p>
+      </footer>
+    </main>
+
+  </body>
+</html>
