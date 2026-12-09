@@ -1,4 +1,3 @@
-import './style.css';
 import { WhaleScene } from './scene/WhaleScene.js';
 
 const PHASE_LABELS = {
