@@ -272,27 +272,27 @@ export class WhaleScene {
     this.timelineTime += dt;
     const t = this.timelineTime;
 
-    // Keyframe timestamps (seconds)
-    const T_GATHER_START = 0.25;
-    const T_GATHER_END = 2.75;
-    const T_COLLAPSE_START = 3.0;
-    const T_COLLAPSE_END = 3.65;
-    const T_EXPLODE_START = 3.65;
-    const T_EXPLODE_PEAK = 4.05;
-    const T_WHALE_FORMED = 6.15;
+    // Fast, punchy keyframe timestamps (seconds) — finishes in ~2.75s
+    const T_GATHER_START = 0.05;
+    const T_GATHER_END = 1.15;
+    const T_COLLAPSE_START = 1.25;
+    const T_COLLAPSE_END = 1.55;
+    const T_EXPLODE_START = 1.55;
+    const T_EXPLODE_PEAK = 1.75;
+    const T_WHALE_FORMED = 2.75;
 
     // 1. Gather into rotating sphere
     const gatherRaw = clamp01((t - T_GATHER_START) / (T_GATHER_END - T_GATHER_START));
     const gather = easeInOutCubic(gatherRaw);
     this.uniforms.uGather.value = gather;
 
-    // Sphere angular velocity ramps up as sphere tightens and implodes
-    let spinSpeed = 0.35 + gather * 1.45;
+    // Sphere angular velocity ramps up quickly as sphere tightens and implodes
+    let spinSpeed = 1.1 + gather * 3.2;
     if (t >= T_COLLAPSE_START && t < T_EXPLODE_START) {
       const cRaw = clamp01((t - T_COLLAPSE_START) / (T_COLLAPSE_END - T_COLLAPSE_START));
-      spinSpeed += cRaw * 5.2;
+      spinSpeed += cRaw * 9.5;
     } else if (t >= T_EXPLODE_START) {
-      spinSpeed *= Math.max(0, 1 - (t - T_EXPLODE_START) * 1.8);
+      spinSpeed *= Math.max(0, 1 - (t - T_EXPLODE_START) * 3.2);
     }
     this.sphereSpinAccum += dt * spinSpeed;
     this.uniforms.uSphereSpin.value = this.sphereSpinAccum;
@@ -304,21 +304,21 @@ export class WhaleScene {
 
     // 3. Explosion & Shockwave
     let explode = 0;
-    if (t >= T_EXPLODE_START && t < T_WHALE_FORMED + 0.5) {
+    if (t >= T_EXPLODE_START && t < T_WHALE_FORMED + 0.25) {
       if (t < T_EXPLODE_PEAK) {
         const up = clamp01((t - T_EXPLODE_START) / (T_EXPLODE_PEAK - T_EXPLODE_START));
         explode = easeOutQuart(up);
       } else {
         const down = clamp01((t - T_EXPLODE_PEAK) / (T_WHALE_FORMED - T_EXPLODE_PEAK));
-        explode = Math.pow(1 - down, 2.2);
+        explode = Math.pow(1 - down, 2.1);
       }
     }
     this.uniforms.uExplode.value = explode;
 
     // Shockwave ring mesh
-    if (t >= T_EXPLODE_START && t < T_EXPLODE_START + 1.35) {
+    if (t >= T_EXPLODE_START && t < T_EXPLODE_START + 0.75) {
       this.shockwaveMesh.visible = true;
-      const swProg = clamp01((t - T_EXPLODE_START) / 1.35);
+      const swProg = clamp01((t - T_EXPLODE_START) / 0.75);
       this.shockwaveUniforms.uProgress.value = easeOutCubic(swProg);
       this.shockwaveMesh.lookAt(this.camera.position);
     } else {
@@ -326,21 +326,21 @@ export class WhaleScene {
     }
 
     // 4. Whale Morph
-    const morphRaw = clamp01((t - (T_EXPLODE_START + 0.22)) / (T_WHALE_FORMED - (T_EXPLODE_START + 0.22)));
+    const morphRaw = clamp01((t - (T_EXPLODE_START + 0.1)) / (T_WHALE_FORMED - (T_EXPLODE_START + 0.1)));
     const whaleMorph = easeInOutCubic(morphRaw);
     this.uniforms.uWhaleMorph.value = whaleMorph;
 
     // 5. Swimming undulation
-    const swimRaw = clamp01((t - (T_WHALE_FORMED - 0.65)) / 1.4);
+    const swimRaw = clamp01((t - (T_WHALE_FORMED - 0.35)) / 0.75);
     this.uniforms.uSwim.value = easeOutCubic(swimRaw);
 
     // 6. Luminous Flash & Bloom boost at singularity / explosion peak
     let flash = 0;
-    if (t >= T_COLLAPSE_START && t < T_EXPLODE_START + 0.9) {
+    if (t >= T_COLLAPSE_START && t < T_EXPLODE_START + 0.5) {
       if (t < T_EXPLODE_START) {
-        flash = Math.pow(collapseRaw, 3.0) * 1.1;
+        flash = Math.pow(collapseRaw, 2.6) * 1.1;
       } else {
-        const decay = clamp01((t - T_EXPLODE_START) / 0.9);
+        const decay = clamp01((t - T_EXPLODE_START) / 0.5);
         flash = (1.0 - easeOutCubic(decay)) * 1.35;
       }
     }
