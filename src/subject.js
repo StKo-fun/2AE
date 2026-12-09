@@ -191,7 +191,7 @@ function renderRichContent(container, rc) {
       <div class="section-head-row">
         <div>
           <p class="section-kicker kicker-hot">LOGICAL EXPLANATION DRILL</p>
-          <h2 class="section-heading">◎ 論述テスト対策：「なぜ誘導電流が発生しないか」を論理的に説明する</h2>
+          <h2 class="section-heading">◎ 論述テスト対策：なぜ電流が流れるのか／なぜ発生しないのか</h2>
         </div>
       </div>
 
