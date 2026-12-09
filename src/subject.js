@@ -35,29 +35,51 @@ if (enEl) enEl.textContent = subject.enName;
 if (titleEl) titleEl.textContent = subject.name;
 if (overviewEl) overviewEl.textContent = subject.overview;
 
-// Render lecture cards
-const lectureListEl = document.getElementById('lecture-list');
-if (lectureListEl) {
-  lectureListEl.innerHTML = subject.lectures
-    .map(
-      (item) => `
-        <article class="lecture-card" data-category="${item.category}">
-          <div class="lecture-meta">
-            <span class="lecture-badge">${item.categoryLabel}</span>
-            <span class="lecture-num">${item.number}</span>
-          </div>
-          <h3 class="lecture-title">${item.title}</h3>
-          <p class="lecture-summary jp-text">${item.summary}</p>
-          <details class="lecture-details">
-            <summary>補足解説を開く</summary>
-            <div class="lecture-details-body jp-text">
-              <p>${item.supplement}</p>
+// Render either Rich Content (Electromagnetics etc.) or Standard Lecture Cards
+const richRoot = document.getElementById('rich-content-root');
+const standardSection = document.getElementById('standard-lectures-section');
+
+if (subject.richContent && richRoot) {
+  if (standardSection) standardSection.style.display = 'none';
+  renderRichContent(richRoot, subject.richContent);
+} else {
+  const lectureListEl = document.getElementById('lecture-list');
+  if (lectureListEl) {
+    lectureListEl.innerHTML = subject.lectures
+      .map(
+        (item) => `
+          <article class="lecture-card" data-category="${item.category}">
+            <div class="lecture-meta">
+              <span class="lecture-badge">${item.categoryLabel}</span>
+              <span class="lecture-num">${item.number}</span>
             </div>
-          </details>
-        </article>
-      `
-    )
-    .join('');
+            <h3 class="lecture-title">${item.title}</h3>
+            <p class="lecture-summary jp-text">${item.summary}</p>
+            <details class="lecture-details">
+              <summary>補足解説を開く</summary>
+              <div class="lecture-details-body jp-text">
+                <p>${item.supplement}</p>
+              </div>
+            </details>
+          </article>
+        `
+      )
+      .join('');
+  }
+
+  const filterChips = document.querySelectorAll('.filter-chip');
+  const lectureCards = document.querySelectorAll('.lecture-card');
+  filterChips.forEach((chip) => {
+    chip.addEventListener('click', () => {
+      const filter = chip.dataset.filter;
+      filterChips.forEach((c) => c.classList.remove('active'));
+      chip.classList.add('active');
+      lectureCards.forEach((card) => {
+        const match = filter === 'all' || card.dataset.category === filter;
+        card.classList.toggle('is-hidden', !match);
+      });
+    });
+  });
 }
 
 // Render glossary cards
@@ -93,19 +115,274 @@ if (pagerNavEl) {
   `;
 }
 
-// Filter chips for lecture cards
-const filterChips = document.querySelectorAll('.filter-chip');
-const lectureCards = document.querySelectorAll('.lecture-card');
+/**
+ * Convert simple **bold** markers to <strong> for clean readability
+ */
+function fmt(text = '') {
+  return text.replace(/\*\*(.+?)\*\*/g, '<strong>$1</strong>');
+}
 
-filterChips.forEach((chip) => {
-  chip.addEventListener('click', () => {
-    const filter = chip.dataset.filter;
-    filterChips.forEach((c) => c.classList.remove('active'));
-    chip.classList.add('active');
+/**
+ * Renders rich exam-focused content (exam highlights, essay drills, Maxwell table, units, exercises)
+ */
+function renderRichContent(container, rc) {
+  container.innerHTML = `
+    <!-- Quick Jump Navigation -->
+    <nav class="quick-toc" aria-label="ページ内目次">
+      <a href="#exam-focus" class="toc-pill toc-pill-hot">◎ 定期試験 必出3テーマ</a>
+      <a href="#essay-drills" class="toc-pill">論述対策（単極誘導・スイッチ回路）</a>
+      <a href="#maxwell-table" class="toc-pill">マクスウェルの方程式</a>
+      <a href="#unit-notes" class="toc-pill">単元別ノート解説</a>
+      <a href="#exercises" class="toc-pill">演習問題 #09・#11 解答</a>
+      <a href="#glossary-section" class="toc-pill">重要用語</a>
+    </nav>
 
-    lectureCards.forEach((card) => {
-      const match = filter === 'all' || card.dataset.category === filter;
-      card.classList.toggle('is-hidden', !match);
+    <div class="source-notice jp-text">
+      <span class="notice-badge">NOTE</span>
+      <span>${rc.notice}</span>
+    </div>
+
+    <!-- 1. Exam Focus Highlights (◎) -->
+    <section class="subject-section" id="exam-focus">
+      <div class="section-head-row">
+        <div>
+          <p class="section-kicker kicker-hot">EXAM PRIORITY — ◎ MARKED IN NOTES</p>
+          <h2 class="section-heading">◎ 定期試験 必出ポイント</h2>
+        </div>
+      </div>
+      <div class="exam-grid">
+        ${rc.examHighlights
+          .map(
+            (item) => `
+            <a href="${item.targetAnchor}" class="exam-card">
+              <span class="exam-tag">${item.tag}</span>
+              <h3 class="exam-card-title">${fmt(item.title)}</h3>
+              <p class="exam-card-summary jp-text">${fmt(item.summary)}</p>
+              <div class="formula-box">${item.keyFormula}</div>
+              <span class="exam-jump">詳しい解説へ ↓</span>
+            </a>
+          `
+          )
+          .join('')}
+      </div>
+    </section>
+
+    <!-- 2. Essay Drills (① Homopolar Induction & ② Switch Circuit) -->
+    <section class="subject-section" id="essay-drills">
+      <div class="section-head-row">
+        <div>
+          <p class="section-kicker kicker-hot">LOGICAL EXPLANATION DRILL</p>
+          <h2 class="section-heading">◎ 論述テスト対策：「なぜ誘導電流が発生しないか」を論理的に説明する</h2>
+        </div>
+      </div>
+
+      <div class="drill-stack">
+        ${rc.essayDrills
+          .map(
+            (drill) => `
+            <article class="drill-card" id="drill-${drill.id}">
+              <div class="drill-header">
+                <span class="exam-tag">${drill.badge}</span>
+                <h3 class="drill-title">${fmt(drill.title)}</h3>
+                <p class="drill-situation jp-text">${fmt(drill.situation)}</p>
+              </div>
+
+              <div class="drill-body">
+                <div class="diagram-panel">
+                  ${drill.svg}
+                </div>
+
+                <div class="logic-steps">
+                  ${drill.logicSteps
+                    .map(
+                      (s) => `
+                      <div class="logic-step">
+                        <h4 class="logic-step-title">${fmt(s.step)}</h4>
+                        <p class="logic-step-detail jp-text">${fmt(s.detail)}</p>
+                      </div>
+                    `
+                    )
+                    .join('')}
+                </div>
+              </div>
+
+              <div class="model-answer-box">
+                <div class="model-answer-head">
+                  <span class="model-answer-label">テスト本番で使える模範解答（セルフチェック）</span>
+                  <button type="button" class="toggle-answer-btn" data-target="ans-${drill.id}">
+                    模範解答を表示する
+                  </button>
+                </div>
+                <div class="model-answer-body is-collapsed jp-text" id="ans-${drill.id}">
+                  <p>${fmt(drill.modelAnswer)}</p>
+                </div>
+              </div>
+            </article>
+          `
+          )
+          .join('')}
+      </div>
+    </section>
+
+    <!-- 3. Maxwell's Equations Table (◎) -->
+    <section class="subject-section" id="maxwell-table">
+      <div class="section-head-row">
+        <div>
+          <p class="section-kicker kicker-hot">◎ NOTE P.16 — MAXWELL'S EQUATIONS</p>
+          <h2 class="section-heading">◎ マクスウェルの方程式（積分形 ⇔ 微分形）</h2>
+        </div>
+      </div>
+
+      <div class="maxwell-grid">
+        ${rc.maxwellEquations
+          .map(
+            (eq) => `
+            <div class="maxwell-card">
+              <div class="maxwell-card-head">
+                <span class="maxwell-num">${eq.num}</span>
+                <h3 class="maxwell-name">${eq.name}</h3>
+              </div>
+              <div class="maxwell-forms">
+                <div class="form-row">
+                  <span class="form-label">積分形</span>
+                  <div class="form-math">${eq.integral}</div>
+                </div>
+                <div class="form-row">
+                  <span class="form-label">微分形</span>
+                  <div class="form-math">${eq.differential}</div>
+                </div>
+              </div>
+              <p class="maxwell-meaning jp-text">${eq.meaning}</p>
+            </div>
+          `
+          )
+          .join('')}
+      </div>
+
+      <div class="constitutive-bar">
+        <span class="constitutive-label">構成方程式（真空中）</span>
+        <span class="constitutive-math">$\\boldsymbol{D} = \\varepsilon_0 \\boldsymbol{E}$</span>
+        <span class="constitutive-math">$\\boldsymbol{H} = \\dfrac{\\boldsymbol{B}}{\\mu_0}$</span>
+      </div>
+    </section>
+
+    <!-- 4. Chapter-by-Chapter Lecture Notes -->
+    <section class="subject-section" id="unit-notes">
+      <div class="section-head-row">
+        <div>
+          <p class="section-kicker">LECTURE NOTES P.1 – P.16</p>
+          <h2 class="section-heading">単元別・授業ノート詳細解説</h2>
+        </div>
+      </div>
+
+      <div class="units-stack">
+        ${rc.units
+          .map(
+            (unit, idx) => `
+            <details class="unit-card" id="${unit.id}" ${idx === 0 || unit.id === 'unit-displacement' ? 'open' : ''}>
+              <summary class="unit-summary-head">
+                <div class="unit-head-text">
+                  <span class="unit-chapter">${unit.chapter}</span>
+                  <h3 class="unit-title">${unit.title}</h3>
+                  <p class="unit-desc jp-text">${unit.summary}</p>
+                </div>
+                <span class="unit-toggle-icon" aria-hidden="true">+</span>
+              </summary>
+              <div class="unit-content">
+                ${unit.blocks
+                  .map(
+                    (b) => `
+                    <div class="unit-block">
+                      <h4 class="unit-block-heading">${fmt(b.heading)}</h4>
+                      <p class="unit-block-body jp-text">${fmt(b.body)}</p>
+                      ${b.formula ? `<div class="formula-box">${b.formula}</div>` : ''}
+                    </div>
+                  `
+                  )
+                  .join('')}
+              </div>
+            </details>
+          `
+          )
+          .join('')}
+      </div>
+    </section>
+
+    <!-- 5. Exercises #09 & #11 Complete Solutions -->
+    <section class="subject-section" id="exercises">
+      <div class="section-head-row">
+        <div>
+          <p class="section-kicker">EXERCISE SOLUTIONS</p>
+          <h2 class="section-heading">演習問題 #09・#11 完全解答と解説</h2>
+        </div>
+      </div>
+
+      <div class="exercise-sets">
+        ${rc.exercises
+          .map(
+            (group) => `
+            <div class="exercise-group">
+              <h3 class="exercise-group-title">${group.set}</h3>
+              <div class="exercise-list">
+                ${group.items
+                  .map(
+                    (ex) => `
+                    <article class="exercise-card">
+                      <div class="exercise-q-row">
+                        <span class="exercise-no">${ex.no}</span>
+                        <p class="exercise-q jp-text">${ex.question}</p>
+                      </div>
+                      <div class="exercise-accordions">
+                        <details class="mini-accordion">
+                          <summary>ヒント（使う公式）</summary>
+                          <div class="mini-accordion-body jp-text">${fmt(ex.hint)}</div>
+                        </details>
+                        <details class="mini-accordion solution-accordion">
+                          <summary>解答と途中計算を開く</summary>
+                          <div class="mini-accordion-body jp-text">${fmt(ex.solution)}</div>
+                        </details>
+                      </div>
+                    </article>
+                  `
+                  )
+                  .join('')}
+              </div>
+            </div>
+          `
+          )
+          .join('')}
+      </div>
+    </section>
+  `;
+
+  // Bind self-check model answer toggles
+  container.querySelectorAll('.toggle-answer-btn').forEach((btn) => {
+    btn.addEventListener('click', () => {
+      const target = document.getElementById(btn.dataset.target);
+      if (!target) return;
+      const isHidden = target.classList.toggle('is-collapsed');
+      btn.textContent = isHidden ? '模範解答を表示する' : '模範解答を隠す';
     });
   });
-});
+}
+
+/**
+ * Trigger KaTeX auto-render once KaTeX scripts finish loading
+ */
+function renderAllMath() {
+  if (typeof window.renderMathInElement === 'function') {
+    window.renderMathInElement(document.body, {
+      delimiters: [
+        { left: '$$', right: '$$', display: true },
+        { left: '$', right: '$', display: false },
+      ],
+      throwOnError: false,
+    });
+  }
+}
+
+if (document.readyState === 'complete') {
+  renderAllMath();
+} else {
+  window.addEventListener('load', renderAllMath);
+}
