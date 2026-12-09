@@ -7,7 +7,7 @@
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
-      href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=Noto+Sans+JP:wght@300;400;500;700&display=swap"
+      href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500&family=Noto+Sans+JP:wght@300;400;500;700&family=Plus+Jakarta+Sans:wght@400;500;600&family=Shippori+Mincho:wght@400;500;600&display=swap"
       rel="stylesheet"
     />
 
@@ -19,39 +19,75 @@
         }
       }
     </script>
-    <script type="module" crossorigin src="/assets/index-Dzm6o1yw.js"></script>
-    <link rel="stylesheet" crossorigin href="/assets/index-uOk_iJuX.css">
+    <script type="module" crossorigin src="/assets/index-8x4rURgm.js"></script>
+    <link rel="stylesheet" crossorigin href="/assets/index-5HHSdRNW.css">
   </head>
   <body class="intro-active">
     <!-- Fullscreen 3D Particle Canvas -->
     <canvas id="whale-canvas" aria-label="3D Particle Whale Effect"></canvas>
 
-    <!-- Subtle Intro HUD (visible only during opening animation) -->
+    <!-- Subtle Intro Telemetry HUD (visible only during opening animation) -->
     <div id="intro-hud" class="intro-hud">
-      <div class="phase-indicator">
-        <span class="phase-dot"></span>
-        <span id="phase-label">PARTICLES SCATTERED</span>
+      <div class="phase-telemetry">
+        <div class="phase-indicator">
+          <span class="phase-dot"></span>
+          <span id="phase-label">01 // CONVERGENCE</span>
+        </div>
+        <div class="intro-progress-track" aria-hidden="true">
+          <div id="intro-progress-fill" class="intro-progress-fill"></div>
+        </div>
       </div>
       <button id="skip-btn" class="ghost-pill interactive-ui" type="button">
-        Skip Intro
+        SKIP →
       </button>
     </div>
 
     <!-- Main Site Navigation -->
     <header id="site-header" class="site-header interactive-ui">
       <a href="#top" class="brand">
-        <span class="brand-mark"></span>
-        <span class="brand-name">Lumina Notes</span>
+        <svg class="brand-emblem" viewBox="0 0 28 28" fill="none" aria-hidden="true">
+          <ellipse cx="14" cy="14" rx="11.5" ry="4.8" transform="rotate(-28 14 14)" stroke="rgba(186,230,253,0.55)" stroke-width="1" />
+          <path d="M14 4.5L15.6 12.4L23.5 14L15.6 15.6L14 23.5L12.4 15.6L4.5 14L12.4 12.4Z" fill="#f8fafc" />
+        </svg>
+        <span class="brand-text">
+          <span class="brand-name">Lumina Notes</span>
+          <span class="brand-sub">2AE ARCHIVE</span>
+        </span>
       </a>
+
       <nav class="site-nav" aria-label="メインナビゲーション">
-        <a href="./subject.html?id=electromagnetics">電磁気工学</a>
-        <a href="./subject.html?id=electronics">エレクトロニクス</a>
-        <a href="./subject.html?id=circuits">電気回路2</a>
-        <a href="./subject.html?id=electrical-statistics">電気統計学</a>
-        <a href="./subject.html?id=precision-machining">精密加工法</a>
-        <a href="./subject.html?id=computer-system-1">コンピュータシステム1</a>
-        <a href="./subject.html?id=programming-practice-2">プログラミング実習2</a>
+        <a href="./subject.html?id=electromagnetics"><span class="nav-idx">01</span>電磁気工学</a>
+        <a href="./subject.html?id=electronics"><span class="nav-idx">02</span>エレクトロニクス</a>
+        <a href="./subject.html?id=circuits"><span class="nav-idx">03</span>電気回路2</a>
+        <a href="./subject.html?id=electrical-statistics"><span class="nav-idx">04</span>電気統計学</a>
+        <a href="./subject.html?id=precision-machining"><span class="nav-idx">05</span>精密加工法</a>
+        <a href="./subject.html?id=computer-system-1"><span class="nav-idx">06</span>コンピュータシステム1</a>
+        <a href="./subject.html?id=programming-practice-2"><span class="nav-idx">07</span>プログラミング実習2</a>
       </nav>
+
+      <div class="mobile-nav-wrap">
+        <button
+          id="mobile-menu-btn"
+          class="mobile-menu-btn"
+          type="button"
+          aria-expanded="false"
+          aria-controls="mobile-drawer"
+        >
+          <span>Subjects</span>
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6">
+            <path d="M6 9l6 6 6-6" />
+          </svg>
+        </button>
+        <div id="mobile-drawer" class="mobile-drawer" hidden>
+          <a href="./subject.html?id=electromagnetics"><span>01</span>電磁気工学</a>
+          <a href="./subject.html?id=electronics"><span>02</span>エレクトロニクスの基礎</a>
+          <a href="./subject.html?id=circuits"><span>03</span>電気回路2</a>
+          <a href="./subject.html?id=electrical-statistics"><span>04</span>電気統計学</a>
+          <a href="./subject.html?id=precision-machining"><span>05</span>精密加工法</a>
+          <a href="./subject.html?id=computer-system-1"><span>06</span>コンピュータシステム1</a>
+          <a href="./subject.html?id=programming-practice-2"><span>07</span>プログラミング実習2</a>
+        </div>
+      </div>
     </header>
 
     <!-- Main Home Content -->
@@ -70,10 +106,18 @@
           </div>
 
           <div class="hero-hints">
-            <span class="hint-chip">ドラッグで視点を自由に回転</span>
+            <span class="hint-chip">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true">
+                <circle cx="12" cy="12" r="3" />
+                <ellipse cx="12" cy="12" rx="10" ry="4.5" transform="rotate(-24 12 12)" />
+              </svg>
+              <span>ドラッグで視点を自由に回転</span>
+            </span>
             <a href="#subjects" class="scroll-cue interactive-ui" aria-label="教科一覧へスクロール">
-              <span>SCROLL</span>
-              <span class="scroll-line"></span>
+              <span class="scroll-label">SCROLL</span>
+              <span class="scroll-track" aria-hidden="true">
+                <span class="scroll-drop"></span>
+              </span>
             </a>
           </div>
         </div>
@@ -83,13 +127,11 @@
       <section id="subjects" class="content-section">
         <div class="section-container">
           <div class="section-header">
-            <div>
-              <p class="section-kicker">SUBJECTS</p>
-              <h2 class="section-title">教科ごとの解説・補足ページ</h2>
-              <p class="section-lead jp-text">
-                学びたい教科を選ぶと、講義ごとの要点解説・補足ノート・重要用語を確認できます。
-              </p>
-            </div>
+            <p class="section-kicker">CURRICULUM INDEX · 07 SUBJECTS</p>
+            <h2 class="section-title">教科ごとの解説・補足ページ</h2>
+            <p class="section-lead jp-text">
+              学びたい教科を選ぶと、講義ごとの要点解説・補足ノート・重要用語を確認できます。
+            </p>
           </div>
 
           <div class="subjects-grid interactive-ui" id="subjects-grid">

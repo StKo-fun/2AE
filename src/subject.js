@@ -5,9 +5,24 @@ const currentId = params.get('id') || SUBJECTS[0].id;
 const subject = getSubjectById(currentId);
 const currentIndex = SUBJECTS.findIndex((s) => s.id === subject.id);
 
+const CHEVRON_SVG = `<svg class="chevron-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg>`;
+
 // Update page title & theme accent color
 document.title = `${subject.name} — Lumina Notes`;
 document.documentElement.style.setProperty('--subject-accent', subject.accent);
+
+// Top reading progress hairline
+const readingProgressEl = document.getElementById('reading-progress');
+if (readingProgressEl) {
+  const updateProgress = () => {
+    const maxScroll = Math.max(1, document.documentElement.scrollHeight - window.innerHeight);
+    const pct = Math.min(100, Math.max(0, (window.scrollY / maxScroll) * 100));
+    readingProgressEl.style.width = `${pct.toFixed(1)}%`;
+  };
+  window.addEventListener('scroll', updateProgress, { passive: true });
+  window.addEventListener('resize', updateProgress);
+  updateProgress();
+}
 
 // Render subject switcher tabs
 const tabsEl = document.getElementById('subject-tabs');
@@ -18,7 +33,8 @@ if (tabsEl) {
         href="./subject.html?id=${encodeURIComponent(s.id)}"
         class="subject-tab ${s.id === subject.id ? 'active' : ''}"
       >
-        ${s.name}
+        <span class="tab-code">${s.code}</span>
+        <span>${s.name}</span>
       </a>
     `
   ).join('');
@@ -56,7 +72,10 @@ if (subject.richContent && richRoot) {
             <h3 class="lecture-title">${item.title}</h3>
             <p class="lecture-summary jp-text">${item.summary}</p>
             <details class="lecture-details">
-              <summary>補足解説を開く</summary>
+              <summary>
+                <span>補足解説を開く</span>
+                ${CHEVRON_SVG}
+              </summary>
               <div class="lecture-details-body jp-text">
                 <p>${item.supplement}</p>
               </div>
@@ -127,8 +146,8 @@ function fmt(text = '') {
  */
 function renderRichContent(container, rc) {
   container.innerHTML = `
-    <!-- Quick Jump Navigation -->
-    <nav class="quick-toc" aria-label="ページ内目次">
+    <!-- Sticky Quick Jump Navigation -->
+    <nav class="quick-toc" id="quick-toc" aria-label="ページ内目次">
       <a href="#exam-focus" class="toc-pill toc-pill-hot">◎ 定期試験 必出3テーマ</a>
       <a href="#essay-drills" class="toc-pill">論述対策（単極誘導・スイッチ回路）</a>
       <a href="#maxwell-table" class="toc-pill">マクスウェルの方程式</a>
@@ -213,7 +232,7 @@ function renderRichContent(container, rc) {
                     模範解答を表示する
                   </button>
                 </div>
-                <div class="model-answer-body is-collapsed jp-text" id="ans-${drill.id}">
+                <div class="model-answer-body is-blurred jp-text" id="ans-${drill.id}">
                   <p>${fmt(drill.modelAnswer)}</p>
                 </div>
               </div>
@@ -286,7 +305,7 @@ function renderRichContent(container, rc) {
                   <h3 class="unit-title">${unit.title}</h3>
                   <p class="unit-desc jp-text">${unit.summary}</p>
                 </div>
-                <span class="unit-toggle-icon" aria-hidden="true">+</span>
+                <span class="unit-toggle-icon" aria-hidden="true">${CHEVRON_SVG}</span>
               </summary>
               <div class="unit-content">
                 ${unit.blocks
@@ -296,6 +315,7 @@ function renderRichContent(container, rc) {
                       <h4 class="unit-block-heading">${fmt(b.heading)}</h4>
                       <p class="unit-block-body jp-text">${fmt(b.body)}</p>
                       ${b.formula ? `<div class="formula-box">${b.formula}</div>` : ''}
+                      ${b.svg ? `<div class="unit-diagram-panel">${b.svg}</div>` : ''}
                     </div>
                   `
                   )
@@ -334,11 +354,11 @@ function renderRichContent(container, rc) {
                       </div>
                       <div class="exercise-accordions">
                         <details class="mini-accordion">
-                          <summary>ヒント（使う公式）</summary>
+                          <summary><span>ヒント（使う公式）</span>${CHEVRON_SVG}</summary>
                           <div class="mini-accordion-body jp-text">${fmt(ex.hint)}</div>
                         </details>
                         <details class="mini-accordion solution-accordion">
-                          <summary>解答と途中計算を開く</summary>
+                          <summary><span>解答と途中計算を開く</span>${CHEVRON_SVG}</summary>
                           <div class="mini-accordion-body jp-text">${fmt(ex.solution)}</div>
                         </details>
                       </div>
@@ -355,15 +375,37 @@ function renderRichContent(container, rc) {
     </section>
   `;
 
-  // Bind self-check model answer toggles
+  // Frosted-blur flashcard reveal on model answers
   container.querySelectorAll('.toggle-answer-btn').forEach((btn) => {
     btn.addEventListener('click', () => {
       const target = document.getElementById(btn.dataset.target);
       if (!target) return;
-      const isHidden = target.classList.toggle('is-collapsed');
-      btn.textContent = isHidden ? '模範解答を表示する' : '模範解答を隠す';
+      const isBlurred = target.classList.toggle('is-blurred');
+      btn.textContent = isBlurred ? '模範解答を表示する' : '模範解答を隠す';
     });
   });
+
+  // Active section highlight in Quick-TOC via IntersectionObserver
+  const tocLinks = Array.from(container.querySelectorAll('.toc-pill'));
+  const observedSections = ['exam-focus', 'essay-drills', 'maxwell-table', 'unit-notes', 'exercises', 'glossary-section']
+    .map((id) => document.getElementById(id))
+    .filter(Boolean);
+
+  if ('IntersectionObserver' in window && observedSections.length > 0) {
+    const observer = new IntersectionObserver(
+      (entries) => {
+        const visible = entries.filter((e) => e.isIntersecting);
+        if (visible.length === 0) return;
+        visible.sort((a, b) => a.boundingClientRect.top - b.boundingClientRect.top);
+        const activeId = `#${visible[0].target.id}`;
+        tocLinks.forEach((link) => {
+          link.classList.toggle('is-active', link.getAttribute('href') === activeId);
+        });
+      },
+      { rootMargin: '-20% 0px -60% 0px', threshold: 0.01 }
+    );
+    observedSections.forEach((sec) => observer.observe(sec));
+  }
 }
 
 /**

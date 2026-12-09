@@ -45,58 +45,64 @@ export const ELECTROMAGNETICS_CONTENT = {
       situation:
         '左端に電圧計 $V$、下辺に時間変化しない一様静磁場 $\\boldsymbol{B}$（紙面手前向き $\\odot$）の「磁場印加ゾーン」がある。スイッチ $S_1 \\to S_2 \\to S_3 \\to S_4 \\to S_5$ を順に切り替え（$S_1$ 開・$S_2$ 閉 → $S_2$ 開・$S_3$ 閉 → …）ていくと、閉回路の面積と囲む磁束 $\\Phi$ が増えているように見えるが、誘導電流（起電力）は発生しない。',
       svg: `
-        <svg viewBox="0 0 460 200" class="diagram-svg" role="img" aria-label="スイッチ付き回路と磁場印加ゾーンの模式図">
+        <svg viewBox="0 0 480 230" class="diagram-svg" role="img" aria-label="スイッチ付き回路と磁場印加ゾーンの模式図">
           <defs>
-            <marker id="arr" viewBox="0 0 10 10" refX="6" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
-              <path d="M 0 1 L 10 5 L 0 9 z" fill="#7dd3fc" />
-            </marker>
+            <pattern id="bpGrid1" width="20" height="20" patternUnits="userSpaceOnUse">
+              <path d="M 20 0 L 0 0 0 20" fill="none" stroke="rgba(125,211,252,0.06)" stroke-width="0.7" />
+            </pattern>
+            <linearGradient id="zoneFill1" x1="0" y1="0" x2="1" y2="0">
+              <stop offset="0%" stop-color="rgba(229,200,142,0.16)" />
+              <stop offset="100%" stop-color="rgba(244,114,182,0.12)" />
+            </linearGradient>
           </defs>
-          <!-- Outer rails -->
-          <line x1="60" y1="44" x2="365" y2="44" stroke="#e2e8f0" stroke-width="2" />
-          <line x1="60" y1="156" x2="365" y2="156" stroke="#e2e8f0" stroke-width="2" />
-          <line x1="60" y1="44" x2="60" y2="82" stroke="#e2e8f0" stroke-width="2" />
-          <line x1="60" y1="118" x2="60" y2="156" stroke="#e2e8f0" stroke-width="2" />
+          <rect width="480" height="230" rx="10" fill="url(#bpGrid1)" />
+          <!-- Top & Bottom Rails -->
+          <line x1="66" y1="54" x2="386" y2="54" stroke="#e2e8f0" stroke-width="1.8" />
+          <line x1="66" y1="168" x2="386" y2="168" stroke="#e2e8f0" stroke-width="1.8" />
+          <line x1="66" y1="54" x2="66" y2="92" stroke="#e2e8f0" stroke-width="1.8" />
+          <line x1="66" y1="130" x2="66" y2="168" stroke="#e2e8f0" stroke-width="1.8" />
           <!-- Voltmeter -->
-          <circle cx="60" cy="100" r="18" fill="#0f172a" stroke="#7dd3fc" stroke-width="2" />
-          <text x="60" y="105" text-anchor="middle" fill="#f8fafc" font-size="14" font-weight="600">V</text>
-          <!-- Magnetic field zone -->
-          <rect x="122" y="132" width="256" height="44" rx="6" fill="rgba(248, 113, 113, 0.14)" stroke="#f87171" stroke-width="1.5" stroke-dasharray="5 3" />
-          <text x="250" y="191" text-anchor="middle" fill="#fca5a5" font-size="11">磁場印加ゾーン（時間変化しない静磁場 B：∂B/∂t = 0）</text>
-          <!-- B field dots -->
-          <g fill="#f87171" stroke="#f87171" stroke-width="1.2">
-            <circle cx="398" cy="154" r="7" fill="none" />
-            <circle cx="398" cy="154" r="2" />
-            <text x="412" y="159" fill="#fca5a5" stroke="none" font-size="13" font-weight="600">B</text>
+          <circle cx="66" cy="111" r="19" fill="rgba(125,211,252,0.12)" stroke="#7dd3fc" stroke-width="1.8" />
+          <text x="66" y="116" text-anchor="middle" fill="#f8fafc" font-size="14" font-weight="600">V</text>
+          <!-- Static Magnetic Field Zone -->
+          <rect x="130" y="144" width="270" height="44" rx="7" fill="url(#zoneFill1)" stroke="#e5c88e" stroke-width="1.3" stroke-dasharray="5 3" />
+          <text x="265" y="206" text-anchor="middle" fill="#f5e3bc" font-size="11">磁場印加ゾーン（静磁場 B：∂B/∂t = 0 → rot E = 0）</text>
+          <!-- B field out-of-page dot -->
+          <circle cx="422" cy="166" r="8" fill="none" stroke="#e5c88e" stroke-width="1.3" />
+          <circle cx="422" cy="166" r="2.2" fill="#e5c88e" />
+          <text x="437" y="171" fill="#f5e3bc" font-size="13" font-weight="600">B</text>
+          <!-- Sequential Switch Arrow -->
+          <path d="M 145 24 L 380 24" stroke="#7dd3fc" stroke-width="1.2" stroke-dasharray="3 2" />
+          <polygon points="384,24 377,20 377,28" fill="#7dd3fc" />
+          <text x="265" y="16" text-anchor="middle" fill="#bae6fd" font-size="10.5">順に切替（導線自体は移動せず v = 0）</text>
+          <!-- 5 Schematic Switches -->
+          <g stroke="#cbd5e1" stroke-width="1.6" stroke-linecap="round">
+            <line x1="154" y1="54" x2="154" y2="74" /><circle cx="154" cy="74" r="2.2" fill="#e5c88e" stroke="none" />
+            <line x1="154" y1="74" x2="165" y2="93" stroke="#e5c88e" />
+            <circle cx="154" cy="96" r="2" fill="#94a3b8" stroke="none" /><line x1="154" y1="96" x2="154" y2="168" />
+
+            <line x1="212" y1="54" x2="212" y2="74" /><circle cx="212" cy="74" r="2.2" fill="#e5c88e" stroke="none" />
+            <line x1="212" y1="74" x2="223" y2="93" stroke="#e5c88e" />
+            <circle cx="212" cy="96" r="2" fill="#94a3b8" stroke="none" /><line x1="212" y1="96" x2="212" y2="168" />
+
+            <line x1="270" y1="54" x2="270" y2="74" /><circle cx="270" cy="74" r="2.2" fill="#e5c88e" stroke="none" />
+            <line x1="270" y1="74" x2="281" y2="93" stroke="#e5c88e" />
+            <circle cx="270" cy="96" r="2" fill="#94a3b8" stroke="none" /><line x1="270" y1="96" x2="270" y2="168" />
+
+            <line x1="328" y1="54" x2="328" y2="74" /><circle cx="328" cy="74" r="2.2" fill="#e5c88e" stroke="none" />
+            <line x1="328" y1="74" x2="339" y2="93" stroke="#e5c88e" />
+            <circle cx="328" cy="96" r="2" fill="#94a3b8" stroke="none" /><line x1="328" y1="96" x2="328" y2="168" />
+
+            <line x1="386" y1="54" x2="386" y2="74" /><circle cx="386" cy="74" r="2.2" fill="#e5c88e" stroke="none" />
+            <line x1="386" y1="74" x2="397" y2="93" stroke="#e5c88e" />
+            <circle cx="386" cy="96" r="2" fill="#94a3b8" stroke="none" /><line x1="386" y1="96" x2="386" y2="168" />
           </g>
-          <!-- 5 Switches -->
-          <g stroke="#cbd5e1" stroke-width="1.8">
-            <!-- S1 -->
-            <line x1="145" y1="44" x2="145" y2="62" />
-            <line x1="145" y1="62" x2="154" y2="79" stroke="#fbbf24" />
-            <line x1="145" y1="84" x2="145" y2="156" />
-            <!-- S2 -->
-            <line x1="200" y1="44" x2="200" y2="62" />
-            <line x1="200" y1="62" x2="209" y2="79" stroke="#fbbf24" />
-            <line x1="200" y1="84" x2="200" y2="156" />
-            <!-- S3 -->
-            <line x1="255" y1="44" x2="255" y2="62" />
-            <line x1="255" y1="62" x2="264" y2="79" stroke="#fbbf24" />
-            <line x1="255" y1="84" x2="255" y2="156" />
-            <!-- S4 -->
-            <line x1="310" y1="44" x2="310" y2="62" />
-            <line x1="310" y1="62" x2="319" y2="79" stroke="#fbbf24" />
-            <line x1="310" y1="84" x2="310" y2="156" />
-            <!-- S5 -->
-            <line x1="365" y1="44" x2="365" y2="62" />
-            <line x1="365" y1="62" x2="374" y2="79" stroke="#fbbf24" />
-            <line x1="365" y1="84" x2="365" y2="156" />
-          </g>
-          <g fill="#bae6fd" font-size="11" text-anchor="middle">
-            <text x="145" y="32">S₁</text>
-            <text x="200" y="32">S₂</text>
-            <text x="255" y="32">S₃</text>
-            <text x="310" y="32">S₄</text>
-            <text x="365" y="32">S₅</text>
+          <g fill="#bae6fd" font-size="11" text-anchor="middle" font-weight="500">
+            <text x="154" y="42">S₁</text>
+            <text x="212" y="42">S₂</text>
+            <text x="270" y="42">S₃</text>
+            <text x="328" y="42">S₄</text>
+            <text x="386" y="42">S₅</text>
           </g>
         </svg>
       `,
@@ -132,33 +138,53 @@ export const ELECTROMAGNETICS_CONTENT = {
       situation:
         '静止した棒磁石（N極が上）の上で、金属円盤が速度 $\\boldsymbol{v}$（角速度 $\\omega$）で回転している。円盤の中心軸と外周縁にブラシ（接点）をあてて検流計 $G$ を接続する。磁場も回路の幾何学的形状も時間変化していない（$d\\Phi/dt = 0$ に見える）が、この装置では**ローレンツ力によって誘導電流が発生する**（一方で、もし導体と磁場の相対運動による $\\boldsymbol{v}\\times\\boldsymbol{B}$ の線積分がゼロになる条件では発生しない）。',
       svg: `
-        <svg viewBox="0 0 460 200" class="diagram-svg" role="img" aria-label="単極誘導（回転する金属円盤と静止した磁石）の模式図">
-          <!-- Circuit wire & Galvanometer -->
-          <path d="M 190 92 L 190 36 L 340 36 L 340 100 L 265 100" fill="none" stroke="#e2e8f0" stroke-width="2" />
-          <circle cx="270" cy="36" r="16" fill="#0f172a" stroke="#7dd3fc" stroke-width="2" />
-          <text x="270" y="41" text-anchor="middle" fill="#f8fafc" font-size="13" font-weight="600">G</text>
-          <!-- Rotating metallic disk -->
-          <ellipse cx="190" cy="96" rx="76" ry="22" fill="rgba(125, 211, 252, 0.16)" stroke="#7dd3fc" stroke-width="2" />
-          <path d="M 114 96 L 114 108 A 76 22 0 0 0 266 108 L 266 96" fill="rgba(125, 211, 252, 0.08)" stroke="#7dd3fc" stroke-width="1.8" />
-          <!-- Rotation arrow & velocity -->
-          <path d="M 155 104 A 38 11 0 0 0 222 104" fill="none" stroke="#fbbf24" stroke-width="2" />
-          <polygon points="222,104 214,99 216,108" fill="#fbbf24" />
-          <text x="234" y="114" fill="#fbbf24" font-size="11" font-weight="600">v (回転)</text>
-          <!-- Center & rim contacts -->
-          <circle cx="190" cy="94" r="3.5" fill="#f87171" />
-          <circle cx="265" cy="100" r="3.5" fill="#f87171" />
-          <!-- Stationary magnet below -->
-          <rect x="168" y="132" width="44" height="28" fill="rgba(248, 113, 113, 0.25)" stroke="#f87171" stroke-width="1.6" />
-          <text x="190" y="151" text-anchor="middle" fill="#fecaca" font-size="13" font-weight="600">N</text>
-          <rect x="168" y="160" width="44" height="26" fill="rgba(96, 165, 250, 0.2)" stroke="#60a5fa" stroke-width="1.6" />
-          <text x="190" y="178" text-anchor="middle" fill="#bfdbfe" font-size="13" font-weight="600">S</text>
-          <!-- Magnetic flux arrows -->
-          <line x1="150" y1="130" x2="150" y2="62" stroke="#94a3b8" stroke-width="1.4" stroke-dasharray="4 3" />
-          <polygon points="150,58 146,66 154,66" fill="#94a3b8" />
-          <text x="136" y="70" fill="#cbd5e1" font-size="12">B</text>
-          <!-- Labels -->
-          <text x="355" y="104" fill="#bae6fd" font-size="11">金属円盤が v で回転</text>
-          <text x="228" y="162" fill="#fca5a5" font-size="11">← 磁石は静止</text>
+        <svg viewBox="0 0 480 230" class="diagram-svg" role="img" aria-label="単極誘導（回転する金属円盤と静止した磁石）の模式図">
+          <defs>
+            <pattern id="bpGrid2" width="20" height="20" patternUnits="userSpaceOnUse">
+              <path d="M 20 0 L 0 0 0 20" fill="none" stroke="rgba(125,211,252,0.06)" stroke-width="0.7" />
+            </pattern>
+            <linearGradient id="diskGrad" x1="0" y1="0" x2="1" y2="1">
+              <stop offset="0%" stop-color="rgba(186,230,253,0.28)" />
+              <stop offset="100%" stop-color="rgba(125,211,252,0.07)" />
+            </linearGradient>
+            <linearGradient id="magN" x1="0" y1="0" x2="1" y2="0">
+              <stop offset="0%" stop-color="rgba(229,200,142,0.34)" />
+              <stop offset="100%" stop-color="rgba(229,200,142,0.14)" />
+            </linearGradient>
+            <linearGradient id="magS" x1="0" y1="0" x2="1" y2="0">
+              <stop offset="0%" stop-color="rgba(125,211,252,0.26)" />
+              <stop offset="100%" stop-color="rgba(96,165,250,0.12)" />
+            </linearGradient>
+          </defs>
+          <rect width="480" height="230" rx="10" fill="url(#bpGrid2)" />
+          <!-- External Circuit & Galvanometer -->
+          <path d="M 190 98 L 190 36 L 348 36 L 348 106 L 272 106" fill="none" stroke="#e2e8f0" stroke-width="1.8" />
+          <circle cx="272" cy="36" r="17" fill="#080e1c" stroke="#7dd3fc" stroke-width="1.8" />
+          <text x="272" y="41" text-anchor="middle" fill="#f8fafc" font-size="13" font-weight="600">G</text>
+          <!-- Faraday Metallic Disk -->
+          <path d="M 108 102 L 108 115 A 82 24 0 0 0 272 115 L 272 102" fill="rgba(125,211,252,0.08)" stroke="#7dd3fc" stroke-width="1.5" />
+          <ellipse cx="190" cy="102" rx="82" ry="24" fill="url(#diskGrad)" stroke="#bae6fd" stroke-width="1.8" />
+          <!-- Radial Lorentz Force Vector F = q(v x B) -->
+          <line x1="194" y1="102" x2="262" y2="105" stroke="#e5c88e" stroke-width="1.8" />
+          <polygon points="266,105 258,101 258,109" fill="#e5c88e" />
+          <text x="228" y="95" text-anchor="middle" fill="#f5e3bc" font-size="10.5" font-weight="600">F = q(v×B)</text>
+          <!-- Disk rotation arrow -->
+          <path d="M 142 112 A 50 14 0 0 0 236 112" fill="none" stroke="#7dd3fc" stroke-width="1.6" />
+          <polygon points="238,111 230,107 232,116" fill="#7dd3fc" />
+          <text x="292" y="124" fill="#bae6fd" font-size="11">金属円盤が v で回転</text>
+          <!-- Brushes -->
+          <circle cx="190" cy="100" r="3.8" fill="#e5c88e" />
+          <circle cx="272" cy="106" r="3.8" fill="#e5c88e" />
+          <!-- Stationary Cylindrical Magnet -->
+          <rect x="166" y="144" width="48" height="30" rx="2" fill="url(#magN)" stroke="#e5c88e" stroke-width="1.4" />
+          <text x="190" y="164" text-anchor="middle" fill="#f5e3bc" font-size="13" font-weight="600">N</text>
+          <rect x="166" y="174" width="48" height="28" rx="2" fill="url(#magS)" stroke="#7dd3fc" stroke-width="1.4" />
+          <text x="190" y="193" text-anchor="middle" fill="#bae6fd" font-size="13" font-weight="600">S</text>
+          <!-- Magnetic flux lines -->
+          <line x1="146" y1="142" x2="146" y2="62" stroke="rgba(226,232,240,0.55)" stroke-width="1.3" stroke-dasharray="4 3" />
+          <polygon points="146,57 142,65 150,65" fill="#cbd5e1" />
+          <text x="130" y="68" fill="#e2e8f0" font-size="12" font-weight="600">B</text>
+          <text x="230" y="175" fill="#f5e3bc" font-size="11">← 磁石は静止（∂B/∂t = 0）</text>
         </svg>
       `,
       logicSteps: [
@@ -306,6 +332,52 @@ export const ELECTROMAGNETICS_CONTENT = {
           heading: '2. ◎ 試験必出：円形コンデンサ極板内外の磁場（ノート P.15 / P.179 例題1）',
           body: '半径 $R$ の円形極板コンデンサに電流 $I(t)$ が流れるとき、極板間の変位電流密度は一様で $i_d = \\dfrac{I_d}{S} = \\varepsilon_0 \\dfrac{dE}{dt} = \\dfrac{I(t)}{\\pi R^2}$。<br/>中心軸から距離 $r$ の円周 $C$ にアンペール・マクスウェルの法則を適用する：<br/>・**極板内部（$r < R$）**：円内を通る変位電流は $i_d \\cdot \\pi r^2 = \\dfrac{I(t)}{\\pi R^2} \\pi r^2$。よって $2\\pi r B = \\mu_0 \\dfrac{I(t)}{\\pi R^2}\\pi r^2 \\implies B(r,t) = \\dfrac{\\mu_0 r}{2\\pi R^2}I(t)$。<br/>・**極板外部（$r \\ge R$）**：円内に極板全体（面積 $\\pi R^2$）が含まれるため $2\\pi r B = \\mu_0 I(t) \\implies B(r,t) = \\dfrac{\\mu_0 I(t)}{2\\pi r}$。',
           formula: '$$B(r,t) = \\begin{cases} \\dfrac{\\mu_0 r}{2\\pi R^2}I(t) & (r < R：r\\text{に比例}) \\\\[8pt] \\dfrac{\\mu_0 I(t)}{2\\pi r} & (r \\ge R：1/r\\text{に反比例}) \\end{cases}$$',
+          svg: `
+            <svg viewBox="0 0 640 220" class="diagram-svg" role="img" aria-label="円形コンデンサ極板内外のアンペール周回路と磁束密度B(r)のグラフ">
+              <defs>
+                <pattern id="bpGrid3" width="20" height="20" patternUnits="userSpaceOnUse">
+                  <path d="M 20 0 L 0 0 0 20" fill="none" stroke="rgba(125,211,252,0.06)" stroke-width="0.7" />
+                </pattern>
+              </defs>
+              <rect width="640" height="220" rx="10" fill="url(#bpGrid3)" />
+              <!-- Left Panel: Plate Cross-Section / Plan View -->
+              <text x="150" y="24" text-anchor="middle" fill="#bae6fd" font-size="11.5" font-weight="600">極板間の変位電流と周回路 C</text>
+              <circle cx="150" cy="116" r="54" fill="rgba(125,211,252,0.12)" stroke="#7dd3fc" stroke-width="1.8" />
+              <!-- r < R Amperian loop -->
+              <circle cx="150" cy="116" r="30" fill="none" stroke="#e5c88e" stroke-width="1.6" stroke-dasharray="4 3" />
+              <!-- r >= R Amperian loop -->
+              <circle cx="150" cy="116" r="78" fill="none" stroke="#93c5fd" stroke-width="1.4" stroke-dasharray="4 3" />
+              <!-- Radius arrows -->
+              <line x1="150" y1="116" x2="204" y2="116" stroke="#7dd3fc" stroke-width="1.2" />
+              <text x="176" y="110" fill="#bae6fd" font-size="11">R</text>
+              <line x1="150" y1="116" x2="128" y2="96" stroke="#e5c88e" stroke-width="1.2" />
+              <text x="122" y="92" fill="#f5e3bc" font-size="10.5">r&lt;R</text>
+              <text x="150" y="206" text-anchor="middle" fill="#94a3b8" font-size="10.5">r≧R の閉曲線は全変位電流 I_d = I(t) を囲む</text>
+
+              <!-- Divider -->
+              <line x1="305" y1="22" x2="305" y2="200" stroke="rgba(255,255,255,0.1)" stroke-width="1" />
+
+              <!-- Right Panel: B(r) vs r Plot -->
+              <text x="475" y="24" text-anchor="middle" fill="#bae6fd" font-size="11.5" font-weight="600">距離 r と磁束密度 B(r) の変化</text>
+              <!-- Axes -->
+              <line x1="350" y1="176" x2="600" y2="176" stroke="#cbd5e1" stroke-width="1.5" />
+              <polygon points="604,176 597,172 597,180" fill="#cbd5e1" />
+              <line x1="350" y1="176" x2="350" y2="48" stroke="#cbd5e1" stroke-width="1.5" />
+              <polygon points="350,44 346,51 354,51" fill="#cbd5e1" />
+              <text x="610" y="180" fill="#e2e8f0" font-size="11.5">r</text>
+              <text x="332" y="54" fill="#e2e8f0" font-size="11.5">B(r)</text>
+              <!-- Peak dashed line at r = R -->
+              <line x1="435" y1="68" x2="435" y2="176" stroke="rgba(229,200,142,0.45)" stroke-width="1.2" stroke-dasharray="4 3" />
+              <text x="435" y="192" text-anchor="middle" fill="#f5e3bc" font-size="11" font-weight="600">R</text>
+              <!-- Linear inside (r < R) + 1/r decay outside (r >= R) -->
+              <line x1="350" y1="176" x2="435" y2="68" stroke="#e5c88e" stroke-width="2.4" />
+              <path d="M 435 68 Q 470 116 588 150" fill="none" stroke="#7dd3fc" stroke-width="2.4" />
+              <circle cx="435" cy="68" r="4" fill="#f5e3bc" />
+              <text x="444" y="64" fill="#f5e3bc" font-size="10.5">最大値 μ₀I / (2πR)</text>
+              <text x="372" y="114" fill="#f5e3bc" font-size="10.5">∝ r</text>
+              <text x="518" y="116" fill="#bae6fd" font-size="10.5">∝ 1/r</text>
+            </svg>
+          `,
         },
       ],
     },

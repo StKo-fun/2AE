@@ -7,7 +7,7 @@
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
-      href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=Noto+Sans+JP:wght@300;400;500;700&display=swap"
+      href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500&family=Noto+Sans+JP:wght@300;400;500;700&family=Plus+Jakarta+Sans:wght@400;500;600&family=Shippori+Mincho:wght@400;500;600&display=swap"
       rel="stylesheet"
     />
     <!-- KaTeX for crisp LaTeX math rendering on GitHub Pages -->
@@ -32,10 +32,19 @@
     <div class="ambient-bg" aria-hidden="true"></div>
 
     <header class="subject-header">
+      <div class="reading-progress-track" aria-hidden="true">
+        <div id="reading-progress" class="reading-progress-fill"></div>
+      </div>
       <div class="header-inner">
         <a href="./index.html" class="brand">
-          <span class="brand-mark"></span>
-          <span class="brand-name">Lumina Notes</span>
+          <svg class="brand-emblem" viewBox="0 0 28 28" fill="none" aria-hidden="true">
+            <ellipse cx="14" cy="14" rx="11.5" ry="4.8" transform="rotate(-28 14 14)" stroke="rgba(186,230,253,0.55)" stroke-width="1" />
+            <path d="M14 4.5L15.6 12.4L23.5 14L15.6 15.6L14 23.5L12.4 15.6L4.5 14L12.4 12.4Z" fill="#f8fafc" />
+          </svg>
+          <span class="brand-text">
+            <span class="brand-name">Lumina Notes</span>
+            <span class="brand-sub">2AE ARCHIVE</span>
+          </span>
         </a>
         <a href="./index.html#subjects" class="back-home-btn">← ホームへ戻る</a>
       </div>

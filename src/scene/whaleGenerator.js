@@ -1,83 +1,168 @@
 /**
- * Procedural 3D Humpback Whale particle cloud generator.
- * Generates anatomically graceful 3D positions for:
- *  - Streamlined body (head, throat pleats, arched back, slender tail stock)
- *  - Long swept-back pectoral fins
- *  - Wide horizontal tail fluke with central notch
- *  - Curved dorsal fin
- *  - Surrounding bioluminescent stardust
- *
- * Also computes initial scattered 3D positions, sphere target positions,
- * and radial explosion vectors for the 4-phase opening choreography.
+ * Procedural 3D Humpback Whale particle cloud generator (Pass 2 - Anatomically Refined).
+ * Generates 28,000 structured particles with surface normals for Fresnel rim lighting:
+ *  - Golden-angle Fibonacci celestial sphere + 3 tilted orbital rings + inner core
+ *  - Broad U-shaped humpback rostrum, cranium arch, 18 throat pleats, 22 meridian lines,
+ *    S-curved mouth cleft, supraorbital brow, muscular caudal peduncle
+ *  - Swept scythe pectoral wings with tubercles & natural downward dihedral
+ *  - S-curved crescent butterfly tail fluke with sharp pointed tips & central V-notch
+ *  - Falcate dorsal fin with smooth base fillet
+ *  - Tip-aligned helical vortex wake + wide 3D parallax stardust
  */
 
 function randRange(min, max) {
   return min + Math.random() * (max - min);
 }
 
-/**
- * Smooth hermite interpolation
- */
 function smoothstep(edge0, edge1, x) {
   const t = Math.max(0, Math.min(1, (x - edge0) / (edge1 - edge0)));
   return t * t * (3 - 2 * t);
 }
 
 /**
- * Spine vertical curve along body parameter t in [0, 1] (0 = snout, 1 = tail base)
+ * Graceful diving/ascending S-curve spine along body parameter t in [0, 1] (0 = snout, 1 = tail base)
  */
-function getSpineY(t) {
-  // Subtle graceful arch: head slightly lifted, back gently curved, tail dips softly
-  return Math.sin(t * Math.PI * 1.15) * 0.7 - t * 0.45 + 0.15;
+export function getSpineY(t) {
+  return 0.54 * Math.sin(t * Math.PI * 1.28 - 0.1) - 0.44 * Math.pow(t, 1.55) + 0.16;
 }
 
 /**
- * Cross-section dimensions at body parameter t in [0, 1]
+ * Cross-section profile along t in [0, 1]
+ * Broad rounded U-shaped whale snout + full throat + muscular caudal peduncle
  */
-function getBodyProfile(t) {
-  // Snout roundedness
-  const headRise = Math.pow(smoothstep(0.0, 0.24, t), 0.55);
-  // Taper toward the tail peduncle
-  const tailTaper = Math.pow(1.0 - smoothstep(0.26, 1.0, t), 1.38);
+export function getBodyProfile(t) {
+  // Rapid rounded expansion from t=0 so the snout is a broad U-shape, not a sharp cone
+  const snoutWidthRise = Math.pow(smoothstep(0.0, 0.22, t), 0.36);
+  const snoutHeightRise = Math.pow(smoothstep(0.0, 0.24, t), 0.42);
+  const tailTaper = Math.pow(1.0 - smoothstep(0.24, 1.0, t), 1.24);
 
-  // Horizontal half-width (widest around pectoral region t ~ 0.25)
-  const halfWidth = (0.14 + 2.15 * headRise * tailTaper) * (1.0 - 0.15 * smoothstep(0.75, 1.0, t));
+  // Lateral width: wide across pectoral shoulders, gracefully compressed at peduncle
+  const peduncleCompress = 1.0 - 0.56 * smoothstep(0.66, 1.0, t);
+  const halfWidth = (0.28 + 2.15 * snoutWidthRise * tailTaper) * peduncleCompress;
 
-  // Upper height (back)
-  const backArch = 1.0 + 0.12 * Math.sin(smoothstep(0.15, 0.65, t) * Math.PI);
-  const topHeight = (0.18 + 1.62 * headRise * Math.pow(1.0 - smoothstep(0.3, 1.0, t), 1.18)) * backArch;
+  // Dorsal arch & peduncle keel
+  const rostrumProfile = 0.78 + 0.22 * smoothstep(0.05, 0.24, t);
+  const backArch = 1.0 + 0.15 * Math.sin(smoothstep(0.16, 0.62, t) * Math.PI);
+  const peduncleKeel = 0.36 * smoothstep(0.72, 1.0, t) + 0.14 * (1.0 - smoothstep(0.0, 0.2, t));
+  const topHeight =
+    (0.22 + 1.54 * snoutHeightRise * Math.pow(1.0 - smoothstep(0.28, 1.0, t), 1.16)) *
+      rostrumProfile *
+      backArch +
+    peduncleKeel * 0.55;
 
-  // Lower height (full throat/belly of a baleen whale, tapering cleanly after mid-body)
-  const throatBulge = 1.0 + 0.28 * Math.sin(smoothstep(0.04, 0.46, t) * Math.PI);
+  // Deep arched mandible & expandable ventral throat pouch (t in [0.04, 0.50])
+  const throatBulge = 1.0 + 0.32 * Math.sin(smoothstep(0.04, 0.48, t) * Math.PI);
   const bottomHeight =
-    (0.14 + 1.72 * Math.pow(smoothstep(0.0, 0.22, t), 0.62) * Math.pow(1.0 - smoothstep(0.28, 0.98, t), 1.48)) *
-    throatBulge;
+    (0.2 +
+      1.72 *
+        Math.pow(smoothstep(0.0, 0.22, t), 0.46) *
+        Math.pow(1.0 - smoothstep(0.28, 0.98, t), 1.44)) *
+      throatBulge +
+    peduncleKeel * 0.45;
 
   return { halfWidth, topHeight, bottomHeight };
 }
 
+function normalizeVec3(x, y, z) {
+  const len = Math.hypot(x, y, z) || 1;
+  return [x / len, y / len, z / len];
+}
+
 /**
  * Generates all particle buffer attributes for the scene.
- * @param {number} totalCount Total number of particles (default 22000)
+ * @param {number} totalCount Total number of particles (default 28000)
  */
-export function generateParticleData(totalCount = 22000) {
+export function generateParticleData(totalCount = 28000) {
   const scatterPos = new Float32Array(totalCount * 3);
   const spherePos = new Float32Array(totalCount * 3);
   const explodeDir = new Float32Array(totalCount * 3);
   const whalePos = new Float32Array(totalCount * 3);
+  const whaleNormal = new Float32Array(totalCount * 3);
   const randomData = new Float32Array(totalCount * 4);
   // randomData: [sizeFactor, phaseOffset, brightness, partType]
-  // partType: 0.0 = body, 0.5 = fins / luminous ridges, 1.0 = ambient stardust
+  // partType: 0.0 = body skin/interior, 0.5 = streamlines/pleats/fins/jaw, 1.0 = wake/stardust
 
-  const bodyCount = Math.floor(totalCount * 0.58);      // ~12,760
-  const pectoralCount = Math.floor(totalCount * 0.15);  // ~3,300 (1,650 per fin)
-  const flukeCount = Math.floor(totalCount * 0.13);     // ~2,860
-  const dorsalCount = Math.floor(totalCount * 0.02);    // ~440
-  const ambientCount = totalCount - bodyCount - pectoralCount - flukeCount - dorsalCount;
+  // Pre-build shuffled sphere positions so Fibonacci sphere is evenly distributed across all whale parts
+  const sphereTemp = new Float32Array(totalCount * 3);
+  const fibCount = Math.floor(totalCount * 0.72);
+  const ringCount = Math.floor(totalCount * 0.14);
+  const goldenAngle = Math.PI * (3 - Math.sqrt(5));
+
+  for (let i = 0; i < totalCount; i++) {
+    const i3 = i * 3;
+    let sx, sy, sz;
+
+    if (i < fibCount) {
+      const yUnit = 1.0 - (2.0 * (i + 0.5)) / fibCount;
+      const rUnit = Math.sqrt(Math.max(0.0, 1.0 - yUnit * yUnit));
+      const theta = goldenAngle * i;
+      const r = 5.3 + randRange(-0.11, 0.11);
+      sx = r * rUnit * Math.cos(theta);
+      sy = r * yUnit;
+      sz = r * rUnit * Math.sin(theta);
+    } else if (i < fibCount + ringCount) {
+      const ringIdx = i % 3;
+      const angle = Math.random() * Math.PI * 2;
+      const r = randRange(5.65, 6.85);
+      const thicknessY = randRange(-0.12, 0.12);
+      const rx = r * Math.cos(angle);
+      const ry = thicknessY;
+      const rz = r * Math.sin(angle);
+
+      const tiltX = ringIdx === 0 ? 0.18 : ringIdx === 1 ? 0.62 : -0.54;
+      const tiltZ = ringIdx === 0 ? -0.12 : ringIdx === 1 ? 0.44 : 0.48;
+      const cosX = Math.cos(tiltX);
+      const sinX = Math.sin(tiltX);
+      const y1 = ry * cosX - rz * sinX;
+      const z1 = ry * sinX + rz * cosX;
+      const cosZ = Math.cos(tiltZ);
+      const sinZ = Math.sin(tiltZ);
+      sx = rx * cosZ - y1 * sinZ;
+      sy = rx * sinZ + y1 * cosZ;
+      sz = z1;
+    } else {
+      const spTheta = Math.random() * Math.PI * 2;
+      const spPhi = Math.acos(2 * Math.random() - 1);
+      const r = 3.7 * Math.pow(Math.random(), 0.72);
+      sx = r * Math.sin(spPhi) * Math.cos(spTheta);
+      sy = r * Math.cos(spPhi);
+      sz = r * Math.sin(spPhi) * Math.sin(spTheta);
+    }
+
+    sphereTemp[i3] = sx;
+    sphereTemp[i3 + 1] = sy;
+    sphereTemp[i3 + 2] = sz;
+  }
+
+  const slotOrder = new Uint32Array(totalCount);
+  for (let i = 0; i < totalCount; i++) slotOrder[i] = i;
+  for (let i = totalCount - 1; i > 0; i--) {
+    const j = Math.floor(Math.random() * (i + 1));
+    const tmp = slotOrder[i];
+    slotOrder[i] = slotOrder[j];
+    slotOrder[j] = tmp;
+  }
+
+  const bodyTotal = Math.floor(totalCount * 0.55);      // 15,400
+  const pectoralTotal = Math.floor(totalCount * 0.17);  // 4,760 (2,380 per side)
+  const flukeTotal = Math.floor(totalCount * 0.135);    // 3,780
+  const dorsalTotal = Math.floor(totalCount * 0.025);   // 700
+  const wakeAndAmbientTotal = totalCount - bodyTotal - pectoralTotal - flukeTotal - dorsalTotal;
 
   let idx = 0;
 
-  const pushWhalePoint = (wx, wy, wz, brightness, partType, sizeScale = 1.0) => {
+  const pushWhalePoint = (
+    wx,
+    wy,
+    wz,
+    nx,
+    ny,
+    nz,
+    brightness,
+    partType,
+    sizeScale = 1.0
+  ) => {
+    if (idx >= totalCount) return;
     const i3 = idx * 3;
     const i4 = idx * 4;
 
@@ -85,7 +170,12 @@ export function generateParticleData(totalCount = 22000) {
     whalePos[i3 + 1] = wy;
     whalePos[i3 + 2] = wz;
 
-    // 1) Initial scattered position: wide 3D cosmic field
+    const [unx, uny, unz] = normalizeVec3(nx, ny, nz);
+    whaleNormal[i3] = unx;
+    whaleNormal[i3 + 1] = uny;
+    whaleNormal[i3 + 2] = unz;
+
+    // 1) Initial scattered 3D cosmic field
     const sTheta = Math.random() * Math.PI * 2;
     const sPhi = Math.acos(2 * Math.random() - 1);
     const sRadius = randRange(16, 48);
@@ -93,36 +183,22 @@ export function generateParticleData(totalCount = 22000) {
     scatterPos[i3 + 1] = sRadius * Math.cos(sPhi) * 0.72;
     scatterPos[i3 + 2] = sRadius * Math.sin(sPhi) * Math.sin(sTheta);
 
-    // 2) Sphere formation target: luminous hollow shell + dense glowing core + subtle equatorial band
-    const u = Math.random();
-    const spTheta = Math.random() * Math.PI * 2;
-    const spPhi = Math.acos(2 * Math.random() - 1);
-    let spR;
-    if (u < 0.76) {
-      // Crisp outer energy shell
-      spR = 5.4 + randRange(-0.22, 0.22);
-    } else if (u < 0.92) {
-      // Inner nebula layers
-      spR = 5.4 * Math.cbrt(Math.random()) * 0.88;
-    } else {
-      // Delicate outer halo ring
-      spR = randRange(5.7, 6.8);
-    }
-    spherePos[i3] = spR * Math.sin(spPhi) * Math.cos(spTheta);
-    spherePos[i3 + 1] = spR * Math.cos(spPhi);
-    spherePos[i3 + 2] = spR * Math.sin(spPhi) * Math.sin(spTheta);
+    // 2) Shuffled structured sphere slot
+    const spSlot3 = slotOrder[idx] * 3;
+    spherePos[i3] = sphereTemp[spSlot3];
+    spherePos[i3 + 1] = sphereTemp[spSlot3 + 1];
+    spherePos[i3 + 2] = sphereTemp[spSlot3 + 2];
 
-    // 3) Explosion direction & velocity magnitude
-    // Bias slightly outward from center with varied speeds for dramatic shockwave burst
+    // 3) Outward radial explosion direction for Cubic Bezier P1
     const eTheta = Math.random() * Math.PI * 2;
     const ePhi = Math.acos(2 * Math.random() - 1);
-    const speed = randRange(11.0, 26.0) * (partType > 0.8 ? 1.35 : 1.0);
+    const speed = randRange(10.5, 25.0) * (partType > 0.8 ? 1.3 : 1.0);
     explodeDir[i3] = Math.sin(ePhi) * Math.cos(eTheta) * speed;
     explodeDir[i3 + 1] = Math.cos(ePhi) * speed;
     explodeDir[i3 + 2] = Math.sin(ePhi) * Math.sin(eTheta) * speed;
 
     // 4) Per-particle attributes
-    randomData[i4] = sizeScale * randRange(0.65, 1.45);
+    randomData[i4] = sizeScale * randRange(0.7, 1.35);
     randomData[i4 + 1] = Math.random() * Math.PI * 2;
     randomData[i4 + 2] = brightness;
     randomData[i4 + 3] = partType;
@@ -130,187 +206,290 @@ export function generateParticleData(totalCount = 22000) {
     idx++;
   };
 
-  const bodyLength = 18.2;
+  const bodyLength = 19.0;
 
-  // --- 1. WHALE BODY ---
-  for (let i = 0; i < bodyCount; i++) {
-    // Slightly denser around head and mid-body where surface area is larger
-    let t = Math.random();
-    t = Math.pow(t, 0.88);
-
+  const evalTorsoPoint = (t, angle, radialFactor) => {
     const x = (0.5 - t) * bodyLength;
     const spineY = getSpineY(t);
     const { halfWidth, topHeight, bottomHeight } = getBodyProfile(t);
 
-    // Angle around cross-section
-    let angle = Math.random() * Math.PI * 2;
-
-    // Emphasize dorsal ridge, ventral pleats, and mouth line for crisp silhouette
-    let brightness = randRange(0.55, 0.95);
-    let sizeScale = 1.0;
-    let partType = 0.0;
-
-    const rChoice = Math.random();
-    if (rChoice < 0.08 && t < 0.28) {
-      // Mouth / jawline contour
-      const side = Math.random() < 0.5 ? 1 : -1;
-      const mouthAngle = side > 0 ? randRange(-0.18, 0.08) : Math.PI + randRange(-0.08, 0.18);
-      angle = mouthAngle;
-      brightness = randRange(0.95, 1.25);
-      sizeScale = 1.15;
-      partType = 0.5;
-    } else if (rChoice < 0.18 && t > 0.05 && t < 0.48) {
-      // Ventral throat pleats (parallel glowing grooves underneath)
-      const pleatIndex = Math.floor(Math.random() * 9) - 4;
-      angle = -Math.PI * 0.5 + pleatIndex * 0.13 + randRange(-0.015, 0.015);
-      brightness = randRange(0.85, 1.15);
-      partType = 0.5;
-    }
-
     const cosA = Math.cos(angle);
     const sinA = Math.sin(angle);
-
-    // Slight shell thickness + subtle internal volume (14% interior)
-    const radialFactor =
-      Math.random() < 0.86
-        ? randRange(0.94, 1.02)
-        : Math.pow(Math.random(), 0.5) * 0.92;
-
-    // Flatter top on the snout, sleeker sides toward the tail stock
     const verticalRadius = sinA >= 0 ? topHeight : bottomHeight;
+
     let y = spineY + sinA * verticalRadius * radialFactor;
-    let z = cosA * halfWidth * radialFactor;
+    const z = cosA * halfWidth * radialFactor;
 
-    // Subtle rostrum flattening on the very front of the head
+    // Gentle rostrum flattening on upper front snout
     if (t < 0.14 && sinA > 0) {
-      y -= (0.14 - t) * 1.1 * sinA;
+      y -= (0.14 - t) * 0.75 * sinA;
     }
 
-    // Subtle ridge highlight along top and bottom silhouette
-    if (Math.abs(sinA) > 0.92 && radialFactor > 0.94) {
-      brightness = Math.max(brightness, randRange(0.95, 1.2));
-    }
+    const ny = sinA / Math.max(verticalRadius, 0.15);
+    const nz = cosA / Math.max(halfWidth, 0.15);
+    const nx = t < 0.2 ? (0.2 - t) * 1.6 : -(t - 0.35) * 0.35;
 
-    pushWhalePoint(x, y, z, brightness, partType, sizeScale);
+    return { x, y, z, nx, ny, nz };
+  };
+
+  // --- 1. WHALE BODY ---
+  const mouthCount = 560;
+  const browCount = 80;
+  const pleatCount = 2600;
+  const meridianCount = 2800;
+  const skinCount = bodyTotal - mouthCount - browCount - pleatCount - meridianCount;
+
+  // 1a. Explicit S-curved glowing mouth cleft
+  for (let i = 0; i < mouthCount; i++) {
+    const t = randRange(0.008, 0.245);
+    const side = i % 2 === 0 ? 1 : -1;
+    const sCurve = -0.09 * Math.sin(smoothstep(0.008, 0.24, t) * Math.PI * 1.3) + 0.04;
+    const angle = side > 0 ? sCurve + randRange(-0.016, 0.016) : Math.PI - sCurve + randRange(-0.016, 0.016);
+    const p = evalTorsoPoint(t, angle, 1.005);
+    pushWhalePoint(p.x, p.y, p.z, p.nx, p.ny, p.nz, randRange(1.02, 1.32), 0.5, 1.1);
   }
 
-  // --- 2. PECTORAL FINS (Left & Right) ---
-  const perPectoral = Math.floor(pectoralCount / 2);
-  for (let side of [-1, 1]) {
-    for (let i = 0; i < perPectoral; i++) {
-      // u: 0 (shoulder) -> 1 (wingtip)
-      const u = Math.pow(Math.random(), 0.82);
-      // v: -1 (trailing edge) -> +1 (leading edge)
-      const v = randRange(-1, 1);
+  // 1b. Supraorbital brow / eye accent at t ~ 0.22
+  for (let i = 0; i < browCount; i++) {
+    const side = i % 2 === 0 ? 1 : -1;
+    const t = 0.22 + randRange(-0.014, 0.014);
+    const angle = side > 0 ? 0.12 + randRange(-0.025, 0.025) : Math.PI - 0.12 + randRange(-0.025, 0.025);
+    const p = evalTorsoPoint(t, angle, 1.02);
+    pushWhalePoint(p.x, p.y, p.z, p.nx, p.ny, p.nz, randRange(1.15, 1.38), 0.5, 1.14);
+  }
 
-      // Attachment point on lower-side of torso
-      const baseX = 3.4;
+  // 1c. 18 continuous ventral throat pleat curves (t in [0.03, 0.50])
+  const numPleats = 18;
+  for (let i = 0; i < pleatCount; i++) {
+    const pleatIdx = i % numPleats;
+    const pleatFrac = (pleatIdx / (numPleats - 1)) * 2 - 1;
+    const t = randRange(0.03, 0.5);
+    const spread = 0.9 - 0.22 * smoothstep(0.32, 0.5, t);
+    const angle = -Math.PI * 0.5 + pleatFrac * spread + randRange(-0.008, 0.008);
+    const p = evalTorsoPoint(t, angle, 1.004);
+    const fadeEnds = smoothstep(0.03, 0.08, t) * (1.0 - smoothstep(0.42, 0.5, t));
+    const b = randRange(0.84, 1.15) * (0.65 + 0.35 * fadeEnds);
+    pushWhalePoint(p.x, p.y, p.z, p.nx, p.ny, p.nz, b, 0.5, 0.96);
+  }
+
+  // 1d. 22 longitudinal meridian streamlines running head-to-tail
+  const numMeridians = 22;
+  for (let i = 0; i < meridianCount; i++) {
+    const mIdx = i % numMeridians;
+    const t = Math.pow(Math.random(), 0.88);
+    const baseAngle = (mIdx / numMeridians) * Math.PI * 2;
+    const angle = baseAngle + randRange(-0.012, 0.012);
+    const p = evalTorsoPoint(t, angle, 1.003);
+    const dorsalBoost = Math.sin(angle) > 0.7 ? 1.12 : 0.94;
+    pushWhalePoint(p.x, p.y, p.z, p.nx, p.ny, p.nz, randRange(0.76, 1.06) * dorsalBoost, 0.5, 0.92);
+  }
+
+  // 1e. Smooth surface skin + subtle 10% soft subsurface interior
+  for (let i = 0; i < skinCount; i++) {
+    const t = Math.pow(Math.random(), 0.88);
+    const angle = Math.random() * Math.PI * 2;
+    const isInterior = Math.random() < 0.1;
+    const radialFactor = isInterior
+      ? Math.pow(Math.random(), 0.55) * 0.9
+      : randRange(0.97, 1.01);
+
+    const p = evalTorsoPoint(t, angle, radialFactor);
+    const sinA = Math.sin(angle);
+
+    let brightness = isInterior ? randRange(0.26, 0.42) : randRange(0.55, 0.92);
+    if (!isInterior && Math.abs(sinA) > 0.9) {
+      brightness = Math.max(brightness, randRange(0.88, 1.14));
+    }
+    pushWhalePoint(p.x, p.y, p.z, p.nx, p.ny, p.nz, brightness, 0.0, isInterior ? 0.85 : 1.0);
+  }
+
+  // --- 2. PECTORAL FINS (Swept scythe wings with natural downward dihedral) ---
+  const perPectoral = Math.floor(pectoralTotal / 2);
+  const pecTipPos = { 1: null, [-1]: null };
+  for (const side of [-1, 1]) {
+    const evalPec = (u, v) => {
+      const baseX = 3.5;
       const baseY = -0.82;
-      const baseZ = side * 1.65;
+      const baseZ = side * 1.48;
+      const finLength = 5.45;
 
-      const finLength = 5.9;
-      // Graceful sweep backward and slightly downward with upward tip flare
-      const sweepX = -u * 3.15 - Math.pow(u, 2.0) * 1.35;
-      const dropY = -Math.sin(u * Math.PI * 0.72) * 1.45 + Math.pow(u, 3.0) * 0.45;
+      const shoulderFlare = 1.0 + 0.42 * (1.0 - smoothstep(0.0, 0.18, u));
+      // Graceful scythe sweep backward
+      const sweepX = -u * 2.85 - Math.pow(u, 2.0) * 1.55;
+      // Gentle downward & outward arch (never curling awkwardly above the spine)
+      const dropY = -u * 1.12 - Math.sin(u * Math.PI) * 0.62;
       const spanZ = side * (u * finLength);
 
-      // Wing chord width tapers toward tip
-      const chord = (1.32 * (1.0 - Math.pow(u, 1.35)) + 0.12) * smoothstep(0.0, 0.08, u + 0.05);
-      // Subtle humpback tubercles along the leading edge
-      const tubercle = v > 0.65 ? Math.sin(u * Math.PI * 7.0) * 0.09 : 0.0;
+      const chord =
+        (1.22 * (1.0 - Math.pow(u, 1.35)) + 0.08 * (1.0 - Math.pow(u, 2.5))) *
+        shoulderFlare *
+        smoothstep(0.0, 0.06, u + 0.04);
 
+      const tubercle = v > 0.62 ? Math.sin(u * Math.PI * 9.0) * 0.085 * (1.0 - u * 0.5) : 0.0;
       const x = baseX + sweepX + v * chord * 0.62 + tubercle;
-      const z = baseZ + spanZ + side * v * chord * 0.12;
-      // Thin airfoil cross-section
-      const thickness = (1.0 - v * v) * 0.24 * (1.0 - u * 0.75);
-      const y = baseY + dropY + randRange(-thickness, thickness) + v * 0.14;
+      const z = baseZ + spanZ + side * v * chord * 0.1;
+      const thickness = (1.0 - v * v) * 0.2 * (1.0 - u * 0.78);
+      const yOffset = randRange(-thickness, thickness);
+      const y = baseY + dropY + yOffset + v * 0.08;
+      return { x, y, z, yOffset };
+    };
 
-      // Brighter along the leading edge & wingtip
-      const edgeGlow = Math.abs(v) > 0.78 || u > 0.85 ? randRange(1.0, 1.3) : randRange(0.7, 1.0);
-      pushWhalePoint(x, y, z, edgeGlow, 0.5, randRange(0.85, 1.15));
+    pecTipPos[side] = evalPec(1.0, 0.0);
+
+    for (let i = 0; i < perPectoral; i++) {
+      const isEdge = i < perPectoral * 0.22;
+      const u = Math.pow(Math.random(), 0.85);
+      const v = isEdge
+        ? Math.random() < 0.72
+          ? randRange(0.8, 1.0)
+          : randRange(-1.0, -0.82)
+        : randRange(-1, 1);
+
+      const { x, y, z, yOffset } = evalPec(u, v);
+      const nySign = yOffset >= 0 ? 1 : -1;
+      const edgeGlow = isEdge || u > 0.88 ? randRange(1.04, 1.32) : randRange(0.66, 0.96);
+      pushWhalePoint(
+        x,
+        y,
+        z,
+        -0.12,
+        nySign * 0.95,
+        side * 0.25,
+        edgeGlow,
+        0.5,
+        isEdge ? 1.06 : 0.92
+      );
     }
   }
 
-  // --- 3. TAIL FLUKE (Horizontal Butterfly Wing with Central Notch) ---
-  for (let i = 0; i < flukeCount; i++) {
-    const side = Math.random() < 0.5 ? 1 : -1;
-    // u: 0 (centerline) -> 1 (fluke tip)
-    const u = Math.pow(Math.random(), 0.78);
-    // v: 0 (leading edge) -> 1 (trailing edge)
-    const v = Math.random();
+  // --- 3. TAIL FLUKE (S-curved Crescent Wing with Crisp Pointed Tips & Central V-Notch) ---
+  const evalFluke = (u, v, side) => {
+    const baseX = -8.95;
+    const baseY = getSpineY(0.99);
+    const halfSpan = 4.35;
 
-    const baseX = -8.75;
-    const baseY = getSpineY(0.98);
-    const halfSpan = 3.75;
-
-    // Leading edge sweeps backward cleanly
-    const leadX = baseX - Math.pow(u, 1.28) * 2.15;
-    // Trailing edge forms a graceful concave curve with a crisp central V-notch
-    const notchDepth = (1.0 - smoothstep(0.0, 0.14, u)) * 0.62;
-    const chord = (1.72 * Math.sin(Math.pow(u, 0.75) * Math.PI * 0.86) + 0.22) * (1.0 - notchDepth);
+    // S-curved swept leading edge curving gracefully to pointed outer tips
+    const leadX = baseX - Math.pow(u, 1.18) * 2.55 + Math.sin(u * Math.PI) * 0.28;
+    // Crisp central V-notch at u = 0 AND smooth taper to zero chord at u = 1 (pointed tips!)
+    const notchDepth = (1.0 - smoothstep(0.0, 0.16, u)) * 0.66;
+    const tipTaper = Math.sin(Math.pow(u, 0.72) * Math.PI);
+    const chord = (2.05 * tipTaper + 0.14 * (1.0 - Math.pow(u, 2.0))) * (1.0 - notchDepth);
     const trailX = leadX - chord;
 
     const x = leadX + v * (trailX - leadX);
-    const z = side * (0.08 + u * halfSpan);
+    const z = side * (0.05 + u * halfSpan);
+    const curlY = Math.pow(u, 1.8) * 0.42 - v * 0.14;
+    const thickness = Math.sin(v * Math.PI) * 0.16 * (1.0 - u * 0.8);
+    const yOffset = randRange(-thickness, thickness);
+    const y = baseY + curlY + yOffset;
+    return { x, y, z, yOffset };
+  };
 
-    // Subtle graceful upward curl at the tips
-    const curlY = Math.pow(u, 1.8) * 0.42 - v * 0.18;
-    const thickness = Math.sin(v * Math.PI) * 0.16 * (1.0 - u * 0.7);
-    const y = baseY + curlY + randRange(-thickness, thickness);
+  for (let i = 0; i < flukeTotal; i++) {
+    const side = i % 2 === 0 ? 1 : -1;
+    const isOutlineOrRib = i < flukeTotal * 0.26;
+    const u = Math.pow(Math.random(), 0.78);
+    let v = Math.random();
+    if (isOutlineOrRib) {
+      if (Math.random() < 0.65) {
+        v = Math.random() < 0.55 ? randRange(0.0, 0.08) : randRange(0.92, 1.0);
+      } else {
+        const rib = (Math.floor(Math.random() * 6) + 1) / 7;
+        v = rib + randRange(-0.015, 0.015);
+      }
+    }
 
-    const edgeGlow = v < 0.12 || v > 0.88 || u > 0.86 ? randRange(1.0, 1.3) : randRange(0.75, 1.05);
-    pushWhalePoint(x, y, z, edgeGlow, 0.5, randRange(0.85, 1.15));
+    const { x, y, z, yOffset } = evalFluke(u, v, side);
+    const nySign = yOffset >= 0 ? 1 : -1;
+    const edgeGlow = v < 0.1 || v > 0.9 || u > 0.86 ? randRange(1.04, 1.3) : randRange(0.72, 1.0);
+    pushWhalePoint(
+      x,
+      y,
+      z,
+      -0.1,
+      nySign * 0.96,
+      side * 0.2,
+      edgeGlow,
+      0.5,
+      isOutlineOrRib ? 1.04 : 0.92
+    );
   }
 
-  // --- 4. DORSAL FIN ---
-  for (let i = 0; i < dorsalCount; i++) {
-    const u = Math.random(); // height 0 -> 1
-    const v = Math.random(); // front -> back
+  // --- 4. FALCATE DORSAL FIN (at t = 0.67 with smooth base fillet) ---
+  for (let i = 0; i < dorsalTotal; i++) {
+    const u = Math.pow(Math.random(), 0.85);
+    const v = Math.random();
 
-    const tAnchor = 0.66;
+    const tAnchor = 0.67;
     const baseX = (0.5 - tAnchor) * bodyLength;
     const { topHeight } = getBodyProfile(tAnchor);
-    const baseY = getSpineY(tAnchor) + topHeight * 0.94;
+    const baseY = getSpineY(tAnchor) + topHeight * 0.9;
 
-    const finH = 0.95;
-    const sweepBack = Math.pow(u, 1.45) * 1.15;
-    const chord = 1.45 * (1.0 - u * 0.88);
+    const finH = 1.05;
+    const sweepBack = Math.pow(u, 1.48) * 1.25;
+    const fillet = 1.0 + 0.55 * (1.0 - smoothstep(0.0, 0.22, u));
+    const chord = 1.42 * (1.0 - u * 0.86) * fillet;
 
-    const x = baseX - sweepBack - v * chord;
+    const x = baseX - sweepBack - v * chord + 0.45 * (1.0 - u);
     const y = baseY + u * finH;
-    const thickness = 0.14 * (1.0 - u * 0.8) * Math.sin(v * Math.PI);
-    const z = randRange(-thickness, thickness);
+    const thickness = 0.13 * (1.0 - u * 0.78) * Math.sin(v * Math.PI);
+    const zOffset = randRange(-thickness, thickness);
 
-    pushWhalePoint(x, y, z, randRange(0.85, 1.15), 0.5, 0.9);
+    const edgeGlow = v < 0.14 || u > 0.82 ? randRange(1.05, 1.28) : randRange(0.82, 1.08);
+    pushWhalePoint(x, y, zOffset, 0.05, 0.25, zOffset >= 0 ? 1 : -1, edgeGlow, 0.5, 0.95);
   }
 
-  // --- 5. AMBIENT STARDUST / BIOLUMINESCENT WAKE ---
-  for (let i = 0; i < ambientCount; i++) {
-    // Drift gently around and behind the whale like ocean stardust
-    const x = randRange(-17.0, 14.0);
-    const y = randRange(-8.5, 9.0);
-    const z = randRange(-13.0, 13.0);
+  // --- 5. TIP-ALIGNED HELICAL VORTEX WAKE + ABYSSAL STARDUST ---
+  const wakeCount = Math.floor(wakeAndAmbientTotal * 0.28);
+  const ambientCount = wakeAndAmbientTotal - wakeCount;
 
-    // Keep immediate whale interior slightly clearer so silhouette pops
-    const distToCenter = Math.hypot(x * 0.45, y, z);
-    const pushOut = distToCenter < 4.5 ? 1.7 : 1.0;
+  const flukeTipPos = evalFluke(1.0, 0.5, 1);
+  const flukeTipNeg = evalFluke(1.0, 0.5, -1);
+  const tipAnchors = [
+    pecTipPos[1],
+    pecTipPos[-1],
+    flukeTipPos,
+    flukeTipNeg,
+  ];
+  for (let i = 0; i < wakeCount; i++) {
+    const anchor = tipAnchors[i % tipAnchors.length];
+    const s = Math.random();
+    const swirl = s * 5.2 + (i % 2) * Math.PI;
+    const radius = 0.06 + s * 0.55;
+    const wx = anchor.x - s * 7.2;
+    const wy = anchor.y + Math.sin(swirl) * radius + s * 0.25;
+    const wz = anchor.z + Math.cos(swirl) * radius;
+    const b = randRange(0.36, 0.68) * (1.0 - s * 0.58);
+    pushWhalePoint(wx, wy, wz, 0, 1, 0, b, 1.0, randRange(0.55, 0.9));
+  }
+
+  for (let i = 0; i < ambientCount; i++) {
+    const x = randRange(-20.0, 17.0);
+    const y = randRange(-10.5, 10.5);
+    const z = randRange(-15.0, 15.0);
+    const distToCenter = Math.hypot(x * 0.42, y, z);
+    const pushOut = distToCenter < 5.2 ? 1.85 : 1.0;
 
     pushWhalePoint(
       x,
       y * pushOut,
       z * pushOut,
-      randRange(0.32, 0.78),
+      0,
+      1,
+      0,
+      randRange(0.28, 0.72),
       1.0,
-      randRange(0.55, 1.15)
+      randRange(0.5, 1.05)
     );
   }
 
   return {
-    count: totalCount,
+    count: idx,
     scatterPos,
     spherePos,
     explodeDir,
     whalePos,
+    whaleNormal,
     randomData,
   };
 }

@@ -7,6 +7,8 @@ export const SUBJECTS = [
     name: '電磁気工学',
     enName: 'ELECTROMAGNETICS',
     accent: '#7dd3fc',
+    statusBadge: 'EXAM READY · ノート & 演習13問',
+    iconSvg: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.35" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><ellipse cx="12" cy="12" rx="10" ry="4.5" transform="rotate(30 12 12)"/><ellipse cx="12" cy="12" rx="10" ry="4.5" transform="rotate(-30 12 12)"/></svg>`,
     shortDesc: '電磁誘導・単極誘導・変位電流・マクスウェル方程式など、定期試験の◎重要箇所と演習問題を徹底解説。',
     overview:
       '電磁誘導の法則（ファラデー・レンツ）、単極誘導とスイッチ付き回路の論述対策、インダクタンス・過渡現象・電磁振動、変位電流、そしてマクスウェルの方程式まで、授業ノートと演習問題をもとに体系的に解説・補足するページです。',
@@ -27,6 +29,7 @@ export const SUBJECTS = [
     name: 'エレクトロニクスの基礎',
     enName: 'FUNDAMENTALS OF ELECTRONICS',
     accent: '#93c5fd',
+    iconSvg: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.35" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h5l3-5v10l-3-5"/><path d="M12 12h8"/><path d="M16 8v8"/></svg>`,
     shortDesc: '半導体・ダイオード・トランジスタなど、電子デバイスの動作原理を基礎から補足します。',
     overview:
       'キャリア（電子・正孔）の振る舞いから、pn接合、ダイオード、トランジスタの増幅・スイッチング動作まで、電子回路の土台となる原理をまとめます。',
@@ -62,6 +65,7 @@ export const SUBJECTS = [
     name: '電気回路2',
     enName: 'ELECTRIC CIRCUITS 2',
     accent: '#a5f3fc',
+    iconSvg: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.35" stroke-linecap="round" stroke-linejoin="round"><path d="M2 12h3l2-5 3 10 3-10 2 5h7"/><circle cx="19" cy="12" r="2"/></svg>`,
     shortDesc: '直流・交流回路の解析手法、フェーザ表示、過渡現象の解き方をステップ別に解説します。',
     overview:
       'オームの法則・キルヒホッフの法則を出発点に、テブナンの定理、複素数を用いた交流回路計算、RLC回路の過渡応答や周波数特性までを体系的に補足します。',
@@ -97,6 +101,7 @@ export const SUBJECTS = [
     name: '電気統計学',
     enName: 'ELECTRICAL STATISTICS',
     accent: '#c4b5fd',
+    iconSvg: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.35" stroke-linecap="round" stroke-linejoin="round"><path d="M3 19h18"/><path d="M4 17c3 0 4.5-11 8-11s5 11 8 11"/><line x1="12" y1="6" x2="12" y2="19" stroke-dasharray="2 2"/></svg>`,
     shortDesc: '確率分布・データ解析・推定や検定など、工学データの扱い方をわかりやすく補足します。',
     overview:
       '測定誤差の扱いや確率変数、正規分布・ポアソン分布などの主要分布、統計的推定・仮説検定まで、電気・電子工学で活きる統計の考え方を整理します。',
@@ -132,6 +137,7 @@ export const SUBJECTS = [
     name: '精密加工法',
     enName: 'PRECISION MACHINING',
     accent: '#bae6fd',
+    iconSvg: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.35" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="7"/><circle cx="12" cy="12" r="2.2"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M4.9 4.9l2.1 2.1M17 17l2.1 2.1"/></svg>`,
     shortDesc: '切削・研削・微細加工の原理と、高精度なものづくりを支える計測・誤差要因を補足します。',
     overview:
       '機械加工の基礎から、研削・研磨・放電加工・レーザー加工などの精密・微細加工技術、加工精度を左右する熱変形や振動要因までをわかりやすく整理します。',
@@ -167,6 +173,7 @@ export const SUBJECTS = [
     name: 'コンピュータシステム1',
     enName: 'COMPUTER SYSTEMS 1',
     accent: '#99f6e4',
+    iconSvg: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.35" stroke-linecap="round" stroke-linejoin="round"><rect x="7" y="7" width="10" height="10" rx="1.5"/><path d="M10 3v4M14 3v4M10 17v4M14 17v4M3 10h4M3 14h4M17 10h4M17 14h4"/></svg>`,
     shortDesc: '2進数・論理回路・CPUの動作原理など、コンピュータが動くしくみを基礎から解説します。',
     overview:
       '情報の数値表現（2進数・補数・浮動小数点）から、論理ゲート・組み合わせ回路・順序回路、CPUの命令実行サイクルまでを段階的に解説・補足します。',
@@ -202,6 +209,7 @@ export const SUBJECTS = [
     name: 'プログラミング実習2',
     enName: 'PROGRAMMING PRACTICE 2',
     accent: '#86efac',
+    iconSvg: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.35" stroke-linecap="round" stroke-linejoin="round"><polyline points="8 8 4 12 8 16"/><polyline points="16 8 20 12 16 16"/><line x1="13.5" y1="6" x2="10.5" y2="18"/></svg>`,
     shortDesc: '実践的なプログラム設計・データ構造・デバッグの進め方をコード例とともに補足します。',
     overview:
       '関数分割や構造体・ポインタ・配列処理、アルゴリズムの実装、エラー原因の切り分け方まで、実習課題を進めるうえで役立つ実践的なポイントを解説・補足するページです。',

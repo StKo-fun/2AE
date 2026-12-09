@@ -10,17 +10,19 @@ import {
   shockwaveFragmentShader,
 } from './particleShaders.js';
 
-// Easing helpers
 const clamp01 = (v) => Math.max(0, Math.min(1, v));
 const easeInOutCubic = (t) => (t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2);
 const easeOutCubic = (t) => 1 - Math.pow(1 - t, 3);
 const easeInExpo = (t) => (t === 0 ? 0 : Math.pow(2, 10 * t - 10));
-const easeOutQuart = (t) => 1 - Math.pow(1 - t, 4);
 
 export class WhaleScene {
   /**
    * @param {HTMLCanvasElement} canvas
-   * @param {{ onPhaseChange?: (phase: string) => void, onIntroComplete?: () => void }} callbacks
+   * @param {{
+   *   onPhaseChange?: (phase: string) => void,
+   *   onProgress?: (progress: number) => void,
+   *   onIntroComplete?: () => void
+   * }} callbacks
    */
   constructor(canvas, callbacks = {}) {
     this.canvas = canvas;
@@ -37,13 +39,14 @@ export class WhaleScene {
     this.currentPhase = 'scatter';
     this.introCompleted = false;
 
-    // Interactive camera controls (parallax + drag orbit)
+    // Camera parallax, damped drag inertia, and seamless auto-orbit
     this.pointer = { x: 0, y: 0 };
     this.targetPointer = { x: 0, y: 0 };
     this.isDragging = false;
     this.dragStart = { x: 0, y: 0 };
     this.orbitOffset = { yaw: 0, pitch: 0 };
     this.targetOrbitOffset = { yaw: 0, pitch: 0 };
+    this.dragVelocity = { yaw: 0, pitch: 0 };
     this.autoOrbitYaw = 0;
     this.scrollProgress = 0;
 
@@ -68,28 +71,29 @@ export class WhaleScene {
     });
     this.renderer.setSize(this.width, this.height);
     this.renderer.setPixelRatio(this.pixelRatio);
-    this.renderer.setClearColor(0x030712, 1);
+    this.renderer.setClearColor(0x02050e, 1);
     this.renderer.toneMapping = THREE.ACESFilmicToneMapping;
-    this.renderer.toneMappingExposure = 1.05;
+    this.renderer.toneMappingExposure = 1.02;
   }
 
   _initScene() {
     this.scene = new THREE.Scene();
-    this.scene.fog = new THREE.FogExp2(0x030712, 0.011);
+    this.scene.fog = new THREE.FogExp2(0x02050e, 0.0095);
 
-    this.camera = new THREE.PerspectiveCamera(48, this.width / this.height, 0.1, 200);
-    this.camera.position.set(0, 0.5, 28);
+    this.camera = new THREE.PerspectiveCamera(46, this.width / this.height, 0.1, 220);
+    this.camera.position.set(0, 0.5, 29);
     this.camera.lookAt(0, 0, 0);
   }
 
   _initParticles() {
-    const data = generateParticleData(22000);
+    const data = generateParticleData(28000);
     const geometry = new THREE.BufferGeometry();
 
     geometry.setAttribute('position', new THREE.BufferAttribute(data.scatterPos, 3));
     geometry.setAttribute('aSpherePos', new THREE.BufferAttribute(data.spherePos, 3));
     geometry.setAttribute('aExplodeDir', new THREE.BufferAttribute(data.explodeDir, 3));
     geometry.setAttribute('aWhalePos', new THREE.BufferAttribute(data.whalePos, 3));
+    geometry.setAttribute('aNormal', new THREE.BufferAttribute(data.whaleNormal, 3));
     geometry.setAttribute('aRandom', new THREE.BufferAttribute(data.randomData, 4));
 
     this.uniforms = {
@@ -97,8 +101,9 @@ export class WhaleScene {
       uPixelRatio: { value: this.pixelRatio },
       uGather: { value: 0 },
       uSphereSpin: { value: 0 },
+      uSwell: { value: 0 },
       uCollapse: { value: 0 },
-      uExplode: { value: 0 },
+      uPostExplode: { value: 0 },
       uWhaleMorph: { value: 0 },
       uSwim: { value: 0 },
       uFlash: { value: 0 },
@@ -114,41 +119,49 @@ export class WhaleScene {
     });
 
     this.whalePoints = new THREE.Points(geometry, material);
-    // Slight heroic tilt so the whale glides diagonally upward with grace
-    this.whalePoints.rotation.set(0.06, -0.18, 0.08);
+    // Graceful upward-gliding heroic tilt
+    this.whalePoints.rotation.set(0.05, -0.18, 0.07);
     this.scene.add(this.whalePoints);
   }
 
   _initBackgroundStars() {
-    const starCount = 900;
-    const positions = new Float32Array(starCount * 3);
-    for (let i = 0; i < starCount; i++) {
-      const r = 45 + Math.random() * 65;
-      const theta = Math.random() * Math.PI * 2;
-      const phi = Math.acos(2 * Math.random() - 1);
-      positions[i * 3] = r * Math.sin(phi) * Math.cos(theta);
-      positions[i * 3 + 1] = r * Math.cos(phi);
-      positions[i * 3 + 2] = r * Math.sin(phi) * Math.sin(theta);
+    this.starLayers = [];
+    const layerConfigs = [
+      { count: 950, minR: 48, maxR: 120, color: 0x93c5fd, size: 0.18, opacity: 0.28 },
+      { count: 320, minR: 52, maxR: 115, color: 0xf8fafc, size: 0.30, opacity: 0.42 },
+    ];
+
+    for (const cfg of layerConfigs) {
+      const positions = new Float32Array(cfg.count * 3);
+      for (let i = 0; i < cfg.count; i++) {
+        const r = cfg.minR + Math.random() * (cfg.maxR - cfg.minR);
+        const theta = Math.random() * Math.PI * 2;
+        const phi = Math.acos(2 * Math.random() - 1);
+        positions[i * 3] = r * Math.sin(phi) * Math.cos(theta);
+        positions[i * 3 + 1] = r * Math.cos(phi);
+        positions[i * 3 + 2] = r * Math.sin(phi) * Math.sin(theta);
+      }
+
+      const geo = new THREE.BufferGeometry();
+      geo.setAttribute('position', new THREE.BufferAttribute(positions, 3));
+
+      const mat = new THREE.PointsMaterial({
+        color: cfg.color,
+        size: cfg.size,
+        transparent: true,
+        opacity: cfg.opacity,
+        blending: THREE.AdditiveBlending,
+        depthWrite: false,
+      });
+
+      const pts = new THREE.Points(geo, mat);
+      this.scene.add(pts);
+      this.starLayers.push(pts);
     }
-
-    const geo = new THREE.BufferGeometry();
-    geo.setAttribute('position', new THREE.BufferAttribute(positions, 3));
-
-    const mat = new THREE.PointsMaterial({
-      color: 0xdbeafe,
-      size: 0.22,
-      transparent: true,
-      opacity: 0.35,
-      blending: THREE.AdditiveBlending,
-      depthWrite: false,
-    });
-
-    this.bgStars = new THREE.Points(geo, mat);
-    this.scene.add(this.bgStars);
   }
 
   _initShockwave() {
-    const geo = new THREE.PlaneGeometry(34, 34);
+    const geo = new THREE.PlaneGeometry(38, 38);
     this.shockwaveUniforms = {
       uProgress: { value: 1.0 },
     };
@@ -172,11 +185,12 @@ export class WhaleScene {
     const renderPass = new RenderPass(this.scene, this.camera);
     this.composer.addPass(renderPass);
 
+    // Calibrated subtle luminous bloom so stars & whale stay razor-sharp
     this.bloomPass = new UnrealBloomPass(
       new THREE.Vector2(this.width, this.height),
-      0.72,  // strength
-      0.55,  // radius
-      0.18   // threshold
+      0.54, // strength
+      0.62, // radius
+      0.26  // threshold
     );
     this.composer.addPass(this.bloomPass);
   }
@@ -205,20 +219,27 @@ export class WhaleScene {
         const dy = e.clientY - this.dragStart.y;
         this.dragStart.x = e.clientX;
         this.dragStart.y = e.clientY;
-        this.targetOrbitOffset.yaw -= dx * 0.0055;
+
+        const dYaw = -dx * 0.0052;
+        const dPitch = dy * 0.0042;
+        this.targetOrbitOffset.yaw += dYaw;
         this.targetOrbitOffset.pitch = Math.max(
           -0.65,
-          Math.min(0.65, this.targetOrbitOffset.pitch + dy * 0.0045)
+          Math.min(0.65, this.targetOrbitOffset.pitch + dPitch)
         );
+        // Store instantaneous velocity for silky post-release inertia
+        this.dragVelocity.yaw = dYaw * 24.0;
+        this.dragVelocity.pitch = dPitch * 24.0;
       }
     };
 
     this._onPointerDown = (e) => {
-      // Only start dragging when interacting with the canvas area (not buttons/cards)
       if (e.target.closest('button, a, input, .interactive-ui')) return;
       this.isDragging = true;
       this.dragStart.x = e.clientX;
       this.dragStart.y = e.clientY;
+      this.dragVelocity.yaw = 0;
+      this.dragVelocity.pitch = 0;
     };
 
     this._onPointerUp = () => {
@@ -237,24 +258,18 @@ export class WhaleScene {
     window.addEventListener('scroll', this._onScroll, { passive: true });
   }
 
-  /**
-   * Replay the entire opening choreography from t = 0
-   */
-  replay() {
-    this.timelineTime = 0;
-    this.sphereSpinAccum = 0;
-    this.introCompleted = false;
-    this.targetOrbitOffset.yaw = 0;
-    this.targetOrbitOffset.pitch = 0;
-    this._setPhase('scatter');
-  }
-
-  /**
-   * Jump straight to the swimming whale state
-   */
   skipToWhale() {
-    this.timelineTime = 6.5;
+    this.timelineTime = 3.5;
+    this.uniforms.uGather.value = 1.0;
+    this.uniforms.uSwell.value = 0.0;
+    this.uniforms.uCollapse.value = 1.0;
+    this.uniforms.uPostExplode.value = 1.0;
+    this.uniforms.uWhaleMorph.value = 1.0;
+    this.uniforms.uSwim.value = 1.0;
+    this.uniforms.uFlash.value = 0.0;
+    this.shockwaveMesh.visible = false;
     this._setPhase('whale');
+    this.callbacks.onProgress?.(1);
     if (!this.introCompleted) {
       this.introCompleted = true;
       this.callbacks.onIntroComplete?.();
@@ -272,82 +287,81 @@ export class WhaleScene {
     this.timelineTime += dt;
     const t = this.timelineTime;
 
-    // Fast, punchy keyframe timestamps (seconds) — finishes in ~2.75s
-    const T_GATHER_START = 0.05;
-    const T_GATHER_END = 1.15;
-    const T_COLLAPSE_START = 1.25;
-    const T_COLLAPSE_END = 1.55;
-    const T_EXPLODE_START = 1.55;
-    const T_EXPLODE_PEAK = 1.75;
-    const T_WHALE_FORMED = 2.75;
+    // Fast, dramatic ~2.85s opening choreography
+    const T_GATHER_START = 0.04;
+    const T_GATHER_END = 1.12;
+    const T_COLLAPSE_START = 1.2;
+    const T_COLLAPSE_END = 1.5;
+    const T_EXPLODE_START = 1.5;
+    const T_WHALE_FORMED = 2.85;
 
-    // 1. Gather into rotating sphere
+    // 1. Gather into Keplerian Fibonacci sphere
     const gatherRaw = clamp01((t - T_GATHER_START) / (T_GATHER_END - T_GATHER_START));
     const gather = easeInOutCubic(gatherRaw);
     this.uniforms.uGather.value = gather;
 
-    // Sphere angular velocity ramps up quickly as sphere tightens and implodes
-    let spinSpeed = 1.1 + gather * 3.2;
+    let spinSpeed = 1.0 + gather * 3.1;
     if (t >= T_COLLAPSE_START && t < T_EXPLODE_START) {
       const cRaw = clamp01((t - T_COLLAPSE_START) / (T_COLLAPSE_END - T_COLLAPSE_START));
-      spinSpeed += cRaw * 9.5;
+      spinSpeed += cRaw * 9.8;
     } else if (t >= T_EXPLODE_START) {
-      spinSpeed *= Math.max(0, 1 - (t - T_EXPLODE_START) * 3.2);
+      spinSpeed *= Math.max(0, 1 - (t - T_EXPLODE_START) * 3.5);
     }
     this.sphereSpinAccum += dt * spinSpeed;
     this.uniforms.uSphereSpin.value = this.sphereSpinAccum;
 
-    // 2. Rapid Implosion (Collapse)
+    // 2. Anticipation Swell (right before collapse) + Rapid Singularity Implosion
+    let swell = 0;
+    if (t >= T_GATHER_END - 0.12 && t < T_COLLAPSE_START + 0.06) {
+      const sRaw = clamp01((t - (T_GATHER_END - 0.12)) / 0.18);
+      swell = Math.sin(sRaw * Math.PI);
+    }
+    this.uniforms.uSwell.value = swell;
+
     const collapseRaw = clamp01((t - T_COLLAPSE_START) / (T_COLLAPSE_END - T_COLLAPSE_START));
     const collapse = easeInExpo(collapseRaw);
     this.uniforms.uCollapse.value = collapse;
 
-    // 3. Explosion & Shockwave
-    let explode = 0;
-    if (t >= T_EXPLODE_START && t < T_WHALE_FORMED + 0.25) {
-      if (t < T_EXPLODE_PEAK) {
-        const up = clamp01((t - T_EXPLODE_START) / (T_EXPLODE_PEAK - T_EXPLODE_START));
-        explode = easeOutQuart(up);
-      } else {
-        const down = clamp01((t - T_EXPLODE_PEAK) / (T_WHALE_FORMED - T_EXPLODE_PEAK));
-        explode = Math.pow(1 - down, 2.1);
-      }
-    }
-    this.uniforms.uExplode.value = explode;
+    // 3. Shockwave & Cubic Bezier Explosion Gate
+    const postExplode = t >= T_EXPLODE_START ? 1.0 : 0.0;
+    this.uniforms.uPostExplode.value = postExplode;
 
-    // Shockwave ring mesh
-    if (t >= T_EXPLODE_START && t < T_EXPLODE_START + 0.75) {
+    if (t >= T_EXPLODE_START && t < T_EXPLODE_START + 0.72) {
       this.shockwaveMesh.visible = true;
-      const swProg = clamp01((t - T_EXPLODE_START) / 0.75);
+      const swProg = clamp01((t - T_EXPLODE_START) / 0.72);
       this.shockwaveUniforms.uProgress.value = easeOutCubic(swProg);
       this.shockwaveMesh.lookAt(this.camera.position);
     } else {
       this.shockwaveMesh.visible = false;
     }
 
-    // 4. Whale Morph
-    const morphRaw = clamp01((t - (T_EXPLODE_START + 0.1)) / (T_WHALE_FORMED - (T_EXPLODE_START + 0.1)));
+    // 4. Cubic Bezier Burst -> Whale Morph
+    const morphRaw = clamp01((t - T_EXPLODE_START) / (T_WHALE_FORMED - T_EXPLODE_START));
     const whaleMorph = easeInOutCubic(morphRaw);
     this.uniforms.uWhaleMorph.value = whaleMorph;
 
-    // 5. Swimming undulation
-    const swimRaw = clamp01((t - (T_WHALE_FORMED - 0.35)) / 0.75);
+    // 5. Swimming locomotion
+    const swimRaw = clamp01((t - (T_WHALE_FORMED - 0.45)) / 0.85);
     this.uniforms.uSwim.value = easeOutCubic(swimRaw);
 
-    // 6. Luminous Flash & Bloom boost at singularity / explosion peak
+    // 6. Luminous singularity flash & calibrated bloom boost
     let flash = 0;
-    if (t >= T_COLLAPSE_START && t < T_EXPLODE_START + 0.5) {
+    if (t >= T_COLLAPSE_START && t < T_EXPLODE_START + 0.48) {
       if (t < T_EXPLODE_START) {
-        flash = Math.pow(collapseRaw, 2.6) * 1.1;
+        flash = Math.pow(collapseRaw, 2.5) * 1.15;
       } else {
-        const decay = clamp01((t - T_EXPLODE_START) / 0.5);
-        flash = (1.0 - easeOutCubic(decay)) * 1.35;
+        const decay = clamp01((t - T_EXPLODE_START) / 0.48);
+        flash = (1.0 - easeOutCubic(decay)) * 1.3;
       }
     }
     this.uniforms.uFlash.value = flash;
-    this.bloomPass.strength = 0.68 + flash * 1.15;
+    this.bloomPass.strength = 0.54 + flash * 0.92;
 
-    // Phase notifications
+    // Phase & progress callbacks
+    if (!this.introCompleted) {
+      this.callbacks.onProgress?.(clamp01(t / T_WHALE_FORMED));
+    }
+
     if (t < T_GATHER_START) {
       this._setPhase('scatter');
     } else if (t < T_COLLAPSE_START) {
@@ -360,27 +374,44 @@ export class WhaleScene {
       this._setPhase('whale');
       if (!this.introCompleted) {
         this.introCompleted = true;
+        this.callbacks.onProgress?.(1);
         this.callbacks.onIntroComplete?.();
       }
     }
 
-    // --- Cinematic Camera Choreography ---
-    this.pointer.x += (this.targetPointer.x - this.pointer.x) * 0.04;
-    this.pointer.y += (this.targetPointer.y - this.pointer.y) * 0.04;
-    this.orbitOffset.yaw += (this.targetOrbitOffset.yaw - this.orbitOffset.yaw) * 0.06;
-    this.orbitOffset.pitch += (this.targetOrbitOffset.pitch - this.orbitOffset.pitch) * 0.06;
+    // --- Camera Choreography with Damped Drag Inertia & Seamless Auto-Orbit ---
+    this.pointer.x += (this.targetPointer.x - this.pointer.x) * 0.045;
+    this.pointer.y += (this.targetPointer.y - this.pointer.y) * 0.045;
 
-    // Smoothly auto-rotate around the whale whenever the user is not dragging
-    if (!this.isDragging && whaleMorph > 0.01) {
-      this.autoOrbitYaw += dt * 0.24 * whaleMorph;
+    if (!this.isDragging) {
+      this.targetOrbitOffset.yaw += this.dragVelocity.yaw * dt;
+      this.targetOrbitOffset.pitch = Math.max(
+        -0.65,
+        Math.min(0.65, this.targetOrbitOffset.pitch + this.dragVelocity.pitch * dt)
+      );
+      const damp = Math.exp(-dt * 4.5);
+      this.dragVelocity.yaw *= damp;
+      this.dragVelocity.pitch *= damp;
+
+      // Blend auto-orbit smoothly back in as drag inertia settles
+      if (whaleMorph > 0.01) {
+        const inertiaMagnitude = Math.min(1, Math.hypot(this.dragVelocity.yaw, this.dragVelocity.pitch));
+        this.autoOrbitYaw += dt * 0.2 * whaleMorph * (1.0 - inertiaMagnitude * 0.65);
+      }
     }
 
-    // Base camera radius & angle smoothly transition from frontal sphere view to heroic 3/4 whale angle
+    this.orbitOffset.yaw += (this.targetOrbitOffset.yaw - this.orbitOffset.yaw) * 0.08;
+    this.orbitOffset.pitch += (this.targetOrbitOffset.pitch - this.orbitOffset.pitch) * 0.08;
+
     const whaleViewBlend = whaleMorph;
     const baseRadius =
-      29.5 - gather * 4.5 - collapse * 3.0 + explode * 4.0 + whaleViewBlend * 4.5 + this.scrollProgress * 4.0;
+      29.5 -
+      gather * 4.5 -
+      collapse * 2.8 +
+      postExplode * (1.0 - whaleViewBlend) * 2.5 +
+      whaleViewBlend * 4.2 +
+      this.scrollProgress * 4.5;
 
-    // Heroic 3/4 angle + continuous gentle rotation showing the whale from every side
     const baseYaw = whaleViewBlend * 0.45 + this.autoOrbitYaw + this.orbitOffset.yaw + this.pointer.x * 0.14;
     const basePitch =
       0.04 + whaleViewBlend * 0.14 + this.orbitOffset.pitch - this.pointer.y * 0.08 - this.scrollProgress * 0.22;
@@ -390,8 +421,7 @@ export class WhaleScene {
     const camZ = Math.cos(baseYaw) * Math.cos(basePitch) * baseRadius;
 
     this.camera.position.set(camX, camY, camZ);
-    // Offset lookAt slightly downward once whale forms so the whale glides gracefully above the hero copy
-    const lookY = -whaleViewBlend * 1.6 - this.scrollProgress * 1.5;
+    const lookY = -whaleViewBlend * 1.55 - this.scrollProgress * 1.5;
     this.camera.lookAt(0, lookY, 0);
   }
 
@@ -404,10 +434,10 @@ export class WhaleScene {
 
     this._updateTimeline(dt);
 
-    // Subtle background star rotation
-    if (this.bgStars) {
-      this.bgStars.rotation.y += dt * 0.015;
-      this.bgStars.rotation.x += dt * 0.006;
+    if (this.starLayers) {
+      this.starLayers[0].rotation.y += dt * 0.012;
+      this.starLayers[1].rotation.y += dt * 0.018;
+      this.starLayers[1].rotation.x += dt * 0.005;
     }
 
     this.composer.render();
