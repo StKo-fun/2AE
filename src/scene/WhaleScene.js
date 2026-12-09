@@ -44,6 +44,7 @@ export class WhaleScene {
     this.dragStart = { x: 0, y: 0 };
     this.orbitOffset = { yaw: 0, pitch: 0 };
     this.targetOrbitOffset = { yaw: 0, pitch: 0 };
+    this.autoOrbitYaw = 0;
     this.scrollProgress = 0;
 
     this._initRenderer();
@@ -369,13 +370,18 @@ export class WhaleScene {
     this.orbitOffset.yaw += (this.targetOrbitOffset.yaw - this.orbitOffset.yaw) * 0.06;
     this.orbitOffset.pitch += (this.targetOrbitOffset.pitch - this.orbitOffset.pitch) * 0.06;
 
+    // Smoothly auto-rotate around the whale whenever the user is not dragging
+    if (!this.isDragging && whaleMorph > 0.01) {
+      this.autoOrbitYaw += dt * 0.24 * whaleMorph;
+    }
+
     // Base camera radius & angle smoothly transition from frontal sphere view to heroic 3/4 whale angle
     const whaleViewBlend = whaleMorph;
     const baseRadius =
       29.5 - gather * 4.5 - collapse * 3.0 + explode * 4.0 + whaleViewBlend * 4.5 + this.scrollProgress * 4.0;
 
-    // Heroic 3/4 angle showing whale's head, graceful pectoral fins, arched back, and wide fluke
-    const baseYaw = whaleViewBlend * 0.45 + this.orbitOffset.yaw + this.pointer.x * 0.14;
+    // Heroic 3/4 angle + continuous gentle rotation showing the whale from every side
+    const baseYaw = whaleViewBlend * 0.45 + this.autoOrbitYaw + this.orbitOffset.yaw + this.pointer.x * 0.14;
     const basePitch =
       0.04 + whaleViewBlend * 0.14 + this.orbitOffset.pitch - this.pointer.y * 0.08 - this.scrollProgress * 0.22;
 

@@ -1,4 +1,5 @@
 import { WhaleScene } from './scene/WhaleScene.js';
+import { SUBJECTS } from './data/subjects.js';
 
 const PHASE_LABELS = {
   scatter: 'PARTICLES SCATTERED',
@@ -11,8 +12,7 @@ const PHASE_LABELS = {
 const canvas = document.getElementById('whale-canvas');
 const phaseLabelEl = document.getElementById('phase-label');
 const skipBtn = document.getElementById('skip-btn');
-const replayBtn = document.getElementById('replay-btn');
-const heroReplayBtn = document.getElementById('hero-replay-btn');
+const subjectsGrid = document.getElementById('subjects-grid');
 
 const whaleScene = new WhaleScene(canvas, {
   onPhaseChange(phase) {
@@ -25,32 +25,30 @@ const whaleScene = new WhaleScene(canvas, {
   },
 });
 
-const triggerReplay = () => {
-  window.scrollTo({ top: 0, behavior: 'instant' });
-  document.body.classList.add('intro-active');
-  whaleScene.replay();
-};
-
 skipBtn?.addEventListener('click', () => {
   whaleScene.skipToWhale();
 });
 
-replayBtn?.addEventListener('click', triggerReplay);
-heroReplayBtn?.addEventListener('click', triggerReplay);
-
-// Category filtering for lecture cards
-const filterChips = document.querySelectorAll('.filter-chip');
-const noteCards = document.querySelectorAll('.note-card');
-
-filterChips.forEach((chip) => {
-  chip.addEventListener('click', () => {
-    const filter = chip.dataset.filter;
-    filterChips.forEach((c) => c.classList.remove('active'));
-    chip.classList.add('active');
-
-    noteCards.forEach((card) => {
-      const match = filter === 'all' || card.dataset.category === filter;
-      card.classList.toggle('is-hidden', !match);
-    });
-  });
-});
+// Render the 6 subject cards linking to each subject page
+if (subjectsGrid) {
+  subjectsGrid.innerHTML = SUBJECTS.map(
+    (subject) => `
+      <a
+        href="./subject.html?id=${encodeURIComponent(subject.id)}"
+        class="subject-card"
+        style="--card-accent: ${subject.accent};"
+      >
+        <div class="subject-card-top">
+          <span class="subject-code">SUBJECT ${subject.code}</span>
+          <span class="subject-en">${subject.enName}</span>
+        </div>
+        <h3 class="subject-name">${subject.name}</h3>
+        <p class="subject-desc jp-text">${subject.shortDesc}</p>
+        <div class="subject-link-row">
+          <span>この教科のページへ</span>
+          <span class="subject-arrow" aria-hidden="true">→</span>
+        </div>
+      </a>
+    `
+  ).join('');
+}

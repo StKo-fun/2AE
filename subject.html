@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="ja">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>教科解説 — Lumina Notes</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=Noto+Sans+JP:wght@300;400;500;700&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="./src/subject.css" />
+  </head>
+  <body>
+    <div class="ambient-bg" aria-hidden="true"></div>
+
+    <header class="subject-header">
+      <div class="header-inner">
+        <a href="./index.html" class="brand">
+          <span class="brand-mark"></span>
+          <span class="brand-name">Lumina Notes</span>
+        </a>
+        <a href="./index.html#subjects" class="back-home-btn">← ホーム（教科一覧）へ</a>
+      </div>
+      <nav class="subject-tabs" id="subject-tabs" aria-label="教科切り替え">
+        <!-- Rendered by src/subject.js -->
+      </nav>
+    </header>
+
+    <main class="subject-main">
+      <!-- Subject Hero -->
+      <section class="subject-hero">
+        <div class="subject-hero-meta">
+          <span class="subject-code-pill" id="subject-code">SUBJECT 01</span>
+          <span class="subject-en-label" id="subject-en">SUBJECT</span>
+        </div>
+        <h1 class="subject-title" id="subject-title">読み込み中...</h1>
+        <p class="subject-overview jp-text" id="subject-overview"></p>
+      </section>
+
+      <!-- Lectures & Supplements -->
+      <section class="subject-section">
+        <div class="section-head-row">
+          <div>
+            <p class="section-kicker">LECTURE NOTES</p>
+            <h2 class="section-heading">講義解説・補足ノート</h2>
+          </div>
+          <div class="filter-bar" role="tablist" aria-label="カテゴリ絞り込み">
+            <button class="filter-chip active" data-filter="all" type="button">すべて</button>
+            <button class="filter-chip" data-filter="explanation" type="button">本編解説</button>
+            <button class="filter-chip" data-filter="supplement" type="button">発展・補足</button>
+          </div>
+        </div>
+
+        <div class="lecture-list" id="lecture-list">
+          <!-- Rendered by src/subject.js -->
+        </div>
+      </section>
+
+      <!-- Glossary / Key Concepts -->
+      <section class="subject-section">
+        <div class="section-head-row">
+          <div>
+            <p class="section-kicker">KEY CONCEPTS</p>
+            <h2 class="section-heading">重要用語・キーワード</h2>
+          </div>
+        </div>
+        <div class="glossary-grid" id="glossary-grid">
+          <!-- Rendered by src/subject.js -->
+        </div>
+      </section>
+
+      <!-- Prev / Next Subject Navigation -->
+      <nav class="pager-nav" id="pager-nav" aria-label="前後の教科">
+        <!-- Rendered by src/subject.js -->
+      </nav>
+    </main>
+
+    <footer class="subject-footer">
+      <p>&copy; 2026 Lumina Notes — Lecture Explanation &amp; Supplement</p>
+    </footer>
+
+    <script type="module" src="./src/subject.js"></script>
+  </body>
+</html>
