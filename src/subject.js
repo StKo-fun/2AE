@@ -135,38 +135,95 @@ if (pagerNavEl) {
 }
 
 /**
- * Convert simple **bold** markers to <strong> for clean readability
+ * Convert simple **bold** and `inline code` markers for clean readability
  */
 function fmt(text = '') {
-  return text.replace(/\*\*(.+?)\*\*/g, '<strong>$1</strong>');
+  return text
+    .replace(/\*\*(.+?)\*\*/g, '<strong>$1</strong>')
+    .replace(/`([^`\n]+)`/g, '<code class="inline-code">$1</code>');
+}
+
+const OPTION_LETTERS = ['A', 'B', 'C', 'D'];
+
+/**
+ * Render optional structured comparison table inside unit blocks
+ */
+function renderRichTable(table) {
+  if (!table || !Array.isArray(table.headers) || !Array.isArray(table.rows)) return '';
+  return `
+    <div class="unit-table-wrap">
+      <table class="rich-table">
+        <thead>
+          <tr>
+            ${table.headers.map((h) => `<th>${fmt(h)}</th>`).join('')}
+          </tr>
+        </thead>
+        <tbody>
+          ${table.rows
+            .map(
+              (row) => `
+              <tr>
+                ${row.map((cell) => `<td class="jp-text">${fmt(cell)}</td>`).join('')}
+              </tr>
+            `
+            )
+            .join('')}
+        </tbody>
+      </table>
+    </div>
+  `;
 }
 
 /**
- * Renders rich exam-focused content (exam highlights, essay drills, Maxwell table, units, exercises)
+ * Renders rich exam-focused content (exam highlights, essay drills, Maxwell table, units, 4-choice quiz, exercises)
  */
 function renderRichContent(container, rc) {
+  const hasExam = Array.isArray(rc.examHighlights) && rc.examHighlights.length > 0;
+  const hasEssays = Array.isArray(rc.essayDrills) && rc.essayDrills.length > 0;
+  const hasMaxwell = Array.isArray(rc.maxwellEquations) && rc.maxwellEquations.length > 0;
+  const hasUnits = Array.isArray(rc.units) && rc.units.length > 0;
+  const hasQuiz = rc.quiz && Array.isArray(rc.quiz.items) && rc.quiz.items.length > 0;
+  const hasExercises = Array.isArray(rc.exercises) && rc.exercises.length > 0;
+
+  // Extract unique categories for 4-choice quiz filter bar
+  const quizCategories = [];
+  if (hasQuiz) {
+    const seen = new Map();
+    rc.quiz.items.forEach((item) => {
+      if (!seen.has(item.category)) {
+        seen.set(item.category, { id: item.category, label: item.categoryLabel, count: 0 });
+        quizCategories.push(seen.get(item.category));
+      }
+      seen.get(item.category).count += 1;
+    });
+  }
+
   container.innerHTML = `
     <!-- Sticky Quick Jump Navigation -->
     <nav class="quick-toc" id="quick-toc" aria-label="ページ内目次">
-      <a href="#exam-focus" class="toc-pill toc-pill-hot">◎ 定期試験 必出3テーマ</a>
-      <a href="#essay-drills" class="toc-pill">論述対策（単極誘導・スイッチ回路）</a>
-      <a href="#maxwell-table" class="toc-pill">マクスウェルの方程式</a>
-      <a href="#unit-notes" class="toc-pill">単元別ノート解説</a>
-      <a href="#exercises" class="toc-pill">演習問題 #09・#11 解答</a>
+      ${hasExam ? `<a href="#exam-focus" class="toc-pill toc-pill-hot">${rc.examFocusTocLabel || '◎ 定期試験 必出3テーマ'}</a>` : ''}
+      ${hasEssays ? `<a href="#essay-drills" class="toc-pill">${rc.essayTocLabel || '論述対策（単極誘導・スイッチ回路）'}</a>` : ''}
+      ${hasMaxwell ? `<a href="#maxwell-table" class="toc-pill">${rc.maxwellTocLabel || 'マクスウェルの方程式'}</a>` : ''}
+      ${hasUnits ? `<a href="#unit-notes" class="toc-pill">${rc.unitsTocLabel || '単元別ノート解説'}</a>` : ''}
+      ${hasQuiz ? `<a href="#quiz-section" class="toc-pill toc-pill-hot">${rc.quizTocLabel || '4択問題演習'}</a>` : ''}
+      ${hasExercises ? `<a href="#exercises" class="toc-pill">${rc.exercisesTocLabel || '演習問題 #09・#11 解答'}</a>` : ''}
       <a href="#glossary-section" class="toc-pill">重要用語</a>
     </nav>
 
     <div class="source-notice jp-text">
       <span class="notice-badge">NOTE</span>
-      <span>${rc.notice}</span>
+      <span>${fmt(rc.notice)}</span>
     </div>
 
+    ${
+      hasExam
+        ? `
     <!-- 1. Exam Focus Highlights (◎) -->
     <section class="subject-section" id="exam-focus">
       <div class="section-head-row">
         <div>
-          <p class="section-kicker kicker-hot">EXAM PRIORITY — ◎ MARKED IN NOTES</p>
-          <h2 class="section-heading">◎ 定期試験 必出ポイント</h2>
+          <p class="section-kicker kicker-hot">${rc.examFocusKicker || 'EXAM PRIORITY — ◎ MARKED IN NOTES'}</p>
+          <h2 class="section-heading">${rc.examFocusHeading || '◎ 定期試験 必出ポイント'}</h2>
         </div>
       </div>
       <div class="exam-grid">
@@ -185,7 +242,13 @@ function renderRichContent(container, rc) {
           .join('')}
       </div>
     </section>
+    `
+        : ''
+    }
 
+    ${
+      hasEssays
+        ? `
     <!-- 2. Essay Drills (① Homopolar Induction & ② Switch Circuit) -->
     <section class="subject-section" id="essay-drills">
       <div class="section-head-row">
@@ -242,7 +305,13 @@ function renderRichContent(container, rc) {
           .join('')}
       </div>
     </section>
+    `
+        : ''
+    }
 
+    ${
+      hasMaxwell
+        ? `
     <!-- 3. Maxwell's Equations Table (◎) -->
     <section class="subject-section" id="maxwell-table">
       <div class="section-head-row">
@@ -284,13 +353,23 @@ function renderRichContent(container, rc) {
         <span class="constitutive-math">$\\boldsymbol{H} = \\dfrac{\\boldsymbol{B}}{\\mu_0}$</span>
       </div>
     </section>
+    `
+        : ''
+    }
 
+    ${
+      hasUnits
+        ? `
     <!-- 4. Chapter-by-Chapter Lecture Notes -->
     <section class="subject-section" id="unit-notes">
       <div class="section-head-row">
         <div>
-          <p class="section-kicker">LECTURE NOTES P.1 – P.16</p>
-          <h2 class="section-heading">単元別・授業ノート詳細解説</h2>
+          <p class="section-kicker">${rc.unitsKicker || 'LECTURE NOTES P.1 – P.16'}</p>
+          <h2 class="section-heading">${rc.unitsHeading || '単元別・授業ノート詳細解説'}</h2>
+        </div>
+        <div class="unit-bulk-actions">
+          <button type="button" class="unit-bulk-btn" data-unit-action="open">すべて開く</button>
+          <button type="button" class="unit-bulk-btn" data-unit-action="close">すべて閉じる</button>
         </div>
       </div>
 
@@ -298,12 +377,12 @@ function renderRichContent(container, rc) {
         ${rc.units
           .map(
             (unit, idx) => `
-            <details class="unit-card" id="${unit.id}" ${idx === 0 || unit.id === 'unit-displacement' ? 'open' : ''}>
+            <details class="unit-card" id="${unit.id}" ${unit.defaultOpen || idx === 0 || unit.id === 'unit-displacement' ? 'open' : ''}>
               <summary class="unit-summary-head">
                 <div class="unit-head-text">
                   <span class="unit-chapter">${unit.chapter}</span>
-                  <h3 class="unit-title">${unit.title}</h3>
-                  <p class="unit-desc jp-text">${unit.summary}</p>
+                  <h3 class="unit-title">${fmt(unit.title)}</h3>
+                  <p class="unit-desc jp-text">${fmt(unit.summary)}</p>
                 </div>
                 <span class="unit-toggle-icon" aria-hidden="true">${CHEVRON_SVG}</span>
               </summary>
@@ -314,6 +393,7 @@ function renderRichContent(container, rc) {
                     <div class="unit-block">
                       <h4 class="unit-block-heading">${fmt(b.heading)}</h4>
                       <p class="unit-block-body jp-text">${fmt(b.body)}</p>
+                      ${b.table ? renderRichTable(b.table) : ''}
                       ${b.formula ? `<div class="formula-box">${b.formula}</div>` : ''}
                       ${b.svg ? `<div class="unit-diagram-panel">${b.svg}</div>` : ''}
                     </div>
@@ -327,13 +407,134 @@ function renderRichContent(container, rc) {
           .join('')}
       </div>
     </section>
+    `
+        : ''
+    }
 
-    <!-- 5. Exercises #09 & #11 Complete Solutions -->
+    ${
+      hasQuiz
+        ? `
+    <!-- 5. Interactive 4-Choice Quiz Drill -->
+    <section class="subject-section" id="quiz-section">
+      <div class="section-head-row">
+        <div>
+          <p class="section-kicker kicker-hot">${rc.quiz.kicker || 'INTERACTIVE 4-CHOICE DRILL'}</p>
+          <h2 class="section-heading">${rc.quiz.heading || '4択問題演習'}</h2>
+          ${rc.quiz.lead ? `<p class="quiz-section-lead jp-text">${fmt(rc.quiz.lead)}</p>` : ''}
+        </div>
+      </div>
+
+      <!-- Score & Review Toolbar -->
+      <div class="quiz-dashboard" id="quiz-dashboard">
+        <div class="quiz-stats-group">
+          <div class="quiz-stat-item">
+            <span class="quiz-stat-label">ANSWERED</span>
+            <span class="quiz-stat-value"><strong id="quiz-answered-count">0</strong> / ${rc.quiz.items.length}</span>
+          </div>
+          <div class="quiz-stat-divider" aria-hidden="true"></div>
+          <div class="quiz-stat-item">
+            <span class="quiz-stat-label">CORRECT</span>
+            <span class="quiz-stat-value quiz-stat-accent"><strong id="quiz-correct-count">0</strong> 問 (<span id="quiz-accuracy-pct">0</span>%)</span>
+          </div>
+          <div class="quiz-progress-track" aria-hidden="true">
+            <div class="quiz-progress-bar" id="quiz-progress-bar"></div>
+          </div>
+        </div>
+        <div class="quiz-action-group">
+          <button type="button" class="quiz-util-btn" id="quiz-review-filter-btn" aria-pressed="false">
+            未解答・不正解のみ
+          </button>
+          <button type="button" class="quiz-util-btn quiz-reset-btn" id="quiz-reset-btn">
+            解答をリセット
+          </button>
+        </div>
+      </div>
+
+      <!-- Category Filter Chips -->
+      <div class="quiz-filter-bar" role="tablist" aria-label="問題の単元絞り込み">
+        <button type="button" class="filter-chip quiz-cat-chip active" data-quiz-cat="all">
+          すべて (${rc.quiz.items.length})
+        </button>
+        ${quizCategories
+          .map(
+            (cat) => `
+            <button type="button" class="filter-chip quiz-cat-chip" data-quiz-cat="${cat.id}">
+              ${cat.label} (${cat.count})
+            </button>
+          `
+          )
+          .join('')}
+      </div>
+
+      <p class="quiz-empty-msg" id="quiz-empty-msg" hidden>
+        条件に一致する問題はありません（すべて正解済みです！）。
+      </p>
+
+      <!-- Question Cards -->
+      <div class="quiz-list" id="quiz-list">
+        ${rc.quiz.items
+          .map(
+            (q) => `
+            <article
+              class="quiz-card"
+              id="${q.id}"
+              data-quiz-id="${q.id}"
+              data-category="${q.category}"
+              data-answer="${q.answer}"
+            >
+              <div class="quiz-card-top">
+                <div class="quiz-badges">
+                  <span class="quiz-no">${q.no}</span>
+                  <span class="quiz-cat-badge">${q.categoryLabel}</span>
+                  ${q.lecture ? `<span class="quiz-lec-badge">${q.lecture}</span>` : ''}
+                  ${q.tag ? `<span class="quiz-tag-badge">${q.tag}</span>` : ''}
+                </div>
+                <span class="quiz-result-pill" data-role="result-pill" hidden></span>
+              </div>
+
+              <p class="quiz-question jp-text">${fmt(q.question)}</p>
+
+              <div class="quiz-options" role="group" aria-label="${q.no} の選択肢">
+                ${q.options
+                  .map(
+                    (opt, optIdx) => `
+                    <button
+                      type="button"
+                      class="quiz-option-btn"
+                      data-opt-index="${optIdx}"
+                    >
+                      <span class="quiz-opt-letter">${OPTION_LETTERS[optIdx] || optIdx + 1}</span>
+                      <span class="quiz-opt-text jp-text">${fmt(opt)}</span>
+                      <span class="quiz-opt-mark" aria-hidden="true"></span>
+                    </button>
+                  `
+                  )
+                  .join('')}
+              </div>
+
+              <div class="quiz-explanation" data-role="explanation" hidden>
+                <div class="quiz-exp-head" data-role="exp-head"></div>
+                <p class="quiz-exp-body jp-text">${fmt(q.explanation)}</p>
+              </div>
+            </article>
+          `
+          )
+          .join('')}
+      </div>
+    </section>
+    `
+        : ''
+    }
+
+    ${
+      hasExercises
+        ? `
+    <!-- 6. Exercises Complete Solutions -->
     <section class="subject-section" id="exercises">
       <div class="section-head-row">
         <div>
           <p class="section-kicker">EXERCISE SOLUTIONS</p>
-          <h2 class="section-heading">演習問題 #09・#11 完全解答と解説</h2>
+          <h2 class="section-heading">${rc.exercisesHeading || '演習問題 #09・#11 完全解答と解説'}</h2>
         </div>
       </div>
 
@@ -373,7 +574,32 @@ function renderRichContent(container, rc) {
           .join('')}
       </div>
     </section>
+    `
+        : ''
+    }
   `;
+
+  // Auto-open target <details class="unit-card"> when jumping from an Exam Highlight card
+  container.querySelectorAll('.exam-card').forEach((card) => {
+    card.addEventListener('click', () => {
+      const href = card.getAttribute('href') || '';
+      if (!href.startsWith('#')) return;
+      const target = document.getElementById(href.slice(1));
+      if (!target) return;
+      const details = target.tagName === 'DETAILS' ? target : target.closest('details');
+      if (details) details.open = true;
+    });
+  });
+
+  // Expand / collapse all unit chapter accordions
+  container.querySelectorAll('[data-unit-action]').forEach((btn) => {
+    btn.addEventListener('click', () => {
+      const shouldOpen = btn.dataset.unitAction === 'open';
+      container.querySelectorAll('.unit-card').forEach((d) => {
+        d.open = shouldOpen;
+      });
+    });
+  });
 
   // Frosted-blur flashcard reveal on model answers
   container.querySelectorAll('.toggle-answer-btn').forEach((btn) => {
@@ -385,9 +611,22 @@ function renderRichContent(container, rc) {
     });
   });
 
+  // Interactive 4-Choice Quiz controller
+  if (hasQuiz) {
+    setupInteractiveQuiz(container, rc.quiz.items);
+  }
+
   // Active section highlight in Quick-TOC via IntersectionObserver
   const tocLinks = Array.from(container.querySelectorAll('.toc-pill'));
-  const observedSections = ['exam-focus', 'essay-drills', 'maxwell-table', 'unit-notes', 'exercises', 'glossary-section']
+  const observedSections = [
+    'exam-focus',
+    'essay-drills',
+    'maxwell-table',
+    'unit-notes',
+    'quiz-section',
+    'exercises',
+    'glossary-section',
+  ]
     .map((id) => document.getElementById(id))
     .filter(Boolean);
 
@@ -406,6 +645,188 @@ function renderRichContent(container, rc) {
     );
     observedSections.forEach((sec) => observer.observe(sec));
   }
+}
+
+/**
+ * Wires up 4-choice quiz interactivity, session persistence, category filtering, and score tracking
+ */
+function setupInteractiveQuiz(container, items) {
+  const storageKey = `lumina_quiz_v1_${subject.id}`;
+  let userAnswers = {};
+  try {
+    const saved = sessionStorage.getItem(storageKey);
+    if (saved) userAnswers = JSON.parse(saved) || {};
+  } catch {
+    userAnswers = {};
+  }
+
+  let activeCat = 'all';
+  let reviewOnly = false;
+
+  const answeredEl = container.querySelector('#quiz-answered-count');
+  const correctEl = container.querySelector('#quiz-correct-count');
+  const accuracyEl = container.querySelector('#quiz-accuracy-pct');
+  const progressBarEl = container.querySelector('#quiz-progress-bar');
+  const reviewBtn = container.querySelector('#quiz-review-filter-btn');
+  const resetBtn = container.querySelector('#quiz-reset-btn');
+  const emptyMsgEl = container.querySelector('#quiz-empty-msg');
+  const cards = Array.from(container.querySelectorAll('.quiz-card'));
+  const catChips = Array.from(container.querySelectorAll('.quiz-cat-chip'));
+
+  const saveState = () => {
+    try {
+      sessionStorage.setItem(storageKey, JSON.stringify(userAnswers));
+    } catch {
+      // Ignore storage quota / private mode errors
+    }
+  };
+
+  const applyCardState = (card) => {
+    const qId = card.dataset.quizId;
+    const correctIdx = Number(card.dataset.answer);
+    const chosenIdx = userAnswers[qId];
+    const isAnswered = typeof chosenIdx === 'number';
+    const isCorrect = isAnswered && chosenIdx === correctIdx;
+
+    card.classList.toggle('is-answered', isAnswered);
+    card.classList.toggle('is-correct-card', isAnswered && isCorrect);
+    card.classList.toggle('is-wrong-card', isAnswered && !isCorrect);
+
+    const pill = card.querySelector('[data-role="result-pill"]');
+    if (pill) {
+      if (!isAnswered) {
+        pill.hidden = true;
+        pill.textContent = '';
+        pill.className = 'quiz-result-pill';
+      } else {
+        pill.hidden = false;
+        pill.textContent = isCorrect ? '✓ 正解' : '✕ 不正解';
+        pill.className = `quiz-result-pill ${isCorrect ? 'pill-correct' : 'pill-wrong'}`;
+      }
+    }
+
+    card.querySelectorAll('.quiz-option-btn').forEach((btn) => {
+      const idx = Number(btn.dataset.optIndex);
+      const markEl = btn.querySelector('.quiz-opt-mark');
+      btn.classList.remove('is-selected', 'is-correct', 'is-wrong', 'is-dimmed');
+      if (markEl) markEl.textContent = '';
+
+      if (isAnswered) {
+        if (idx === correctIdx) {
+          btn.classList.add('is-correct');
+          if (markEl) markEl.textContent = '✓ 正解';
+        } else if (idx === chosenIdx) {
+          btn.classList.add('is-wrong', 'is-selected');
+          if (markEl) markEl.textContent = '✕ 選択';
+        } else {
+          btn.classList.add('is-dimmed');
+        }
+      }
+    });
+
+    const expBox = card.querySelector('[data-role="explanation"]');
+    const expHead = card.querySelector('[data-role="exp-head"]');
+    if (expBox && expHead) {
+      if (!isAnswered) {
+        expBox.hidden = true;
+      } else {
+        expBox.hidden = false;
+        const correctLetter = OPTION_LETTERS[correctIdx] || correctIdx + 1;
+        expHead.className = `quiz-exp-head ${isCorrect ? 'exp-head-correct' : 'exp-head-wrong'}`;
+        expHead.textContent = isCorrect
+          ? `✓ 正解！（${correctLetter}）`
+          : `✕ 不正解 — 正解は ${correctLetter} です`;
+      }
+    }
+  };
+
+  const updateDashboardAndVisibility = () => {
+    let answeredCount = 0;
+    let correctCount = 0;
+
+    items.forEach((q) => {
+      const chosen = userAnswers[q.id];
+      if (typeof chosen === 'number') {
+        answeredCount += 1;
+        if (chosen === q.answer) correctCount += 1;
+      }
+    });
+
+    if (answeredEl) answeredEl.textContent = String(answeredCount);
+    if (correctEl) correctEl.textContent = String(correctCount);
+    const pct = answeredCount > 0 ? Math.round((correctCount / answeredCount) * 100) : 0;
+    if (accuracyEl) accuracyEl.textContent = String(pct);
+    if (progressBarEl) {
+      const progressPct = items.length > 0 ? (answeredCount / items.length) * 100 : 0;
+      progressBarEl.style.width = `${progressPct.toFixed(1)}%`;
+    }
+
+    let visibleCount = 0;
+    cards.forEach((card) => {
+      const qId = card.dataset.quizId;
+      const correctIdx = Number(card.dataset.answer);
+      const chosenIdx = userAnswers[qId];
+      const isCorrect = typeof chosenIdx === 'number' && chosenIdx === correctIdx;
+
+      const catMatch = activeCat === 'all' || card.dataset.category === activeCat;
+      const reviewMatch = !reviewOnly || !isCorrect;
+      const show = catMatch && reviewMatch;
+      card.classList.toggle('is-hidden', !show);
+      if (show) visibleCount += 1;
+    });
+
+    if (emptyMsgEl) {
+      emptyMsgEl.hidden = visibleCount > 0;
+    }
+  };
+
+  cards.forEach((card) => {
+    applyCardState(card);
+    card.querySelectorAll('.quiz-option-btn').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const qId = card.dataset.quizId;
+        const idx = Number(btn.dataset.optIndex);
+        userAnswers[qId] = idx;
+        saveState();
+        applyCardState(card);
+        updateDashboardAndVisibility();
+      });
+    });
+  });
+
+  catChips.forEach((chip) => {
+    chip.addEventListener('click', () => {
+      activeCat = chip.dataset.quizCat || 'all';
+      catChips.forEach((c) => c.classList.remove('active'));
+      chip.classList.add('active');
+      updateDashboardAndVisibility();
+    });
+  });
+
+  if (reviewBtn) {
+    reviewBtn.addEventListener('click', () => {
+      reviewOnly = !reviewOnly;
+      reviewBtn.classList.toggle('is-active', reviewOnly);
+      reviewBtn.setAttribute('aria-pressed', String(reviewOnly));
+      updateDashboardAndVisibility();
+    });
+  }
+
+  if (resetBtn) {
+    resetBtn.addEventListener('click', () => {
+      userAnswers = {};
+      saveState();
+      reviewOnly = false;
+      if (reviewBtn) {
+        reviewBtn.classList.remove('is-active');
+        reviewBtn.setAttribute('aria-pressed', 'false');
+      }
+      cards.forEach((card) => applyCardState(card));
+      updateDashboardAndVisibility();
+    });
+  }
+
+  updateDashboardAndVisibility();
 }
 
 /**
