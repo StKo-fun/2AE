@@ -6,6 +6,7 @@ const subject = getSubjectById(currentId);
 const currentIndex = SUBJECTS.findIndex((s) => s.id === subject.id);
 
 const CHEVRON_SVG = `<svg class="chevron-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg>`;
+const OPTION_LETTERS = ['A', 'B', 'C', 'D'];
 
 // Update page title & theme accent color
 document.title = `${subject.name} — Lumina Notes`;
@@ -142,8 +143,6 @@ function fmt(text = '') {
     .replace(/\*\*(.+?)\*\*/g, '<strong>$1</strong>')
     .replace(/`([^`\n]+)`/g, '<code class="inline-code">$1</code>');
 }
-
-const OPTION_LETTERS = ['A', 'B', 'C', 'D'];
 
 /**
  * Render optional structured comparison table inside unit blocks
