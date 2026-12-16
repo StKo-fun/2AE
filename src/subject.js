@@ -225,7 +225,7 @@ function renderRichContent(container, rc) {
           <h2 class="section-heading">${rc.examFocusHeading || '◎ 定期試験 必出ポイント'}</h2>
         </div>
       </div>
-      <div class="exam-grid">
+      <div class="exam-grid ${rc.examHighlights.length === 4 ? 'exam-grid--2col' : ''}">
         ${rc.examHighlights
           .map(
             (item) => `
@@ -252,8 +252,8 @@ function renderRichContent(container, rc) {
     <section class="subject-section" id="essay-drills">
       <div class="section-head-row">
         <div>
-          <p class="section-kicker kicker-hot">LOGICAL EXPLANATION DRILL</p>
-          <h2 class="section-heading">◎ 論述テスト対策：なぜ電流が流れるのか／なぜ発生しないのか</h2>
+          <p class="section-kicker kicker-hot">${rc.essayKicker || 'LOGICAL EXPLANATION DRILL'}</p>
+          <h2 class="section-heading">${rc.essayHeading || '◎ 論述テスト対策：なぜ電流が流れるのか／なぜ発生しないのか'}</h2>
         </div>
       </div>
 
@@ -315,8 +315,8 @@ function renderRichContent(container, rc) {
     <section class="subject-section" id="maxwell-table">
       <div class="section-head-row">
         <div>
-          <p class="section-kicker kicker-hot">◎ NOTE P.16 — MAXWELL'S EQUATIONS</p>
-          <h2 class="section-heading">◎ マクスウェルの方程式（積分形 ⇔ 微分形）</h2>
+          <p class="section-kicker kicker-hot">${rc.maxwellKicker || "◎ NOTE P.16 — MAXWELL'S EQUATIONS"}</p>
+          <h2 class="section-heading">${rc.maxwellHeading || '◎ マクスウェルの方程式（積分形 ⇔ 微分形）'}</h2>
         </div>
       </div>
 
@@ -351,6 +351,7 @@ function renderRichContent(container, rc) {
         <span class="constitutive-math">$\\boldsymbol{D} = \\varepsilon_0 \\boldsymbol{E}$</span>
         <span class="constitutive-math">$\\boldsymbol{H} = \\dfrac{\\boldsymbol{B}}{\\mu_0}$</span>
       </div>
+      ${rc.maxwellMatterNote ? `<div class="constitutive-note jp-text">${fmt(rc.maxwellMatterNote)}</div>` : ''}
     </section>
     `
         : ''
