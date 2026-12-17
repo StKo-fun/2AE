@@ -667,6 +667,59 @@ details[open] > summary .chevron-icon {
   color: #f8fafc;
 }
 
+/* Strategy Rules & Past Exam Analysis */
+.strategy-rules-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: 14px;
+  margin-bottom: 20px;
+}
+
+.strategy-rule-card {
+  background: var(--glass-bg);
+  border: 1px solid var(--glass-border);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.1);
+  border-radius: var(--radius-md);
+  padding: 18px 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.strategy-rule-badge {
+  align-self: flex-start;
+  font-family: var(--font-mono);
+  font-size: 10.5px;
+  font-weight: 600;
+  padding: 3px 10px;
+  border-radius: var(--radius-pill);
+}
+
+.rule-badge-danger {
+  background: rgba(239, 68, 68, 0.16);
+  border: 1px solid rgba(248, 113, 113, 0.45);
+  color: #fca5a5;
+}
+
+.rule-badge-warn {
+  background: rgba(229, 200, 142, 0.14);
+  border: 1px solid rgba(229, 200, 142, 0.42);
+  color: var(--gold-soft);
+}
+
+.strategy-rule-title {
+  font-size: 14.5px;
+  font-weight: 600;
+  color: var(--text-primary);
+  line-height: 1.48;
+}
+
+.strategy-rule-detail {
+  font-size: 13px;
+  line-height: 1.78;
+  color: var(--text-secondary);
+}
+
 /* Essay Drills */
 .drill-stack {
   display: flex;
@@ -1015,6 +1068,10 @@ details[open] > summary .chevron-icon {
   gap: 32px;
 }
 
+.exercise-group {
+  scroll-margin-top: 120px;
+}
+
 .exercise-group-title {
   font-size: 17px;
   font-weight: 600;
@@ -1057,6 +1114,25 @@ details[open] > summary .chevron-icon {
   background: rgba(125, 211, 252, 0.14);
   color: var(--subject-accent);
   margin-top: 2px;
+}
+
+.exercise-q-wrap {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  flex: 1 1 auto;
+}
+
+.exercise-badge {
+  align-self: flex-start;
+  font-family: var(--font-mono);
+  font-size: 10.5px;
+  font-weight: 500;
+  padding: 2px 9px;
+  border-radius: var(--radius-pill);
+  background: rgba(229, 200, 142, 0.14);
+  border: 1px solid rgba(229, 200, 142, 0.35);
+  color: var(--gold-soft);
 }
 
 .exercise-q {

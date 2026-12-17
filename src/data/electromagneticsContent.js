@@ -2,69 +2,161 @@
  * 電磁気工学（Electromagnetics）専用のリッチ学習コンテンツ
  * 参照元：電磁気工学ノート.pdf (P.1〜P.18：新規◎追加版),
  *        電磁気工学テキスト.pdf (Lecture 9, 10, 12),
- *        電磁気工学演習問題.pdf (#09, #11)
+ *        電磁気工学演習問題.pdf (#09, #11),
+ *        電磁気工学過去問.pdf (2025年度・2024年度 期末テスト：担当 生野)
  */
 
 export const ELECTROMAGNETICS_CONTENT = {
   notice:
-    '授業ノート全18ページ（P.1〜P.18：新規◎追加分を含む）およびテキスト第9・10・12章、配布演習問題（#09・#11）をもとに構成しています。ノート P.17 で明示された期末試験範囲「第9・10・12章の例題・演習問題」と、ノート左上の「◎」必出4大テーマを完全網羅しています。',
+    '授業ノート全18ページ・テキスト第9/10/12章・配布演習（#09/#11）に加え、**2025年度・2024年度の期末テスト過去問（生野先生）**を完全統合しました。2年連続の出題構成・0点/減点トラップ対策・全問途中式つき解説・直前12問セルフチェックで満点を狙える構成です。',
 
-  examFocusTocLabel: '◎ 試験必出 4大テーマ',
-  examFocusKicker: 'EXAM PRIORITY — ◎ MARKED IN NOTES & SCOPE: CH.9, 10, 12',
-  examFocusHeading: '◎ 期末試験 必出4大ポイント（ノート ◎ 箇所）',
+  examFocusTocLabel: '◎ 過去問×ノート 6大必出',
+  examFocusKicker: 'EXAM PRIORITY — 2024 & 2025 PAST EXAMS × NOTE ◎',
+  examFocusHeading: '◎ 期末試験 6大必出テーマ（過去問2年分×ノート◎）',
 
-  essayTocLabel: '◎ 論述・導出対策（単極誘導・波動方程式）',
+  essayTocLabel: '◎ 論述・導出ドリル（全4題）',
   essayKicker: 'LOGICAL EXPLANATION & DERIVATION DRILL',
-  essayHeading: '◎ 論述・導出テスト対策：単極誘導・スイッチ回路・電磁波の波動方程式',
+  essayHeading: '◎ 論述・導出セルフチェック（単極誘導・スイッチ・波動方程式・同軸回路L）',
 
   maxwellTocLabel: '◎ マクスウェルの方程式',
-  maxwellKicker: '◎ NOTE P.16 & TEXT P.180 — MAXWELL’S EQUATIONS',
+  maxwellKicker: '◎ NOTE P.16 & 2024/2025 Q1 — MAXWELL’S EQUATIONS',
   maxwellHeading: '◎ マクスウェルの方程式（積分形 ⇔ 微分形）',
   maxwellMatterNote:
-    '**テキスト P.180 表12.2（$\\boldsymbol{D},\\boldsymbol{H}$ による表現）**：$\\nabla\\cdot\\boldsymbol{D}=\\rho$（$(1)^\\prime$）、$\\nabla\\cdot\\boldsymbol{B}=0$（$(2)^\\prime$）、$\\nabla\\times\\boldsymbol{E}+\\dfrac{\\partial\\boldsymbol{B}}{\\partial t}=\\boldsymbol{0}$（$(3)^\\prime$）、$\\nabla\\times\\boldsymbol{H}-\\dfrac{\\partial\\boldsymbol{D}}{\\partial t}=\\boldsymbol{i}$（$(4)^\\prime$）。アインシュタインの**特殊相対性理論のもとでも完全に成り立つ**基礎方程式です（テキスト P.182）。',
+    '**過去問・採点ルール上の超重要点**：大問1(1)ではガウスの法則の積分形を「**体積積分 $\\dfrac{1}{\\varepsilon_0}\\int_V \\rho\\,dV$**」で書くこと、大問1(3)では電流密度の記号にノート表記の $\\boldsymbol{i}$ ではなく **問題指定の $\\boldsymbol{j}$** を使うことが指定されています。<br/>**テキスト P.180 表12.2（$\\boldsymbol{D},\\boldsymbol{H}$ による表現）**：$\\nabla\\cdot\\boldsymbol{D}=\\rho$（$(1)^\\prime$）、$\\nabla\\cdot\\boldsymbol{B}=0$（$(2)^\\prime$）、$\\nabla\\times\\boldsymbol{E}+\\dfrac{\\partial\\boldsymbol{B}}{\\partial t}=\\boldsymbol{0}$（$(3)^\\prime$）、$\\nabla\\times\\boldsymbol{H}-\\dfrac{\\partial\\boldsymbol{D}}{\\partial t}=\\boldsymbol{j}$（$(4)^\\prime$）。アインシュタインの**特殊相対性理論のもとでも完全に成り立つ**基礎方程式です（テキスト P.182）。',
 
   unitsTocLabel: '単元別ノート＆テキスト解説',
   unitsKicker: 'LECTURE NOTES P.1 – P.18 & TEXTBOOK CH.9, 10, 12',
   unitsHeading: '単元別・授業ノート＆テキスト詳細解説',
 
-  exercisesTocLabel: '演習問題（#09・#11・テキスト章末）',
-  exercisesHeading: '演習問題（#09・#11 ＆ テキスト9・10・12章）完全解答と解説',
+  exercisesTocLabel: '過去問2年分＆演習全解答',
+  exercisesHeading: '過去問（2025・2024）＆ 配布・テキスト演習 完全解答',
 
-  // ◎ 定期試験 必出ポイント（ノート左上 ◎ の4大テーマ：2×2グリッド）
+  quizTocLabel: '直前チェック4択（12問）',
+
+  // ◎ 定期試験 6大必出テーマ（過去問2年分×ノート◎：3×2グリッド）
   examHighlights: [
     {
-      tag: '◎ 試験必出 1（ノート P.3）',
-      title: '① 単極誘導 & ② スイッチ付き回路の論述',
-      targetAnchor: '#essay-drills',
-      summary:
-        '「なぜ誘導電流が発生しないのか（またはなぜ $\\phi_{em} = -d\\Phi/dt$ で説明できないのか）」を、誘導電場 $\\nabla \\times \\boldsymbol{E} = -\\partial \\boldsymbol{B}/\\partial t$ とローレンツ力 $\\boldsymbol{F} = q(\\boldsymbol{E} + \\boldsymbol{v} \\times \\boldsymbol{B})$ の2軸で論理的に説明する問題。',
-      keyFormula: '$$\\boldsymbol{F} = q(\\boldsymbol{E} + \\boldsymbol{v} \\times \\boldsymbol{B}), \\quad \\nabla \\times \\boldsymbol{E} = -\\frac{\\partial \\boldsymbol{B}}{\\partial t}$$',
-    },
-    {
-      tag: '◎ 試験必出 2（ノート P.15 / P.179 例題1）',
-      title: '変位電流と円形コンデンサ極板内外の磁場 $B(r,t)$',
-      targetAnchor: '#unit-displacement',
-      summary:
-        '半径 $R$ の円形極板コンデンサに電流 $I(t)$ が流れるとき、変位電流密度 $i_d = I / (\\pi R^2)$ からアンペール・マクスウェルの法則で極板内（$r < R$）と極板外（$r \\ge R$）の磁束密度を場合分けして導出する問題。',
-      keyFormula: '$$B(r,t) = \\begin{cases} \\dfrac{\\mu_0 r}{2\\pi R^2} I(t) & (r < R) \\\\[8pt] \\dfrac{\\mu_0 I(t)}{2\\pi r} & (r \\ge R) \\end{cases}$$',
-    },
-    {
-      tag: '◎ 試験必出 3（ノート P.16 / P.180 表12.2）',
-      title: 'マクスウェルの方程式（全4式：積分形・微分形）',
+      tag: '必出 1（2024・2025 大問1 / ノート P.16）',
+      title: 'マクスウェル方程式4式（体積積分・$\\boldsymbol{j}$表記厳守）',
       targetAnchor: '#maxwell-table',
       summary:
-        '電磁気学の集大成となる4つの基本方程式を「積分形」と「微分形」の両方で正確に書けること。特にガウスの法則の $\\rho\\,[\\text{C/m}^3]$、ファラデーの負号、アンペール・マクスウェルの変位電流項 $\\varepsilon_0 \\mu_0 \\partial\\boldsymbol{E}/\\partial t$ に注意。',
-      keyFormula: '$$\\nabla \\times \\boldsymbol{B} = \\mu_0 \\boldsymbol{i} + \\varepsilon_0 \\mu_0 \\frac{\\partial \\boldsymbol{E}}{\\partial t}$$',
+        '2年連続で大問1の(1)〜(4)にそのまま出題。ガウス電場は体積積分 $\\frac{1}{\\varepsilon_0}\\int_V \\rho\\,dV$、アンペール・マクスウェルは問題文指定の電流密度 $\\boldsymbol{j}$ を使い、ベクトルと内積・外積を厳密に書き分ける。',
+      keyFormula: '$$\\nabla \\times \\boldsymbol{B} = \\mu_0 \\boldsymbol{j} + \\varepsilon_0 \\mu_0 \\frac{\\partial \\boldsymbol{E}}{\\partial t}, \\quad \\int_S \\boldsymbol{E}\\cdot\\boldsymbol{n}\\,dS = \\frac{1}{\\varepsilon_0}\\int_V \\rho\\,dV$$',
     },
     {
-      tag: '◎ 試験必出 4【新規】（ノート P.17 / P.182–191）',
-      title: '電磁波の波動方程式と伝播速度 $v = 1/\\sqrt{\\varepsilon_0\\mu_0}$ の導出',
+      tag: '必出 2（2024・2025 大問1(5) / ノート P.17 新◎）',
+      title: '真空中の波動方程式（$\\boldsymbol{E},\\boldsymbol{B}$）と光速 $2.998\\times 10^8\\,\\text{m/s}$',
       targetAnchor: '#drill-em-wave-derivation',
       summary:
-        '真空中（$\\rho=0,\\,\\boldsymbol{i}=\\boldsymbol{0}$）のマクスウェル方程式から $\\operatorname{rot}(\\operatorname{rot}\\boldsymbol{E}) = \\operatorname{grad}(\\operatorname{div}\\boldsymbol{E}) - \\nabla^2\\boldsymbol{E}$ を用いて $\\boldsymbol{E},\\,\\boldsymbol{B}$ の波動方程式を導き、一般波動方程式との比較から光速 $v = 1/\\sqrt{\\varepsilon_0\\mu_0}$ を導出する問題。',
-      keyFormula: '$$\\nabla^2 \\boldsymbol{E} = \\varepsilon_0 \\mu_0 \\frac{\\partial^2 \\boldsymbol{E}}{\\partial t^2}, \\quad v = \\frac{1}{\\sqrt{\\varepsilon_0 \\mu_0}}$$',
+        '「途中式が重要・波動方程式のみは0点」と明記される最頻出問題。$\\operatorname{rot}(\\operatorname{rot}\\boldsymbol{A})=\\operatorname{grad}(\\operatorname{div}\\boldsymbol{A})-\\nabla^2\\boldsymbol{A}$ から $\\boldsymbol{E},\\,\\boldsymbol{B}$ 両方の波動方程式を導き、有効数字4桁の光速 $v = 2.998\\times 10^8\\,\\text{m/s}$ を求める。',
+      keyFormula: '$$\\nabla^2 \\boldsymbol{E} = \\varepsilon_0 \\mu_0 \\frac{\\partial^2 \\boldsymbol{E}}{\\partial t^2}, \\quad v = \\frac{1}{\\sqrt{\\varepsilon_0 \\mu_0}} = 2.998\\times 10^8\\,\\text{m/s}$$',
+    },
+    {
+      tag: '必出 3（2024・2025 大問3【2年連続】）',
+      title: '同軸往復回路（$a,b,c$）の自己インダクタンス $L$',
+      targetAnchor: '#drill-coaxial-inductance',
+      summary:
+        '差がつく最頻出計算。2024は磁気エネルギー法（4領域、単位長さ）、2025は異種透磁率 $\\mu_1,\\mu_0,\\mu_2$・部分鎖交磁束法（内円柱 $r^2/a^2$、外円筒 $(c^2-r^2)/(c^2-b^2)$）で $\\Phi_1,\\Phi_2,\\Phi_3$ と $L$ を導出。',
+      keyFormula: '$$L = \\frac{\\mu_1 l}{8\\pi} + \\frac{\\mu_0 l}{2\\pi}\\ln\\frac{b}{a} + \\frac{\\mu_2 l}{2\\pi}\\left[\\frac{c^4}{(c^2-b^2)^2}\\ln\\frac{c}{b} - \\frac{3c^2-b^2}{4(c^2-b^2)}\\right]$$',
+    },
+    {
+      tag: '必出 4（2024・2025 大問4 / ノート P.15 ◎）',
+      title: '交流コンデンサの変位電流・磁場 $B(r)$ と太陽光・レーザ計算',
+      targetAnchor: '#past-2025',
+      summary:
+        '$V(t)=V_0\\sin\\omega t$ 印加コンデンサの変位電流と $r<R$ の $B(r)$ は2年連続で同型出題。さらに太陽光放射強度・集光レーザ光（直径 $\\to$ 半径の半減ミスに注意）・銅/石英の変位電流比を SI 単位付きで正確に算出する。',
+      keyFormula: '$$B(r,t) = \\frac{\\mu_0 \\varepsilon_0 \\omega V_0 r}{2d}\\cos\\omega t, \\quad \\overline{S} = \\varepsilon_0 c E_{\\text{rms}}^2 = \\frac{1}{2}\\varepsilon_0 c E_0^2$$',
+    },
+    {
+      tag: '必出 5（2025 大問2(2) / ノート P.3 ◎）',
+      title: '単極誘導（$\\phi_{em}=\\frac{1}{2}B\\omega a^2$）とスイッチ回路論述',
+      targetAnchor: '#essay-drills',
+      summary:
+        '回転する半径 $a$ の導体円板に生じる起電力計算（2025大問2(2)・9.4問4）と、「なぜ $-d\\Phi/dt$ を使えずローレンツ力 $\\boldsymbol{F}=q(\\boldsymbol{E}+\\boldsymbol{v}\\times\\boldsymbol{B})$ で解くか」を論述する問題。',
+      keyFormula: '$$\\phi_{em} = \\int_0^a (\\omega r B)\\,dr = \\frac{1}{2} B \\omega a^2, \\quad \\boldsymbol{F} = q(\\boldsymbol{E} + \\boldsymbol{v}\\times\\boldsymbol{B})$$',
+    },
+    {
+      tag: '必出 6（2024 大問2 / 2025 大問2(1)・3(1)）',
+      title: 'ビオ・サバールの法則（軸上・双極子近似）とコイルのトルク',
+      targetAnchor: '#past-2024',
+      summary:
+        '円形コイルが軸上点 P に作る磁場 $B = \\frac{\\mu_0 N_1 I a^2}{2(a^2+r^2)^{3/2}}$（2025大問3(1)）や $xz$ 平面遠方点の成分導出（2024大問2）、正三角形コイルの各辺の力と $y$ 軸まわりモーメント $N = \\frac{\\sqrt{3}}{4}Ia^2 B$（2025大問2(1)）。',
+      keyFormula: '$$B_{\\text{axis}} = \\frac{\\mu_0 N_1 I a^2}{2(a^2+r^2)^{3/2}}, \\quad N_{\\triangle} = \\frac{\\sqrt{3}}{4}Ia^2 B$$',
     },
   ],
+
+  // 過去問2年分分析＆0点・減点回避ルール
+  examStrategy: {
+    tocLabel: '過去問分析＆減点回避',
+    kicker: 'PAST EXAM STRATEGY — 2024 & 2025 SCORING GUARD',
+    heading: '過去問2年分（2025・2024）分析 ＆ 0点・減点回避5大ルール',
+    rules: [
+      {
+        badge: '0点回避 ①',
+        severity: 'danger',
+        title: '誤解を招くベクトル表記 → 0点',
+        detail:
+          '2025大問1で赤枠警告「誤解を招くベクトル表記→0点」。$\\boldsymbol{E},\\boldsymbol{B},\\boldsymbol{j},d\\boldsymbol{l},\\boldsymbol{n}$ には必ず上矢印 $\\vec{E}$ や太字を用い、内積 $\\cdot$ と外積 $\\times$ を省略せず明確に区別して書く。',
+      },
+      {
+        badge: '採点仕様 ②',
+        severity: 'warn',
+        title: '積分形は「体積積分」＆ 電流密度 $\\boldsymbol{j}$ 指定',
+        detail:
+          'ガウス電場の積分形は必ず **$\\dfrac{1}{\\varepsilon_0}\\int_V \\rho\\,dV$**（$q/\\varepsilon_0$ で止めない）。アンペール・マクスウェルは問題文指定の **$\\boldsymbol{j}$** を使い、積分形も $\\mu_0\\int_S (\\boldsymbol{j} + \\varepsilon_0\\partial\\boldsymbol{E}/\\partial t)\\cdot\\boldsymbol{n}\\,dS$ と書く。',
+      },
+      {
+        badge: '0点回避 ③',
+        severity: 'danger',
+        title: '波動方程式のみ記述 → 0点（途中式必須）',
+        detail:
+          '2025大問1(5)で「波動方程式のみ書いている場合は0点」、全大問で「途中式を書くこと（無い場合は減点）」。$\\operatorname{rot}(\\operatorname{rot}\\boldsymbol{A}) = \\operatorname{grad}(\\operatorname{div}\\boldsymbol{A}) - \\nabla^2\\boldsymbol{A}$ と $\\operatorname{div}\\boldsymbol{E}=0,\\operatorname{div}\\boldsymbol{B}=0$ の適用過程を $\\boldsymbol{E},\\boldsymbol{B}$ 両方で書く。',
+      },
+      {
+        badge: '暗記必須 ④',
+        severity: 'warn',
+        title: '定数 $\\varepsilon_0, \\mu_0$ と光速 4桁 $2.998\\times 10^8\\,\\text{m/s}$',
+        detail:
+          '2025年度では大問1(5)から $\\varepsilon_0, \\mu_0$ の数値が省略された。**$\\varepsilon_0 = 8.854\\times 10^{-12}\\,\\text{F/m}$**、**$\\mu_0 = 1.257\\times 10^{-6}\\,\\text{H/m}$**、有効数字4桁の **$v = 2.998\\times 10^8\\,\\text{m/s}$** を確実に暗記する。',
+      },
+      {
+        badge: '減点回避 ⑤',
+        severity: 'warn',
+        title: '「※単位が無いと減点」＆ 直径/実効値の罠',
+        detail:
+          '数値解には必ず `[V/m]`, `[T]`, `[m/s]`, `[H/m]` 等の単位を明記。特に直径 $200\\,\\mu\\text{m}$ や $10\\,\\mu\\text{m}$ は断面積計算で**半径 $d/2$** に直す点と、太陽光の**実効値/最大振幅**の両関係を意識する。',
+      },
+    ],
+    trendTable: {
+      headers: ['大問', '2024年度（2024/12/23 生野）', '2025年度（2025/12/22 生野）', '高得点を取るための対策ポイント'],
+      rows: [
+        [
+          '**大問 1**',
+          'マクスウェル4式（積分・微分、$\\boldsymbol{j}$ 指定、体積積分）＋ 真空の波動方程式（$\\boldsymbol{E},\\boldsymbol{B}$）＋ 光速4桁（$\\varepsilon_0,\\mu_0$ 記載あり）',
+          'マクスウェル4式（同左・ベクトル表記厳守注意）＋ 真空の波動方程式（途中式なし0点、**$\\varepsilon_0,\\mu_0$ 省略で4桁暗記必須**）',
+          '**2年連続100%同型出題の確実な得点源**。表記・体積積分・$\\boldsymbol{j}$・途中式・$2.998\\times 10^8\\,\\text{m/s}$ を完璧に再現できるようにする',
+        ],
+        [
+          '**大問 2**',
+          '微小円形コイルが $xz$ 平面上の点 P に作る磁場のビオ・サバール導出（$(1)\\sim(6)$ 座標・$d\\boldsymbol{s}\\times\\boldsymbol{R}$・近似展開 $B_x, B_z$）',
+          '(1) 一様磁場中の正三角形コイルの各辺の力と $y$ 軸まわり力のモーメント $N$ ／ (2) 回転導体円板（単極誘導）の起電力 $\\phi_{em}$',
+          'ビオ・サバールの外積計算と多項近似 $(1+x)^n\\approx 1+nx$、さらに $d\\boldsymbol{F}=Id\\boldsymbol{l}\\times\\boldsymbol{B}$ による力のモーメントと単極誘導 $\\frac{1}{2}B\\omega a^2$ を押さえる',
+        ],
+        [
+          '**大問 3**',
+          '同軸往復回路（$a,b,c$・一様 $\\mu_0$）の磁気エネルギー法：4領域の $B(r), U_m$ と単位長さあたり自己インダクタンス $L$',
+          '(1) 円形コイル1の軸上点 P の磁束密度 $B$（ビオ・サバール） ／ (2) 同軸往復回路（$\\mu_1,\\mu_0,\\mu_2$）の部分鎖交磁束 $\\Phi_1,\\Phi_2,\\Phi_3$ と長さ $l$ あたり $L$',
+          '**最大の勝負所**。内円柱 $0<r<a$ の鎖交比 $(r/a)^2 \\to \\mu_1 l/(8\\pi)$ と外円筒 $b<r<c$ の鎖交比 $(c^2-r^2)/(c^2-b^2)$ の両積分を暗算レベルで導出可能にする',
+        ],
+        [
+          '**大問 4**',
+          '(1)(2) 銅・石英の変位電流比（1桁）／ (3) 交流円形コンデンサ ／ (4) 太陽光 $20\\,\\text{kcal/min/m}^2$（2桁）／ (5) $10\\,\\mu\\text{m}$ 光ビーム $E, B$（2桁）',
+          '(1) 交流円形コンデンサ ／ (2) 地表太陽光 $1000\\,\\text{W/m}^2$ の $E, B$ ／ (3) 太陽光励起レーザ（面積 $5\\,\\text{m}^2, 18\%, 200\\,\\mu\\text{m}$）の $E, B$',
+          '交流コンデンサの $B(r)$ と $\\overline{S}=\\varepsilon_0 c E_{\\text{rms}}^2=\\frac{1}{2}\\varepsilon_0 c E_0^2$・$B=E/c$ はテキスト 12.7＋応用。直径の半径換算と**SI単位の明記**で満点',
+        ],
+      ],
+    },
+  },
 
   // ◎ 論述・導出テスト完全対策：①単極誘導 ②スイッチ付き回路 ③波動方程式導出
   essayDrills: [
@@ -307,22 +399,97 @@ export const ELECTROMAGNETICS_CONTENT = {
         {
           step: '論理ステップ 4：一般波動方程式との比較から電磁波の速度 v（光速）を求める',
           detail:
-            '$z$ と $t$ のみに依存する平面波成分では $\\dfrac{\\partial^2 E_x}{\\partial z^2} = \\varepsilon_0\\mu_0\\dfrac{\\partial^2 E_x}{\\partial t^2}$。これを一般的な1次元波動方程式 $\\dfrac{\\partial^2 F(z,t)}{\\partial z^2} - \\dfrac{1}{v^2}\\dfrac{\\partial^2 F(z,t)}{\\partial t^2} = 0$ と比較すると $\\dfrac{1}{v^2} = \\varepsilon_0\\mu_0$ となる。よって伝播速度は **$v = \\dfrac{1}{\\sqrt{\\varepsilon_0\\mu_0}} \\approx 2.9979\\times 10^8\\,\\text{m/s}$** となり、実験で知られる光の速さ $c$ と完全に一致する（マクスウェルによる「光＝電磁波」の予言）。',
+            '$z$ と $t$ のみに依存する平面波成分では $\\dfrac{\\partial^2 E_x}{\\partial z^2} = \\varepsilon_0\\mu_0\\dfrac{\\partial^2 E_x}{\\partial t^2}$。これを一般的な1次元波動方程式 $\\dfrac{\\partial^2 F(z,t)}{\\partial z^2} - \\dfrac{1}{v^2}\\dfrac{\\partial^2 F(z,t)}{\\partial t^2} = 0$（過去問表記：$\\nabla^2 u = \\dfrac{1}{v^2}\\dfrac{\\partial^2 u}{\\partial t^2}$）と比較すると $\\dfrac{1}{v^2} = \\varepsilon_0\\mu_0$ となる。よって $\\varepsilon_0 = 8.854\\times 10^{-12}\\,\\text{F/m}$、$\\mu_0 = 1.257\\times 10^{-6}\\,\\text{H/m}$ を代入して **$v = \\dfrac{1}{\\sqrt{\\varepsilon_0\\mu_0}} = 2.998\\times 10^8\\,\\text{m/s}$**（有効数字4桁）となり光速 $c$ と一致する。',
         },
       ],
       modelAnswer:
-        '真空中（$\\rho=0,\\,\\boldsymbol{i}=\\boldsymbol{0}$）では①$\\nabla\\cdot\\boldsymbol{E}=0$、②$\\nabla\\cdot\\boldsymbol{B}=0$、③$\\nabla\\times\\boldsymbol{E}=-\\partial\\boldsymbol{B}/\\partial t$、④$\\nabla\\times\\boldsymbol{B}=\\varepsilon_0\\mu_0\\partial\\boldsymbol{E}/\\partial t$ が成り立つ。③の両辺の $\\nabla\\times$ をとり④と①を用いると $\\nabla(\\nabla\\cdot\\boldsymbol{E})-\\nabla^2\\boldsymbol{E}=-\\varepsilon_0\\mu_0\\partial^2\\boldsymbol{E}/\\partial t^2 \\implies \\nabla^2\\boldsymbol{E}=\\varepsilon_0\\mu_0\\partial^2\\boldsymbol{E}/\\partial t^2$ を得る。同様に④と②・③から $\\nabla^2\\boldsymbol{B}=\\varepsilon_0\\mu_0\\partial^2\\boldsymbol{B}/\\partial t^2$ が得られる。一般の波動方程式 $\\partial^2 F/\\partial z^2 - (1/v^2)\\partial^2 F/\\partial t^2 = 0$ と比較して伝播速度 $v = 1/\\sqrt{\\varepsilon_0\\mu_0} \\approx 3.0\\times 10^8\\,\\text{m/s}$（光速 $c$）が求まる。',
+        '真空中（$\\rho=0,\\,\\boldsymbol{j}=\\boldsymbol{0}$）では①$\\nabla\\cdot\\boldsymbol{E}=0$、②$\\nabla\\cdot\\boldsymbol{B}=0$、③$\\nabla\\times\\boldsymbol{E}=-\\partial\\boldsymbol{B}/\\partial t$、④$\\nabla\\times\\boldsymbol{B}=\\varepsilon_0\\mu_0\\partial\\boldsymbol{E}/\\partial t$ が成り立つ。③の両辺の $\\operatorname{rot}$ をとり④と①を用いると $\\operatorname{rot}(\\operatorname{rot}\\boldsymbol{E}) = \\operatorname{grad}(\\operatorname{div}\\boldsymbol{E})-\\nabla^2\\boldsymbol{E} = -\\varepsilon_0\\mu_0\\partial^2\\boldsymbol{E}/\\partial t^2 \\implies \\nabla^2\\boldsymbol{E}=\\varepsilon_0\\mu_0\\partial^2\\boldsymbol{E}/\\partial t^2$。同様に④と②・③から $\\nabla^2\\boldsymbol{B}=\\varepsilon_0\\mu_0\\partial^2\\boldsymbol{B}/\\partial t^2$ を得る。一般波動方程式 $\\nabla^2 u = (1/v^2)\\partial^2 u/\\partial t^2$ と比較し $v = 1/\\sqrt{\\varepsilon_0\\mu_0} = 1/\\sqrt{8.854\\times 10^{-12}\\times 1.257\\times 10^{-6}} = 2.998\\times 10^8\\,\\text{m/s}$。',
+    },
+    {
+      id: 'coaxial-inductance',
+      badge: '◎ 導出対策 ④【過去問2年連続】（2024・2025 大問3）',
+      title: '④ 同軸往復回路（半径 $a, b, c$）の自己インダクタンス完全導出',
+      situation:
+        '半径 $a$ の内円柱導体と、内半径 $b$・外半径 $c$ の外円筒導体を同軸に配置して電流 $I$ の往復回路をつくる。2024年度（透磁率一様 $\\mu_0$・**磁気エネルギー法**）と2025年度（内 $\\mu_1$・間隙 $\\mu_0$・外 $\\mu_2$・**部分鎖交磁束法**）の2大パターンを完全に攻略する。',
+      svg: `
+        <svg viewBox="0 0 480 230" class="diagram-svg" role="img" aria-label="同軸往復回路(半径a,b,c・透磁率μ1,μ0,μ2)と部分鎖交磁束・磁気エネルギー領域図">
+          <defs>
+            <pattern id="bpGridCoax" width="20" height="20" patternUnits="userSpaceOnUse">
+              <path d="M 20 0 L 0 0 0 20" fill="none" stroke="rgba(125,211,252,0.06)" stroke-width="0.7" />
+            </pattern>
+          </defs>
+          <rect width="480" height="230" rx="10" fill="url(#bpGridCoax)" />
+          <text x="240" y="22" text-anchor="middle" fill="#bae6fd" font-size="11.5" font-weight="600">同軸往復回路の断面と3領域（a &lt; b &lt; c）</text>
+
+          <!-- Concentric circles (center at 142, 122) -->
+          <circle cx="142" cy="122" r="82" fill="rgba(153,246,228,0.12)" stroke="#99f6e4" stroke-width="1.6" />
+          <circle cx="142" cy="122" r="58" fill="#030712" stroke="#7dd3fc" stroke-width="1.5" />
+          <circle cx="142" cy="122" r="58" fill="rgba(125,211,252,0.07)" />
+          <circle cx="142" cy="122" r="28" fill="rgba(229,200,142,0.22)" stroke="#e5c88e" stroke-width="1.6" />
+
+          <!-- Radii lines -->
+          <line x1="142" y1="122" x2="170" y2="122" stroke="#e5c88e" stroke-width="1.4" />
+          <text x="156" y="116" text-anchor="middle" fill="#f5e3bc" font-size="10.5" font-weight="600">a</text>
+          <line x1="142" y1="122" x2="183" y2="81" stroke="#7dd3fc" stroke-width="1.4" />
+          <text x="169" y="96" fill="#bae6fd" font-size="10.5" font-weight="600">b</text>
+          <line x1="142" y1="122" x2="142" y2="40" stroke="#99f6e4" stroke-width="1.4" />
+          <text x="133" y="57" fill="#ccfbf1" font-size="10.5" font-weight="600">c</text>
+
+          <text x="142" y="140" text-anchor="middle" fill="#f5e3bc" font-size="10">μ₁ (+I)</text>
+          <text x="142" y="167" text-anchor="middle" fill="#bae6fd" font-size="10">μ₀</text>
+          <text x="142" y="196" text-anchor="middle" fill="#ccfbf1" font-size="10">μ₂ (-I)</text>
+
+          <line x1="242" y1="36" x2="242" y2="210" stroke="rgba(255,255,255,0.1)" stroke-width="1" />
+
+          <!-- Summary formulas right side -->
+          <text x="360" y="54" text-anchor="middle" fill="#f5e3bc" font-size="10.8" font-weight="600">① 0 &lt; r &lt; a（内円柱・一様電流）</text>
+          <text x="360" y="72" text-anchor="middle" fill="#cbd5e1" font-size="9.8">B₁ = μ₁Ir/(2πa²)、鎖交割合 r²/a²</text>
+          <text x="360" y="88" text-anchor="middle" fill="#fde68a" font-size="10">→ Φ₁ = μ₁Il / (8π)</text>
+
+          <text x="360" y="114" text-anchor="middle" fill="#bae6fd" font-size="10.8" font-weight="600">② a &lt; r &lt; b（導体間隙・全電流鎖交）</text>
+          <text x="360" y="132" text-anchor="middle" fill="#cbd5e1" font-size="9.8">B₂ = μ₀I/(2πr)、鎖交割合 1</text>
+          <text x="360" y="148" text-anchor="middle" fill="#7dd3fc" font-size="10">→ Φ₂ = (μ₀Il / 2π) ln(b/a)</text>
+
+          <text x="360" y="174" text-anchor="middle" fill="#ccfbf1" font-size="10.8" font-weight="600">③ b &lt; r &lt; c（外円筒・逆電流混在）</text>
+          <text x="360" y="192" text-anchor="middle" fill="#cbd5e1" font-size="9.6">I_in(r) = I(c²-r²)/(c²-b²)、r &gt; c は B=0</text>
+          <text x="360" y="210" text-anchor="middle" fill="#86efac" font-size="9.5">重み (c²-r²)/(c²-b²) を掛けて積分！</text>
+        </svg>
+      `,
+      logicSteps: [
+        {
+          step: '論理ステップ 1：アンペールの法則で各領域の I(r) と B(r) を求める',
+          detail:
+            '半径 $r$ の同心円内の正味電流 $I(r)$ を求める（一様電流密度）：<br/>① $0<r<a$：$I(r) = I\\dfrac{r^2}{a^2} \\implies B_1(r) = \\dfrac{\\mu_1 I r}{2\\pi a^2}$<br/>② $a<r<b$：$I(r) = I \\implies B_2(r) = \\dfrac{\\mu_0 I}{2\\pi r}$<br/>③ $b<r<c$：戻りの面積比 $\\dfrac{r^2-b^2}{c^2-b^2}$ を引き $I(r) = I\\left(1 - \\dfrac{r^2-b^2}{c^2-b^2}\\right) = I\\dfrac{c^2-r^2}{c^2-b^2} \\implies B_3(r) = \\dfrac{\\mu_2 I(c^2-r^2)}{2\\pi r(c^2-b^2)}$<br/>④ $r>c$：$+I$ と $-I$ が相殺し **$I(r)=0,\\; B_4(r)=0$**。',
+        },
+        {
+          step: '論理ステップ 2：内円柱内部（0 < r < a）が μ₁Il/(8π) になる理由（超重要）',
+          detail:
+            '・**部分鎖交磁束法（2025型）**：半径 $r$ の磁束 $B_1(r)l\\,dr$ は内側部分の電流 $I\\frac{r^2}{a^2}$ としか鎖交しないため、鎖交数重み **$\\dfrac{r^2}{a^2}$** を掛けて積分：$\\Phi_1 = \\int_0^a \\dfrac{r^2}{a^2} B_1(r) l\\,dr = \\dfrac{\\mu_1 I l}{2\\pi a^4}\\int_0^a r^3 dr = \\dfrac{\\mu_1 I l}{8\\pi}$。<br/>・**磁気エネルギー法（2024型）**：長さ $l$ あたりの $U_1 = \\int_0^a \\dfrac{B_1^2}{2\\mu_1}(2\\pi r l\\,dr) = \\dfrac{\\mu_1 I^2 l}{16\\pi} = \\dfrac{1}{2}L_1 I^2 \\implies L_1 = \\dfrac{\\mu_1 l}{8\\pi}$ で完全一致！',
+        },
+        {
+          step: '論理ステップ 3：外円筒内部（b < r < c）の積分の実行',
+          detail:
+            '半径 $r$ にある磁束 $B_3(r) l\\,dr$ が鎖交する正味電流割合も **$\\dfrac{I(r)}{I} = \\dfrac{c^2-r^2}{c^2-b^2}$** である（磁気エネルギーでも $B_3^2$ に $(c^2-r^2)^2$ が現れ同形）。よって $\\Phi_3 = \\int_b^c \\dfrac{c^2-r^2}{c^2-b^2} B_3(r) l\\,dr = \\dfrac{\\mu_2 I l}{2\\pi(c^2-b^2)^2}\\int_b^c \\dfrac{(c^2-r^2)^2}{r}\\,dr$。<br/>被積分関数を展開 $\\dfrac{c^4}{r} - 2c^2 r + r^3$ して積分すると $\\left[c^4\\ln r - c^2 r^2 + \\dfrac{r^4}{4}\\right]_b^c = c^4\\ln\\dfrac{c}{b} - \\dfrac{(c^2-b^2)(3c^2-b^2)}{4}$ となる。',
+        },
+        {
+          step: '論理ステップ 4：全領域の和から自己インダクタンス L をまとめる',
+          detail:
+            '3領域の鎖交磁束（または磁気エネルギー $U_{\\text{all}} = U_1+U_2+U_3 = \\frac{1}{2}LI^2$）を合計して $I$ で割ると（長さ $l=1$ とすれば単位長さあたり）、$$L = \\frac{\\mu_1 l}{8\\pi} + \\frac{\\mu_0 l}{2\\pi}\\ln\\frac{b}{a} + \\frac{\\mu_2 l}{2\\pi}\\left[\\frac{c^4}{(c^2-b^2)^2}\\ln\\frac{c}{b} - \\frac{3c^2-b^2}{4(c^2-b^2)}\\right]$$',
+        },
+      ],
+      modelAnswer:
+        'アンペールの法則より $B_1=\\frac{\\mu_1 I r}{2\\pi a^2}$、$B_2=\\frac{\\mu_0 I}{2\\pi r}$、$B_3=\\frac{\\mu_2 I(c^2-r^2)}{2\\pi r(c^2-b^2)}$、$B_4=0$。部分鎖交磁束重み（$0<r<a$ で $r^2/a^2$、$b<r<c$ で $(c^2-r^2)/(c^2-b^2)$）またはエネルギー積分 $U=\\int \\frac{B^2}{2\\mu}dV = \\frac{1}{2}LI^2$ より、$\\Phi_1 = \\frac{\\mu_1 I l}{8\\pi}$、$\\Phi_2 = \\frac{\\mu_0 I l}{2\\pi}\\ln\\frac{b}{a}$、$\\Phi_3 = \\frac{\\mu_2 I l}{2\\pi}\\left[\\frac{c^4}{(c^2-b^2)^2}\\ln\\frac{c}{b}-\\frac{3c^2-b^2}{4(c^2-b^2)}\\right]$。よって $L = \\frac{\\Phi_1+\\Phi_2+\\Phi_3}{I}$ となる。',
     },
   ],
 
-  // ◎ マクスウェルの方程式 4式対照表（ノート P.16 / テキスト P.180）
+  // ◎ マクスウェルの方程式 4式対照表（ノート P.16 / 2024・2025 過去問仕様）
   maxwellEquations: [
     {
       num: '①',
       name: 'ガウスの法則（電場）',
-      integral: '$$\\int_S \\boldsymbol{E} \\cdot \\boldsymbol{n}\\,dS = \\frac{q}{\\varepsilon_0} = \\frac{1}{\\varepsilon_0}\\int_V \\rho\\,dV$$',
+      integral: '$$\\int_S \\boldsymbol{E} \\cdot \\boldsymbol{n}\\,dS = \\frac{1}{\\varepsilon_0}\\int_V \\rho\\,dV$$',
       differential: '$$\\nabla \\cdot \\boldsymbol{E} = \\frac{\\rho}{\\varepsilon_0}$$',
-      meaning: '電荷 $\\rho\\,[\\text{C/m}^3]$ が電場の湧き出し口になる。',
+      meaning: '電荷 $\\rho\\,[\\text{C/m}^3]$ が電場の湧き出し口。**過去問では積分形の電荷を必ず体積積分で書く指定あり**。',
     },
     {
       num: '②',
@@ -334,16 +501,16 @@ export const ELECTROMAGNETICS_CONTENT = {
     {
       num: '③',
       name: 'ファラデーの電磁誘導の法則',
-      integral: '$$\\oint_C \\boldsymbol{E} \\cdot d\\boldsymbol{l} = -\\frac{d\\Phi_B}{dt} = -\\frac{\\partial}{\\partial t}\\int_S \\boldsymbol{B} \\cdot \\boldsymbol{n}\\,dS$$',
+      integral: '$$\\oint_C \\boldsymbol{E} \\cdot d\\boldsymbol{l} = -\\frac{d}{dt}\\int_S \\boldsymbol{B} \\cdot \\boldsymbol{n}\\,dS$$',
       differential: '$$\\nabla \\times \\boldsymbol{E} = -\\frac{\\partial \\boldsymbol{B}}{\\partial t}$$',
       meaning: '磁束密度の時間変化が、その変化を妨げる向き（負号）の渦電場をつくる。',
     },
     {
       num: '④',
-      name: 'アンペール・マクスウェルの法則',
-      integral: '$$\\oint_C \\boldsymbol{B} \\cdot d\\boldsymbol{l} = \\mu_0 \\int_S \\left(\\boldsymbol{i} + \\varepsilon_0 \\frac{\\partial \\boldsymbol{E}}{\\partial t}\\right) \\cdot \\boldsymbol{n}\\,dS$$',
-      differential: '$$\\nabla \\times \\boldsymbol{B} = \\mu_0 \\boldsymbol{i} + \\varepsilon_0 \\mu_0 \\frac{\\partial \\boldsymbol{E}}{\\partial t}$$',
-      meaning: '伝導電流 $\\boldsymbol{i}$ だけでなく、電場の時間変化（変位電流）も磁場をつくる。',
+      name: 'マクスウェル・アンペールの法則',
+      integral: '$$\\oint_C \\boldsymbol{B} \\cdot d\\boldsymbol{l} = \\mu_0 \\int_S \\left(\\boldsymbol{j} + \\varepsilon_0 \\frac{\\partial \\boldsymbol{E}}{\\partial t}\\right) \\cdot \\boldsymbol{n}\\,dS$$',
+      differential: '$$\\nabla \\times \\boldsymbol{B} = \\mu_0 \\boldsymbol{j} + \\varepsilon_0 \\mu_0 \\frac{\\partial \\boldsymbol{E}}{\\partial t}$$',
+      meaning: '伝導電流密度（**過去問では $\\boldsymbol{j}$ を使用**）と変位電流が渦磁場をつくる。',
     },
   ],
 
@@ -566,8 +733,202 @@ export const ELECTROMAGNETICS_CONTENT = {
     },
   ],
 
-  // 演習問題（配布 #09・#11 ＋ テキスト第9・10・12章 章末演習問題）完全解答
+  // 演習問題（過去問2年分 ＋ 配布 #09・#11 ＋ テキスト第9・10・12章 章末演習問題）完全解答
   exercises: [
+    {
+      id: 'past-2025',
+      set: '★ 2025年度 期末テスト 過去問（2025/12/22 1限 担当：生野・全4大問）',
+      items: [
+        {
+          no: '2025 大問1',
+          badge: '0点注意：誤解を招くベクトル表記不可／途中式必須',
+          question:
+            '(1) ガウスの法則（電場）を $\\boldsymbol{E},\\varepsilon_0,\\rho$ を用いて積分形（**電荷は体積積分**）と微分形で記述せよ。<br/>(2) ガウスの法則（磁場）を $\\boldsymbol{B}$ を用いて積分形と微分形で記述せよ。<br/>(3) マクスウェル・アンペールの法則を $\\boldsymbol{E},\\boldsymbol{B},\\varepsilon_0,\\mu_0$ と**電流密度 $\\boldsymbol{j}$** を用いて積分形（面積積分）と微分形で記述せよ。<br/>(4) ファラデーの法則を $\\boldsymbol{E},\\boldsymbol{B}$ を用いて積分形と微分形で記述せよ。<br/>(5) 電荷と電流が無い真空中において $\\boldsymbol{E},\\boldsymbol{B}$ が波動方程式を満たすことを示し、波動の速度を有効数字4桁で求めよ（一般波動方程式 $\\nabla^2 u = \\frac{1}{v^2}\\frac{\\partial^2 u}{\\partial t^2}$、$\\operatorname{rot}(\\operatorname{rot}\\boldsymbol{A}) = \\operatorname{grad}(\\operatorname{div}\\boldsymbol{A}) - \\nabla^2\\boldsymbol{A}$ 使用可。**途中式なしは0点**）。',
+          hint: '2024と異なり(5)に $\\varepsilon_0, \\mu_0$ が書かれていない。$\\varepsilon_0 = 8.854\\times 10^{-12}\\,\\text{F/m}$、$\\mu_0 = 1.257\\times 10^{-6}\\,\\text{H/m}$、そして $v = 2.998\\times 10^8\\,\\text{m/s}$ を暗記して途中式付きで書くこと。',
+          solution:
+            '(1) 積分形：$\\displaystyle\\int_S \\boldsymbol{E}\\cdot\\boldsymbol{n}\\,dS = \\frac{1}{\\varepsilon_0}\\int_V \\rho\\,dV$、微分形：$\\nabla\\cdot\\boldsymbol{E} = \\dfrac{\\rho}{\\varepsilon_0}$<br/>(2) 積分形：$\\displaystyle\\int_S \\boldsymbol{B}\\cdot\\boldsymbol{n}\\,dS = 0$、微分形：$\\nabla\\cdot\\boldsymbol{B} = 0$<br/>(3) 積分形：$\\displaystyle\\oint_C \\boldsymbol{B}\\cdot d\\boldsymbol{l} = \\mu_0\\int_S \\left(\\boldsymbol{j} + \\varepsilon_0\\frac{\\partial\\boldsymbol{E}}{\\partial t}\\right)\\cdot\\boldsymbol{n}\\,dS$、微分形：$\\nabla\\times\\boldsymbol{B} = \\mu_0\\boldsymbol{j} + \\varepsilon_0\\mu_0\\dfrac{\\partial\\boldsymbol{E}}{\\partial t}$<br/>(4) 積分形：$\\displaystyle\\oint_C \\boldsymbol{E}\\cdot d\\boldsymbol{l} = -\\dfrac{d}{dt}\\int_S \\boldsymbol{B}\\cdot\\boldsymbol{n}\\,dS$、微分形：$\\nabla\\times\\boldsymbol{E} = -\\dfrac{\\partial\\boldsymbol{B}}{\\partial t}$<br/>(5) 真空中では $\\rho=0,\\,\\boldsymbol{j}=\\boldsymbol{0}$ より $\\nabla\\cdot\\boldsymbol{E}=0$、$\\nabla\\cdot\\boldsymbol{B}=0$、$\\nabla\\times\\boldsymbol{E}=-\\partial_t\\boldsymbol{B}$、$\\nabla\\times\\boldsymbol{B}=\\varepsilon_0\\mu_0\\partial_t\\boldsymbol{E}$。$\\operatorname{rot}(\\operatorname{rot}\\boldsymbol{E}) = \\operatorname{grad}(\\operatorname{div}\\boldsymbol{E}) - \\nabla^2\\boldsymbol{E} = -\\partial_t(\\operatorname{rot}\\boldsymbol{B}) = -\\varepsilon_0\\mu_0\\partial_t^2\\boldsymbol{E}$ と $\\operatorname{div}\\boldsymbol{E}=0$ より $\\nabla^2\\boldsymbol{E} = \\varepsilon_0\\mu_0\\dfrac{\\partial^2\\boldsymbol{E}}{\\partial t^2}$。同様に $\\operatorname{rot}(\\operatorname{rot}\\boldsymbol{B}) = \\operatorname{grad}(\\operatorname{div}\\boldsymbol{B}) - \\nabla^2\\boldsymbol{B} = \\varepsilon_0\\mu_0\\partial_t(\\operatorname{rot}\\boldsymbol{E}) = -\\varepsilon_0\\mu_0\\partial_t^2\\boldsymbol{B}$ と $\\operatorname{div}\\boldsymbol{B}=0$ より $\\nabla^2\\boldsymbol{B} = \\varepsilon_0\\mu_0\\dfrac{\\partial^2\\boldsymbol{B}}{\\partial t^2}$。一般式 $\\nabla^2 u = \\frac{1}{v^2}\\frac{\\partial^2 u}{\\partial t^2}$ と比較して $v = \\dfrac{1}{\\sqrt{\\varepsilon_0\\mu_0}} = \\dfrac{1}{\\sqrt{8.854\\times 10^{-12}\\times 1.257\\times 10^{-6}}} = \\mathbf{2.998\\times 10^8\\,\\text{m/s}}$。',
+        },
+        {
+          no: '2025 大問2',
+          badge: '※途中式必須・正三角形コイルのトルク＆単極誘導',
+          question:
+            '(1) 図1のような一辺 $a$ の正三角形コイル ABC（$BC$ が $x$ 軸上にあり中点 $O$ が原点・電流 $I$ は $B\\to C\\to A\\to B$ 向き）に一様な磁場 $\\boldsymbol{B}=(B,0,0)$ を加えるとき、各辺にかかる力と、$y$ 軸のまわりの力のモーメント $N$ を求めよ。<br/>(2) 一様な磁場 $B$ に平行な中心軸の周りに角速度 $\\omega$ で回転する導体円板（半径 $a$）がある。中心軸と円周との間に発生する起電力 $\\phi_{em}$ を求めよ。',
+          svg: `
+            <svg viewBox="0 0 460 190" class="diagram-svg" role="img" aria-label="2025大問2(1) x軸底辺の正三角形コイルABCとx軸方向の一様磁場B">
+              <defs>
+                <pattern id="bpPast25Fig1" width="20" height="20" patternUnits="userSpaceOnUse">
+                  <path d="M 20 0 L 0 0 0 20" fill="none" stroke="rgba(125,211,252,0.06)" stroke-width="0.7" />
+                </pattern>
+              </defs>
+              <rect width="460" height="190" rx="10" fill="url(#bpPast25Fig1)" />
+              <line x1="60" y1="150" x2="310" y2="150" stroke="#94a3b8" stroke-width="1.2" />
+              <polygon points="315,150 308,146 308,154" fill="#94a3b8" />
+              <text x="322" y="154" fill="#cbd5e1" font-size="11">x</text>
+              <line x1="185" y1="175" x2="185" y2="20" stroke="#94a3b8" stroke-width="1.2" />
+              <polygon points="185,15 181,22 189,22" fill="#94a3b8" />
+              <text x="193" y="25" fill="#cbd5e1" font-size="11">y</text>
+
+              <polygon points="185,46 125,150 245,150" fill="rgba(125,211,252,0.12)" stroke="#7dd3fc" stroke-width="2" />
+              <text x="174" y="42" fill="#f8fafc" font-size="11.5" font-weight="600">A</text>
+              <text x="114" y="166" fill="#f8fafc" font-size="11.5" font-weight="600">B</text>
+              <text x="249" y="166" fill="#f8fafc" font-size="11.5" font-weight="600">C</text>
+              <text x="173" y="166" fill="#94a3b8" font-size="11">O</text>
+
+              <!-- Current arrow BC rightwards, CA up-left, AB down-left -->
+              <polygon points="196,150 189,146 189,154" fill="#99f6e4" />
+              <polygon points="212,93 219,96 213,102" fill="#99f6e4" />
+              <polygon points="154,100 154,92 161,96" fill="#99f6e4" />
+              <text x="185" y="114" text-anchor="middle" fill="#ccfbf1" font-size="10.5">電流 I (一辺 a)</text>
+
+              <!-- Uniform B arrow -->
+              <line x1="275" y1="86" x2="365" y2="86" stroke="#e5c88e" stroke-width="2" />
+              <polygon points="370,86 362,82 362,90" fill="#e5c88e" />
+              <text x="320" y="76" text-anchor="middle" fill="#f5e3bc" font-size="12" font-weight="600">B = (B, 0, 0)</text>
+              <text x="366" y="116" text-anchor="middle" fill="#cbd5e1" font-size="10">F_CA: 奥向き(-z)</text>
+              <text x="366" y="132" text-anchor="middle" fill="#cbd5e1" font-size="10">F_AB: 手前向き(+z)</text>
+            </svg>
+          `,
+          hint: '(1) 磁場と電流が直交するのは $y$ 軸方向成分のみ（各辺 $\\boldsymbol{F}=I\\boldsymbol{l}\\times\\boldsymbol{B}$）。辺 CA・AB 上で力の中心（中点）の腕の長さ $|x|$ は $a/4$ になる（または積分 $\\int r\\times d\\boldsymbol{F}$ で直接導出）。(2) 導体円板の半径 $r$ 位置の線速度は $v=\\omega r$。',
+          solution:
+            '(1) 各辺の変位ベクトルと $\\boldsymbol{F}=I\\boldsymbol{l}\\times\\boldsymbol{B}$（$\\boldsymbol{B}=(B,0,0)$）を計算する：<br/>・辺 $BC$：$\\boldsymbol{l}_{BC}=(a,0,0) \\implies \\boldsymbol{F}_{BC} = I(a,0,0)\\times(B,0,0) = \\mathbf{0}$。<br/>・辺 $CA$：$\\boldsymbol{l}_{CA}=(-\\frac{a}{2},\\frac{\\sqrt{3}}{2}a,0) \\implies \\boldsymbol{F}_{CA} = I\\boldsymbol{l}_{CA}\\times\\boldsymbol{B} = \\mathbf{\\left(0,\\,0,\\,-\\frac{\\sqrt{3}}{2}IaB\\right)}$（大きさ $\\frac{\\sqrt{3}}{2}IaB$、$-z$ 向き）。<br/>・辺 $AB$：$\\boldsymbol{l}_{AB}=(-\\frac{a}{2},-\\frac{\\sqrt{3}}{2}a,0) \\implies \\boldsymbol{F}_{AB} = I\\boldsymbol{l}_{AB}\\times\\boldsymbol{B} = \\mathbf{\\left(0,\\,0,\\,+\\frac{\\sqrt{3}}{2}IaB\\right)}$（大きさ $\\frac{\\sqrt{3}}{2}IaB$、$+z$ 向き）。<br/>・**$y$ 軸まわりの力のモーメント**：各辺とも一様な力なので、作用点は各辺の中点（$x_{CA}=+a/4,\\; x_{AB}=-a/4$）とみなせる。よって $\\boldsymbol{N} = \\boldsymbol{r}_{CA}\\times\\boldsymbol{F}_{CA} + \\boldsymbol{r}_{AB}\\times\\boldsymbol{F}_{AB}$ の $y$ 成分は $$N = (-x_{CA} F_{CA,z}) + (-x_{AB} F_{AB,z}) = \\frac{a}{4}\\left(\\frac{\\sqrt{3}}{2}IaB\\right) + \\frac{a}{4}\\left(\\frac{\\sqrt{3}}{2}IaB\\right) = \\mathbf{\\frac{\\sqrt{3}}{4} I a^2 B}\\;(+y\\text{ 方向})$$（※公式 $N = I S B$ に三角形面積 $S = \\frac{\\sqrt{3}}{4}a^2$ を入れた結果とも一致！）<br/>(2) 中心から距離 $r$ の自由電子に働くローレンツ力より電位差を $0$ から $a$ まで積分して $$\\phi_{em} = \\int_0^a (v B)\\,dr = \\int_0^a (\\omega r B)\\,dr = \\mathbf{\\frac{1}{2} B \\omega a^2}$$',
+        },
+        {
+          no: '2025 大問3',
+          badge: '※途中式必須・軸上磁場＆異種透磁率の同軸自己インダクタンス',
+          question:
+            '(1) 図2のように電流 $I$ が流れる円形コイル1（半径 $a$、巻数 $N_1$）と円形コイル2（半径 $b\\ll a$、巻数 $N_2$）がある。ビオ・サバールの法則を用い、コイル1が中心軸（$z$ 軸）上の距離 $r$ の点 P に作る磁束密度 $B$（スカラー）を求めよ。<br/>(2) 図3のように半径 $a$ の内円柱状導体（透磁率 $\\mu_1$）を、内半径 $b$・外半径 $c$ の外円筒状導体（透磁率 $\\mu_2$、間隙透磁率 $\\mu_0$）の内部に同軸に入れ、電流 $I$ を流す往復回路とした。①内円柱内部の鎖交磁束 $\\Phi_1$、②内円柱と外部導体の間の鎖交磁束 $\\Phi_2$、③外部導体内部の鎖交磁束 $\\Phi_3$、④長さ $l$ あたりの自己インダクタンス $L$ を求めよ。',
+          svg: `
+            <svg viewBox="0 0 600 185" class="diagram-svg" role="img" aria-label="2025大問3 図2の同軸2コイルと図3の異種透磁率同軸往復回路">
+              <defs>
+                <pattern id="bpPast25Fig2" width="20" height="20" patternUnits="userSpaceOnUse">
+                  <path d="M 20 0 L 0 0 0 20" fill="none" stroke="rgba(125,211,252,0.06)" stroke-width="0.7" />
+                </pattern>
+              </defs>
+              <rect width="600" height="185" rx="10" fill="url(#bpPast25Fig2)" />
+              <text x="145" y="20" text-anchor="middle" fill="#bae6fd" font-size="11" font-weight="600">図2：円形コイル1の軸上点Pの磁束密度</text>
+              <line x1="145" y1="158" x2="145" y2="30" stroke="#94a3b8" stroke-width="1.2" />
+              <polygon points="145,25 141,32 149,32" fill="#94a3b8" />
+              <text x="155" y="34" fill="#cbd5e1" font-size="10.5">z</text>
+              <ellipse cx="145" cy="140" rx="68" ry="18" fill="rgba(125,211,252,0.12)" stroke="#7dd3fc" stroke-width="1.8" />
+              <line x1="145" y1="140" x2="213" y2="140" stroke="#7dd3fc" stroke-width="1.2" />
+              <text x="180" y="135" fill="#bae6fd" font-size="10">a (N₁, I)</text>
+              <line x1="213" y1="140" x2="145" y2="68" stroke="#e5c88e" stroke-width="1.2" stroke-dasharray="4 3" />
+              <circle cx="145" cy="68" r="3.5" fill="#e5c88e" />
+              <text x="154" y="68" fill="#f5e3bc" font-size="10.5" font-weight="600">P (軸上距離 r)</text>
+              <ellipse cx="145" cy="68" rx="18" ry="7" transform="rotate(-22 145 68)" fill="none" stroke="#99f6e4" stroke-width="1.3" />
+              <text x="86" y="70" fill="#ccfbf1" font-size="9.5">コイル2(b,N₂)</text>
+
+              <line x1="295" y1="18" x2="295" y2="168" stroke="rgba(255,255,255,0.1)" stroke-width="1" />
+
+              <text x="448" y="20" text-anchor="middle" fill="#bae6fd" font-size="11" font-weight="600">図3：異種透磁率の同軸往復回路 (長さ l)</text>
+              <circle cx="400" cy="102" r="58" fill="rgba(153,246,228,0.12)" stroke="#99f6e4" stroke-width="1.5" />
+              <circle cx="400" cy="102" r="40" fill="#030712" stroke="#7dd3fc" stroke-width="1.4" />
+              <circle cx="400" cy="102" r="19" fill="rgba(229,200,142,0.22)" stroke="#e5c88e" stroke-width="1.5" />
+              <text x="400" y="106" text-anchor="middle" fill="#f5e3bc" font-size="9.5">μ₁ (a)</text>
+              <text x="429" y="106" text-anchor="middle" fill="#bae6fd" font-size="9.5">μ₀ (b)</text>
+              <text x="449" y="106" text-anchor="middle" fill="#ccfbf1" font-size="9.5">μ₂ (c)</text>
+              <text x="466" y="74" fill="#fde68a" font-size="9.8">部分鎖交割合：</text>
+              <text x="466" y="90" fill="#cbd5e1" font-size="9.4">0&lt;r&lt;a → r²/a²</text>
+              <text x="466" y="106" fill="#cbd5e1" font-size="9.4">b&lt;r&lt;c → (c²-r²)/(c²-b²)</text>
+              <text x="466" y="128" fill="#86efac" font-size="9.5">L = (Φ₁+Φ₂+Φ₃)/I</text>
+            </svg>
+          `,
+          hint: '(1) コイル上の微小線素 $d\\boldsymbol{s}$ から点 P までの距離は $\\sqrt{a^2+r^2}$。$z$ 軸方向成分 $\\sin\\alpha = \\frac{a}{\\sqrt{a^2+r^2}}$ だけが生き残り他は対称性で消える。(2) ①と③は「電流の一部しか鎖交しない」ため、必ず半径 $r$ 内の正味電流割合を掛けて積分すること！',
+          solution:
+            '(1) ビオ・サバールの法則 $d\\boldsymbol{B} = \\dfrac{\\mu_0 I}{4\\pi}\\dfrac{d\\boldsymbol{s}\\times\\boldsymbol{R}}{R^3}$（$R=\\sqrt{a^2+r^2}$、$d\\boldsymbol{s}\\perp\\boldsymbol{R}$）より $z$ 成分は $dB_z = \\dfrac{\\mu_0 I}{4\\pi(a^2+r^2)}\\dfrac{a}{\\sqrt{a^2+r^2}}ds$。全周積分（$2\\pi a$）と巻数 $N_1$ 倍より $$B = \\mathbf{\\frac{\\mu_0 N_1 I a^2}{2(a^2+r^2)^{3/2}}}$$（※参考：コイル2との相互インダクタンスを求める問題が出たら $M = \\frac{N_2 B \\pi b^2 \\cos\\theta}{I}$ となる）。<br/>(2) 長さ $l$ について各領域の磁場と部分鎖交磁束を求める：<br/>・① **$0<r<a$**：$B_1=\\dfrac{\\mu_1 I r}{2\\pi a^2}$、鎖交割合 $\\dfrac{r^2}{a^2}$ より $$\\Phi_1 = \\int_0^a \\frac{r^2}{a^2}\\cdot\\frac{\\mu_1 I r}{2\\pi a^2} l\\,dr = \\mathbf{\\frac{\\mu_1 I l}{8\\pi}}$$<br/>・② **$a<r<b$**：$B_2=\\dfrac{\\mu_0 I}{2\\pi r}$、全電流 $I$ と鎖交するので $$\\Phi_2 = \\int_a^b \\frac{\\mu_0 I}{2\\pi r} l\\,dr = \\mathbf{\\frac{\\mu_0 I l}{2\\pi}\\ln\\frac{b}{a}}$$<br/>・③ **$b<r<c$**：円内の正味電流割合 $\\dfrac{I(r)}{I}=\\dfrac{c^2-r^2}{c^2-b^2}$、$B_3 = \\dfrac{\\mu_2 I(c^2-r^2)}{2\\pi r(c^2-b^2)}$ より鎖交割合も $\\dfrac{c^2-r^2}{c^2-b^2}$ を掛けて $$\\Phi_3 = \\int_b^c \\frac{c^2-r^2}{c^2-b^2} B_3 l\\,dr = \\frac{\\mu_2 I l}{2\\pi(c^2-b^2)^2}\\int_b^c \\left(\\frac{c^4}{r}-2c^2 r + r^3\\right)dr = \\mathbf{\\frac{\\mu_2 I l}{2\\pi}\\left[\\frac{c^4}{(c^2-b^2)^2}\\ln\\frac{c}{b} - \\frac{3c^2-b^2}{4(c^2-b^2)}\\right]}$$<br/>・④ 長さ $l$ あたりの自己インダクタンス $L = \\dfrac{\\Phi_1+\\Phi_2+\\Phi_3}{I}$ より $$L = \\mathbf{\\frac{\\mu_1 l}{8\\pi} + \\frac{\\mu_0 l}{2\\pi}\\ln\\frac{b}{a} + \\frac{\\mu_2 l}{2\\pi}\\left[\\frac{c^4}{(c^2-b^2)^2}\\ln\\frac{c}{b} - \\frac{3c^2-b^2}{4(c^2-b^2)}\\right]}$$',
+        },
+        {
+          no: '2025 大問4',
+          badge: '※途中式＆単位必須・交流コンデンサ＆太陽光励起レーザ',
+          question:
+            '(1) 半径 $R$ の円形導体板2枚を間隔 $d$ で向かい合わせた平行平板コンデンサに交流電圧 $V(t) = V_0\\sin\\omega t$ をかけた。極板間の変位電流 $I$ の大きさと、中心から $r\\,(< R)$ の距離における磁束密度の大きさ $B(r)$ を求めよ。<br/>(2) 地表における太陽光放射強度は $1000\\,\\text{W/m}^2$ である。地表での太陽光の電場・磁場の大きさを求めよ（$\\varepsilon_0 = 8.854\\times 10^{-12}\\,\\text{F/m},\\; c = 3.000\\times 10^8\\,\\text{m/s}$）。<br/>(3) 上記太陽光を地表付近で面積 $5\\,\\text{m}^2$ のレンズで集光し、入射光の $18\\%$ が単一波長レーザ光になった。このレーザ光を直径 $200\\,\\mu\\text{m}$ の平行ビームにしたとき、ビームの電場・磁場の大きさを求めよ。',
+          hint: '(2)(3) は $\\overline{S} = \\varepsilon_0 c E_{\\text{rms}}^2 = \\frac{1}{2}\\varepsilon_0 c E_0^2$ と $B = E/c$ を使う（採点基準により実効値・最大振幅の両方を明記すると盤石）。(3) は直径 $200\\,\\mu\\text{m} \\implies$ 半径 $r_b = 100\\,\\mu\\text{m} = 1.0\\times 10^{-4}\\,\\text{m}$ の半減ミスに要注意！',
+          solution:
+            '(1) $E(t)=\\dfrac{V_0}{d}\\sin\\omega t$ より $i_d = \\varepsilon_0\\dfrac{dE}{dt} = \\dfrac{\\varepsilon_0\\omega V_0}{d}\\cos\\omega t$。<br/>・変位電流：$I_d(t) = \\pi R^2 i_d = \\mathbf{\\dfrac{\\varepsilon_0 \\pi R^2 \\omega V_0}{d}\\cos\\omega t\\,[\\text{A}]}$（大きさ $|I_d|$）。<br/>・磁束密度（$r<R$）：$2\\pi r B = \\mu_0 (\\pi r^2 i_d) \\implies B(r,t) = \\mathbf{\\dfrac{\\mu_0 \\varepsilon_0 \\omega V_0 r}{2d}\\cos\\omega t\\,[\\text{T}]}$（大きさ）。<br/>(2) $\\overline{S}=1000\\,\\text{W/m}^2$、$\\varepsilon_0 c = 8.854\\times 10^{-12}\\times 3.000\\times 10^8 = 2.656\\times 10^{-3}\\,\\text{S}$。<br/>・**実効値**：$E_{\\text{rms}} = \\sqrt{\\dfrac{1000}{2.656\\times 10^{-3}}} \\approx \\mathbf{613.6\\,\\text{V/m}}$（$6.14\\times 10^2\\,\\text{V/m}$）、$B_{\\text{rms}} = \\dfrac{E_{\\text{rms}}}{c} \\approx \\mathbf{2.05\\times 10^{-6}\\,\\text{T}}$（$H_{\\text{rms}} = B_{\\text{rms}}/\\mu_0 \\approx 1.63\\,\\text{A/m}$）。<br/>・**最大振幅**（参考併記）：$E_0 = \\sqrt{2}\\,E_{\\text{rms}} \\approx \\mathbf{868\\,\\text{V/m}}$、$B_0 = \\dfrac{E_0}{c} \\approx \\mathbf{2.89\\times 10^{-6}\\,\\text{T}}$。<br/>(3) レーザ全パワー $P = 1000\\,\\text{W/m}^2 \\times 5\\,\\text{m}^2 \\times 0.18 = 900\\,\\text{W}$。ビーム半径 $r_b = 100\\,\\mu\\text{m} = 1.0\\times 10^{-4}\\,\\text{m}$ より断面積 $A = \\pi (1.0\\times 10^{-4})^2 = \\pi\\times 10^{-8}\\,\\text{m}^2$、よって強度 $\\overline{S}_{\\text{laser}} = \\dfrac{900}{\\pi\\times 10^{-8}} \\approx 2.865\\times 10^{10}\\,\\text{W/m}^2$。<br/>・**実効値**：$E_{\\text{rms}} = \\sqrt{\\dfrac{2.865\\times 10^{10}}{2.656\\times 10^{-3}}} \\approx \\mathbf{3.28\\times 10^6\\,\\text{V/m}}$、$B_{\\text{rms}} = \\dfrac{E_{\\text{rms}}}{c} \\approx \\mathbf{1.09\\times 10^{-2}\\,\\text{T}}$（$H_{\\text{rms}} \\approx 8.70\\times 10^3\\,\\text{A/m}$）。<br/>・**最大振幅**：$E_0 = \\sqrt{2}\\,E_{\\text{rms}} \\approx \\mathbf{4.64\\times 10^6\\,\\text{V/m}}$、$B_0 \\approx \\mathbf{1.55\\times 10^{-2}\\,\\text{T}}$。',
+        },
+      ],
+    },
+    {
+      id: 'past-2024',
+      set: '★ 2024年度 期末テスト 過去問（2024/12/23 1限 担当：生野・全4大問）',
+      items: [
+        {
+          no: '2024 大問1',
+          badge: '2025と完全同型・有効数字4桁 2.998×10⁸ m/s',
+          question:
+            'マクスウェル方程式4式（ガウス電場・磁場、マクスウェル・アンペール［$\\boldsymbol{j}$ 使用］、ファラデー）を積分形・微分形で記述し、(5) 真空中の波動方程式を導いて波動の速度を有効数字4桁で求めよ（$\\varepsilon_0 = 8.854\\times 10^{-12}\\,\\text{F/m},\\; \\mu_0 = 1.257\\times 10^{-6}\\,\\text{H/m}$、一般波動方程式 $\\nabla^2 u = \\frac{1}{v^2}\\frac{\\partial^2 u}{\\partial t^2}$、$\\operatorname{rot}(\\operatorname{rot}\\boldsymbol{A})=\\operatorname{grad}(\\operatorname{div}\\boldsymbol{A})-\\nabla^2\\boldsymbol{A}$）。',
+          hint: '2025年度 大問1と問題構成は同一。ベクトル表記・体積積分・$\\boldsymbol{j}$・途中式・有効数字4桁をそのまま完成させる。',
+          solution:
+            '導出過程・4式は 2025年度 大問1 および上掲「導出対策 ③」と同一。$$v = \\frac{1}{\\sqrt{8.854\\times 10^{-12} \\times 1.257\\times 10^{-6}}} = \\frac{1}{\\sqrt{1.11295\\times 10^{-17}}} \\approx \\mathbf{2.998\\times 10^8\\,\\text{m/s}}$$',
+        },
+        {
+          no: '2024 大問2',
+          badge: 'ビオ・サバールの法則：微小円形コイルの磁気双極子磁場',
+          question:
+            '半径 $a$ の微小円形コイル（$xy$ 平面・中心 $O$・電流 $I$）から $xz$ 平面上の点 $P(x,0,z)$（原点距離 $r=\\sqrt{x^2+z^2}$）に生ずる磁場 $\\boldsymbol{B}$ を求める。<br/>(1) 点 $Q$ の座標を $a,\\theta$ で表せ。<br/>(2) 線素 $d\\boldsymbol{s}$ を $a,\\theta$（と $d\\theta$）を用いてベクトル表記せよ。<br/>(3) 点 $Q$ から点 $P$ へのベクトルを $\\boldsymbol{R}$ とし、$|\\boldsymbol{R}|$ を $a,x,z,\\theta$ で表せ。<br/>(4) 外積 $d\\boldsymbol{s}\\times\\boldsymbol{R}$ を $a,x,z,\\theta$ を用いて記述せよ。<br/>(5) $B_x = \\dfrac{\\mu_0 I a^2}{4r^3}\\times\\square$ の $\\square$ を求めよ（$a^2/r^2\\approx 0,\\; (1+u)^n\\approx 1+nu$）。<br/>(6) $B_z = \\dfrac{\\mu_0 I a^2}{4r^3}\\times\\square$ の $\\square$ を求めよ。',
+          svg: `
+            <svg viewBox="0 0 480 185" class="diagram-svg" role="img" aria-label="2024大問2 微小円形コイル上の電流素片Ids(点Q)とxz平面上の点Pの座標図">
+              <defs>
+                <pattern id="bpPast24Fig2" width="20" height="20" patternUnits="userSpaceOnUse">
+                  <path d="M 20 0 L 0 0 0 20" fill="none" stroke="rgba(125,211,252,0.06)" stroke-width="0.7" />
+                </pattern>
+              </defs>
+              <rect width="480" height="185" rx="10" fill="url(#bpPast24Fig2)" />
+              <text x="125" y="20" text-anchor="middle" fill="#bae6fd" font-size="11" font-weight="600">xz 平面断面 (y = 0)</text>
+              <line x1="36" y1="148" x2="215" y2="148" stroke="#94a3b8" stroke-width="1.2" />
+              <text x="220" y="152" fill="#cbd5e1" font-size="10.5">x</text>
+              <line x1="90" y1="168" x2="90" y2="28" stroke="#94a3b8" stroke-width="1.2" />
+              <text x="97" y="34" fill="#cbd5e1" font-size="10.5">z</text>
+              <line x1="60" y1="148" x2="120" y2="148" stroke="#7dd3fc" stroke-width="3" />
+              <text x="106" y="162" fill="#bae6fd" font-size="9.5">a</text>
+              <line x1="90" y1="148" x2="180" y2="54" stroke="#e5c88e" stroke-width="1.6" />
+              <circle cx="180" cy="54" r="3.5" fill="#e5c88e" />
+              <text x="188" y="54" fill="#f5e3bc" font-size="10.5" font-weight="600">P(x, 0, z)</text>
+              <line x1="180" y1="54" x2="180" y2="148" stroke="rgba(226,232,240,0.4)" stroke-dasharray="3 3" />
+              <text x="180" y="162" text-anchor="middle" fill="#94a3b8" font-size="9.5">x</text>
+              <text x="130" y="96" fill="#f5e3bc" font-size="10">r</text>
+
+              <line x1="248" y1="18" x2="248" y2="168" stroke="rgba(255,255,255,0.1)" stroke-width="1" />
+
+              <text x="364" y="20" text-anchor="middle" fill="#bae6fd" font-size="11" font-weight="600">xy 平面（コイル上面図）</text>
+              <line x1="274" y1="106" x2="454" y2="106" stroke="#94a3b8" stroke-width="1.1" />
+              <text x="458" y="110" fill="#cbd5e1" font-size="10">x</text>
+              <line x1="364" y1="168" x2="364" y2="34" stroke="#94a3b8" stroke-width="1.1" />
+              <text x="372" y="42" fill="#cbd5e1" font-size="10">y</text>
+              <circle cx="364" cy="106" r="46" fill="rgba(125,211,252,0.1)" stroke="#7dd3fc" stroke-width="1.8" />
+              <circle cx="397" cy="74" r="3.5" fill="#e5c88e" />
+              <line x1="364" y1="106" x2="397" y2="74" stroke="#e5c88e" stroke-width="1.2" stroke-dasharray="3 2" />
+              <line x1="397" y1="74" x2="375" y2="52" stroke="#99f6e4" stroke-width="1.8" />
+              <polygon points="372,49 380,51 374,57" fill="#99f6e4" />
+              <text x="406" y="72" fill="#f5e3bc" font-size="10">Q</text>
+              <text x="387" y="48" fill="#ccfbf1" font-size="9.5">Ids</text>
+              <text x="386" y="100" fill="#f5e3bc" font-size="9.5">θ</text>
+            </svg>
+          `,
+          hint: '$|\\boldsymbol{R}|^{-3} = (r^2 + a^2 - 2ax\\cos\\theta)^{-3/2} \\approx r^{-3}\\left(1 - \\dfrac{2ax\\cos\\theta}{r^2}\\right)^{-3/2} \\approx \\dfrac{1}{r^3}\\left(1 + \\dfrac{3ax}{r^2}\\cos\\theta\\right)$ に展開し、$\\int_0^{2\\pi}\\cos\\theta\\,d\\theta = 0$、$\\int_0^{2\\pi}\\cos^2\\theta\\,d\\theta = \\pi$ を使う。',
+          solution:
+            '(1) $Q = \\mathbf{(a\\cos\\theta,\\; a\\sin\\theta,\\; 0)}$<br/>(2) $Q$ を $\\theta$ で微分して $d\\boldsymbol{s} = \\mathbf{(-a\\sin\\theta,\\; a\\cos\\theta,\\; 0)\\,d\\theta}$<br/>(3) $\\boldsymbol{R} = P - Q = (x-a\\cos\\theta,\\; -a\\sin\\theta,\\; z)$ より $|\\boldsymbol{R}| = \\sqrt{(x-a\\cos\\theta)^2 + a^2\\sin^2\\theta + z^2} = \\mathbf{\\sqrt{x^2 + z^2 + a^2 - 2ax\\cos\\theta}}$<br/>(4) 外積を計算すると $d\\boldsymbol{s}\\times\\boldsymbol{R} = \\mathbf{(a z\\cos\\theta,\\; a z\\sin\\theta,\\; a^2 - a x\\cos\\theta)\\,d\\theta}$<br/>(5) $r^2=x^2+z^2$ とおくと $\\dfrac{1}{|\\boldsymbol{R}|^3} \\approx \\dfrac{1}{r^3}\\left(1 + \\dfrac{3ax}{r^2}\\cos\\theta\\right)$。ビオ・サバール式へ代入すると $$B_x = \\frac{\\mu_0 I}{4\\pi r^3}\\int_0^{2\\pi} a z\\cos\\theta\\left(1+\\frac{3ax}{r^2}\\cos\\theta\\right)d\\theta = \\frac{\\mu_0 I}{4\\pi r^3}\\cdot\\frac{3a^2 x z}{r^2}\\pi = \\frac{\\mu_0 I a^2}{4r^3}\\times\\mathbf{\\frac{3xz}{r^2}}$$ よって $\\square = \\mathbf{\\dfrac{3xz}{r^2}}$。<br/>(6) 同様に $z$ 成分を積分すると $$B_z = \\frac{\\mu_0 I}{4\\pi r^3}\\int_0^{2\\pi} (a^2 - ax\\cos\\theta)\\left(1+\\frac{3ax}{r^2}\\cos\\theta\\right)d\\theta = \\frac{\\mu_0 I a^2}{4\\pi r^3}\\left(2\\pi - \\frac{3\\pi x^2}{r^2}\\right) = \\frac{\\mu_0 I a^2}{4r^3}\\times\\mathbf{\\left(2 - \\frac{3x^2}{r^2}\\right)}$$ よって $\\square = \\mathbf{2 - \\dfrac{3x^2}{r^2}}$（$=\\dfrac{3z^2}{r^2}-1 = \\dfrac{2z^2-x^2}{r^2}$ も同値で正解）。',
+        },
+        {
+          no: '2024 大問3',
+          badge: '磁気エネルギー法：同軸往復回路（一様透磁率 μ₀）',
+          question:
+            '半径 $a$ の円柱状導体を内径 $b$・外径 $c$ の円筒状導体の内部に同軸挿入し、電流 $I$ の往復回路とした（導体透磁率 $\\mu_0$）。単位長さあたりの自己インダクタンス $L$ を磁気エネルギー $U = \\iiint_V \\frac{1}{2\\mu_0}B^2 dV$ から求めるため、(1) $a>r>0$、(2) $b>r>a$、(3) $c>r>b$ の各領域の $B(r)$ と単位長さあたりの磁気エネルギー $U_m$、(4) $r>c$ の $B(r), I(r)$、(5) 自己インダクタンス $L$ を求めよ。',
+          hint: '円環体積素 $dV = 2\\pi r \\cdot 1 \\cdot dr$ を各領域で積分し、全エネルギー $U_{\\text{all}} = U_1 + U_2 + U_3 = \\frac{1}{2}LI^2$ から $L$ を出す。',
+          solution:
+            '(1) **$0<r<a$**：$B(r)=\\dfrac{\\mu_0 I r}{2\\pi a^2}$、$$U_1 = \\int_0^a \\frac{1}{2\\mu_0}\\left(\\frac{\\mu_0 I r}{2\\pi a^2}\\right)^2 2\\pi r\\,dr = \\mathbf{\\frac{\\mu_0 I^2}{16\\pi}\\,[\\text{J/m}]}$$<br/>(2) **$a<r<b$**：$B(r)=\\dfrac{\\mu_0 I}{2\\pi r}$、$$U_2 = \\int_a^b \\frac{1}{2\\mu_0}\\left(\\frac{\\mu_0 I}{2\\pi r}\\right)^2 2\\pi r\\,dr = \\mathbf{\\frac{\\mu_0 I^2}{4\\pi}\\ln\\frac{b}{a}\\,[\\text{J/m}]}$$<br/>(3) **$b<r<c$**：$B(r)=\\dfrac{\\mu_0 I(c^2-r^2)}{2\\pi r(c^2-b^2)}$、$$U_3 = \\int_b^c \\frac{\\mu_0 I^2(c^2-r^2)^2}{4\\pi r(c^2-b^2)^2}\\,dr = \\mathbf{\\frac{\\mu_0 I^2}{4\\pi}\\left[\\frac{c^4}{(c^2-b^2)^2}\\ln\\frac{c}{b} - \\frac{3c^2-b^2}{4(c^2-b^2)}\\right]\\,[\\text{J/m}]}$$<br/>(4) **$r>c$**：往路 $+I$ と復路 $-I$ が打ち消し合うため **$I(r) = 0\\,[\\text{A}],\\; B(r) = 0\\,[\\text{T}]$**。<br/>(5) $U_{\\text{all}} = U_1+U_2+U_3 = \\dfrac{1}{2}LI^2$ より、単位長さあたりの自己インダクタンスは $$L = \\frac{2U_{\\text{all}}}{I^2} = \\mathbf{\\frac{\\mu_0}{2\\pi}\\left[\\frac{1}{4} + \\ln\\frac{b}{a} + \\frac{c^4}{(c^2-b^2)^2}\\ln\\frac{c}{b} - \\frac{3c^2-b^2}{4(c^2-b^2)}\\right]\\,[\\text{H/m}]}$$',
+        },
+        {
+          no: '2024 大問4',
+          badge: '※単位が無いと減点・変位電流比/コンデンサ/太陽光/光ビーム',
+          question:
+            '(1)(2) 銅（$\\sigma_{\\text{Cu}}=6\\times 10^7\\,\\text{S/m}$）および石英（$\\sigma_{\\text{SiO}_2}=10^{-15}\\,\\text{S/m}$）に振動数 $50\\,\\text{Hz}$ の振動電場を印加したときの変位電流と伝導電流の比を有効数字1桁で求めよ。<br/>(3) 半径 $R$・間隔 $d$ の円形平行平板コンデンサに交流電圧 $V(t)=V_0\\sin\\omega t$ をかけたときの変位電流 $I$ と $r<R$ の $B(r)$。<br/>(4) 地表太陽光毎分 $20\\,\\text{kcal/m}^2$ の電場（有効数字2桁）。<br/>(5) 毎秒 $1.0\\,\\text{J}$・直径 $10\\,\\mu\\text{m}$ 光ビームの電場・磁場（有効数字2桁）。',
+          hint: '(1)(2) $\\omega = 2\\pi\\times 50 = 100\\pi\\,\\text{s}^{-1}$、$\\varepsilon_0\\omega / \\sigma$ を有効数字1桁へ四捨五入。(4)(5) テキスト 12.7 問4・問5と同数値！**単位の書き忘れ厳禁**。',
+          solution:
+            '(1) 銅：$\\dfrac{\\varepsilon_0\\omega}{\\sigma_{\\text{Cu}}} = \\dfrac{8.854\\times 10^{-12}\\times 100\\pi}{6\\times 10^7} \\approx 4.64\\times 10^{-17} \\to \\mathbf{5\\times 10^{-17}}$（無次元・比）。<br/>(2) 石英：$\\dfrac{\\varepsilon_0\\omega}{\\sigma_{\\text{SiO}_2}} = \\dfrac{2.78\\times 10^{-9}}{10^{-15}} \\approx 2.78\\times 10^6 \\to \\mathbf{3\\times 10^6}$（無次元・比）。<br/>(3) $I(t) = \\mathbf{\\dfrac{\\varepsilon_0\\pi R^2\\omega V_0}{d}\\cos\\omega t\\,[\\text{A}]}$、$B(r,t) = \\mathbf{\\dfrac{\\mu_0\\varepsilon_0\\omega V_0 r}{2d}\\cos\\omega t\\,[\\text{T}]}$。<br/>(4) $\\overline{S} = \\dfrac{20\\times 10^3\\times 4.184}{60} \\approx 1.395\\times 10^3\\,\\text{W/m}^2$、$\\varepsilon_0 c = 8.854\\times 10^{-12}\\times 2.998\\times 10^8 \\approx 2.654\\times 10^{-3}\\,\\text{S}$ より実効値 $E_{\\text{rms}} \\approx \\mathbf{7.2\\times 10^2\\,\\text{V/m}}$（$\\varepsilon_0=8.8\\times 10^{-12}$ 使用なら $7.3\\times 10^2\\,\\text{V/m}$）、最大振幅 $E_0 \\approx \\mathbf{1.0\\times 10^3\\,\\text{V/m}}$。<br/>(5) 半径 $5.0\\,\\mu\\text{m} = 5.0\\times 10^{-6}\\,\\text{m}$ より $A=\\pi(5.0\\times 10^{-6})^2 \\approx 7.854\\times 10^{-11}\\,\\text{m}^2$、$\\overline{S} \\approx 1.273\\times 10^{10}\\,\\text{W/m}^2$。実効値 $E_{\\text{rms}} \\approx \\mathbf{2.2\\times 10^6\\,\\text{V/m}},\\; B_{\\text{rms}} \\approx \\mathbf{7.3\\times 10^{-3}\\,\\text{T}}$（最大振幅 $E_0 \\approx \\mathbf{3.1\\times 10^6\\,\\text{V/m}},\\; B_0 \\approx \\mathbf{1.0\\times 10^{-2}\\,\\text{T}}$）。',
+        },
+      ],
+    },
     {
       set: '#09 演習問題（電磁誘導：配布プリント 全6問）',
       items: [
@@ -778,4 +1139,234 @@ export const ELECTROMAGNETICS_CONTENT = {
       ],
     },
   ],
+
+  // 本番直前・失点防止4択セルフチェック（過去問2年分×ノート◎から厳選・全12問）
+  quiz: {
+    kicker: 'PRE-EXAM 4-CHOICE CHECK — AVOID ZERO & DEDUCTION TRAPS',
+    heading: '本番直前・失点防止 4択セルフチェック（過去問×ノート 全12問）',
+    lead: '2024・2025年度過去問で「0点」や「減点」に直結した引っかかりポイントと、頻出計算の公式チェック12問です。試験直前の最終確認として全問正解を目指しましょう。',
+    items: [
+      // --- Category 1: maxwell-wave (Q01 - Q04) ---
+      {
+        id: 'em-q01',
+        no: 'Q01',
+        category: 'maxwell-wave',
+        categoryLabel: 'マクスウェル・波動方程式',
+        lecture: '2024/2025 大問1',
+        tag: '採点仕様',
+        question: '生野先生の過去問大問1(1)〜(4)でマクスウェル方程式4式を解答する際の条件として**正しいもの**はどれか。',
+        options: [
+          'ガウスの法則（電場）の積分形は「電荷 $q$ の体積積分 $\\frac{1}{\\varepsilon_0}\\int_V \\rho\\,dV$」、マクスウェル・アンペールの法則の電流密度は「$\\boldsymbol{j}$」を用いて記述する。',
+          'ガウスの法則（電場）の積分形は $\\frac{q}{\\varepsilon_0}$ のみで簡潔に書き、電流密度には「$\\boldsymbol{i}$」を用いるよう指定されている。',
+          '内積（$\\cdot$）と外積（$\\times$）を書き分ける必要はなく、スカラーとベクトルの記号を統一して矢印なしで書けばよい。',
+          'ファラデーの法則の微分形は静磁場と同じ $\\nabla\\times\\boldsymbol{E} = \\dfrac{\\partial\\boldsymbol{B}}{\\partial t}$（正符号）として記述する。',
+        ],
+        answer: 0,
+        explanation:
+          '2024・2025年とも大問1(1)で「積分形の電荷は体積積分を用いて記述すること」、(3)で「電流密度 $\\boldsymbol{j}$」が指定され、さらに2025年では「**誤解を招くベクトル表記 → 0点**」と明記されています。ファラデーの法則は負号 $-\\partial\\boldsymbol{B}/\\partial t$ が不可欠です。',
+      },
+      {
+        id: 'em-q02',
+        no: 'Q02',
+        category: 'maxwell-wave',
+        categoryLabel: 'マクスウェル・波動方程式',
+        lecture: 'ノート P.17 ◎',
+        tag: '0点回避',
+        question: '2025年度 大問1(5)（ノート P.17 新規◎）の真空中波動方程式の導出について、**正しい記述**はどれか。',
+        options: [
+          '最終結果 $\\nabla^2\\boldsymbol{E} = \\varepsilon_0\\mu_0\\frac{\\partial^2\\boldsymbol{E}}{\\partial t^2}$ と $\\nabla^2\\boldsymbol{B} = \\varepsilon_0\\mu_0\\frac{\\partial^2\\boldsymbol{B}}{\\partial t^2}$ を暗記して書いておけば途中式なしでも満点となる。',
+          '$\\operatorname{rot}(\\operatorname{rot}\\boldsymbol{E}) = \\operatorname{grad}(\\operatorname{div}\\boldsymbol{E}) - \\nabla^2\\boldsymbol{E}$ に真空中の $\\operatorname{div}\\boldsymbol{E}=0$ と $\\operatorname{rot}\\boldsymbol{B} = \\varepsilon_0\\mu_0\\partial_t\\boldsymbol{E}$ を代入して途中式を示す必要があり、波動方程式のみでは 0点となる。',
+          '真空中でも電荷密度 $\\rho \\neq 0$ の項を残したまま $\\nabla(\\rho/\\varepsilon_0)$ を含む形で波動方程式を導くのが正解である。',
+          '電場 $\\boldsymbol{E}$ の波動方程式だけを導出しておけば、磁場 $\\boldsymbol{B}$ については導出も式記述も不要である。',
+        ],
+        answer: 1,
+        explanation:
+          '2025年度大問1(5)には「【注意】**途中式が重要．波動方程式のみ書いている場合は0点**」と明記されています。真空中（$\\rho=0,\\,\\boldsymbol{j}=\\boldsymbol{0}$）の4式からベクトル恒等式を使って $\\boldsymbol{E},\\,\\boldsymbol{B}$ 両方の波動方程式を丁寧に導く必要があります。',
+      },
+      {
+        id: 'em-q03',
+        no: 'Q03',
+        category: 'maxwell-wave',
+        categoryLabel: 'マクスウェル・波動方程式',
+        lecture: '2024/2025 大問1(5)',
+        tag: '定数暗記',
+        question: '真空中の誘電率 $\\varepsilon_0 = 8.854\\times 10^{-12}\\,\\text{F/m}$、透磁率 $\\mu_0 = 1.257\\times 10^{-6}\\,\\text{H/m}$ から求まる波動速度 $v = \\dfrac{1}{\\sqrt{\\varepsilon_0\\mu_0}}$（有効数字4桁）として**正しいもの**はどれか。',
+        options: [
+          '$2.990 \\times 10^8\\,\\text{m/s}$',
+          '$3.000 \\times 10^8\\,\\text{m/s}$',
+          '$2.998 \\times 10^8\\,\\text{m/s}$',
+          '$2.996 \\times 10^8\\,\\text{m/s}$',
+        ],
+        answer: 2,
+        explanation:
+          '$8.854\\times 10^{-12}\\times 1.257\\times 10^{-6} \\approx 1.1129478\\times 10^{-17}$ の平方根の逆数は $2.9975\\dots \\times 10^8$ となり、有効数字4桁に丸めると **$2.998 \\times 10^8\\,\\text{m/s}$** です（精密値 $2.9979\\times 10^8$ を4桁に丸めても同じ $2.998\\times 10^8\\,\\text{m/s}$）。2025年度では定数が与えられなかったため定数ごと暗記しておきましょう。',
+      },
+      {
+        id: 'em-q04',
+        no: 'Q04',
+        category: 'maxwell-wave',
+        categoryLabel: 'マクスウェル・波動方程式',
+        lecture: 'テキスト 12.3–12.6',
+        tag: '概念区別',
+        question: 'マクスウェル方程式（$(\\boldsymbol{D},\\boldsymbol{H})$ 表現含む）と真空中の電磁波の性質に関する記述として**誤っているもの**はどれか。',
+        options: [
+          '$\\boldsymbol{D}=\\varepsilon_0\\boldsymbol{E},\\; \\boldsymbol{H}=\\boldsymbol{B}/\\mu_0$ を用いると $(4)^\\prime$ 式は $\\nabla\\times\\boldsymbol{H} - \\dfrac{\\partial\\boldsymbol{D}}{\\partial t} = \\boldsymbol{j}$ と表せる。',
+          '真空中の平面電磁波では $\\nabla\\cdot\\boldsymbol{E}=0$ より $\\boldsymbol{k}\\cdot\\boldsymbol{E}_0 = 0$ が従い、電場・磁場・進行方向が互いに直交する横波となる。',
+          '正弦平面波 $E_x = E_0\\sin(kz-\\omega t),\\; B_y = \\frac{E_0}{c}\\sin(kz-\\omega t)$ では $E_0 = c B_0$ が成り立つ。',
+          'マクスウェル方程式はニュートンの運動方程式と同じく非相対論的近似式であり、特殊相対性理論のもとでは成り立たない。',
+        ],
+        answer: 3,
+        explanation:
+          'テキスト P.182 に明記されている通り、ニュートン力学が低速近似であったのに対し、**マクスウェル方程式は特殊相対性理論のもとでも完全に正しい基礎方程式**です（アインシュタインはマクスウェル方程式を洞察して特殊相対性理論を導いた）。',
+      },
+
+      // --- Category 2: coaxial-induction (Q05 - Q08) ---
+      {
+        id: 'em-q05',
+        no: 'Q05',
+        category: 'coaxial-induction',
+        categoryLabel: '同軸回路・電磁誘導',
+        lecture: '2024/2025 大問3',
+        tag: '超頻出計算',
+        question: '半径 $a$・透磁率 $\\mu_1$・長さ $l$ の一様電流 $I$ が流れる円柱状内部導体（$0 < r < a$）において、電流の鎖交割合 $r^2/a^2$ を考慮した**内部鎖交磁束 $\\Phi_1$** として**正しいもの**はどれか。',
+        options: [
+          '$\\Phi_1 = \\dfrac{\\mu_1 I l}{8\\pi}$',
+          '$\\Phi_1 = \\dfrac{\\mu_1 I l}{4\\pi}$',
+          '$\\Phi_1 = \\dfrac{\\mu_1 I l}{2\\pi}$',
+          '$\\Phi_1 = \\dfrac{\\mu_1 I l}{16\\pi}$',
+        ],
+        answer: 0,
+        explanation:
+          '内部磁束密度 $B_1(r) = \\frac{\\mu_1 I r}{2\\pi a^2}$ に、鎖交する内側電流の割合 $r^2/a^2$ を掛けて積分すると $\\Phi_1 = \\int_0^a \\frac{r^2}{a^2} \\frac{\\mu_1 I r}{2\\pi a^2} l\\,dr = \\frac{\\mu_1 I l}{8\\pi}$ です（割合を掛け忘れると $\\frac{\\mu_1 I l}{4\\pi}$ になってしまいます。なお $\\frac{\\mu_1 I^2 l}{16\\pi}$ は磁気エネルギー $U_1$ で $U_1=\\frac{1}{2}L_1 I^2$ から同じく $L_1=\\frac{\\mu_1 l}{8\\pi}$ となります）。',
+      },
+      {
+        id: 'em-q06',
+        no: 'Q06',
+        category: 'coaxial-induction',
+        categoryLabel: '同軸回路・電磁誘導',
+        lecture: '2024/2025 大問3',
+        tag: '同軸回路',
+        question: '同軸往復回路（内半径 $a$ に $+I$、外円筒 $b < r < c$ に均一な戻り電流 $-I$）において、外円筒導体内部（$b < r < c$）の半径 $r$ の円周が囲む正味電流 $I(r)$、および最外部（$r > c$）の磁束密度 $B(r)$ の組み合わせとして**正しいもの**はどれか。',
+        options: [
+          '$b<r<c$: $I(r) = I\\dfrac{r^2-b^2}{c^2-b^2}$、$r>c$: $B(r) = \\dfrac{\\mu_0 I}{2\\pi r}$',
+          '$b<r<c$: $I(r) = I\\dfrac{c^2-r^2}{c^2-b^2}$、$r>c$: $B(r) = 0$',
+          '$b<r<c$: $I(r) = I\\dfrac{c^2-r^2}{c^2-b^2}$、$r>c$: $B(r) = \\dfrac{\\mu_0 I}{2\\pi r}$',
+          '$b<r<c$: $I(r) = I$、$r>c$: $B(r) = 0$',
+        ],
+        answer: 1,
+        explanation:
+          '$b<r<c$ では中心の $+I$ から外円筒の内側部分 $-I\\frac{r^2-b^2}{c^2-b^2}$ を差し引くため正味電流は $I(r) = I\\frac{c^2-r^2}{c^2-b^2}$ となります（$r=b$ で $I$、$r=c$ で $0$ になる検算が有効）。$r>c$ では往路と復路が完全相殺し $B(r)=0$ です。',
+      },
+      {
+        id: 'em-q07',
+        no: 'Q07',
+        category: 'coaxial-induction',
+        categoryLabel: '同軸回路・電磁誘導',
+        lecture: '2025 大問2(1)',
+        tag: 'トルク計算',
+        question: '2025年度 大問2(1) のように、一辺 $a$ の正三角形コイル（底辺が $x$ 軸、反時計回り電流 $I$）に一様磁場 $\\boldsymbol{B}=(B,0,0)$ を加えたとき、各辺の力の状況と $y$ 軸まわりの力のモーメント $N$ の組み合わせとして**正しいもの**はどれか。',
+        options: [
+          '3辺すべてに大きさ $IaB$ の力が働き、$N = \\dfrac{\\sqrt{3}}{2} I a^2 B$',
+          '底辺 BC の力は最大値 $IaB$ となり、他の2辺の力はゼロで $N = \\dfrac{1}{2} I a^2 B$',
+          '底辺 BC の力は $\\mathbf{0}$、辺 CA と AB には大きさ $\\dfrac{\\sqrt{3}}{2}IaB$ の逆向き（$\\mp z$ 向き）の力が働き、$N = \\dfrac{\\sqrt{3}}{4} I a^2 B$',
+          '底辺 BC の力は $\\mathbf{0}$、辺 CA と AB の力は同じ向き（$+z$ 向き）に揃うため $N = 0$',
+        ],
+        answer: 2,
+        explanation:
+          '電流と磁場 $\\boldsymbol{B}=(B,0,0)$ が平行な底辺 BC は $\\boldsymbol{F}_{BC}=\\boldsymbol{0}$。斜辺 CA・AB は高さ成分 $\\pm\\frac{\\sqrt{3}}{2}a$ が寄与して $\\boldsymbol{F}_{CA}=(0,0,-\\frac{\\sqrt{3}}{2}IaB)$、$\\boldsymbol{F}_{AB}=(0,0,+\\frac{\\sqrt{3}}{2}IaB)$ となり、作用点 $|x|=a/4$ との積の和で $N = \\frac{\\sqrt{3}}{4}Ia^2 B$（$=I S B$）になります。',
+      },
+      {
+        id: 'em-q08',
+        no: 'Q08',
+        category: 'coaxial-induction',
+        categoryLabel: '同軸回路・電磁誘導',
+        lecture: '2025 大問2(2) / P.3 ◎',
+        tag: '単極誘導・論述',
+        question: '単極誘導（一様磁場 $B$ に平行な中心軸まわりに角速度 $\\omega$ で回転する半径 $a$ の導体円板）およびスイッチ付き回路に関する記述として**正しいもの**はどれか。',
+        options: [
+          '導体円板の半径 $a$ と外周間に発生する起電力は $\\phi_{em} = B\\omega a^2$ である。',
+          'スイッチ付き回路では閉回路の見かけの面積が増えるため、$-d\\Phi/dt \\neq 0$ により必ず誘導電流が発生する。',
+          '単極誘導円板の中心と外周を導線で結んで**回路ごと一体で回転**させると、外部導線のローレンツ力と相殺せず起電力は2倍になる。',
+          '単極誘導は $\\phi_{em}=\\int_0^a \\omega r B\\,dr = \\dfrac{1}{2}B\\omega a^2$ とローレンツ力で求められ、スイッチ付き回路は $\\partial\\boldsymbol{B}/\\partial t = \\boldsymbol{0}$ かつ導線速度 $\\boldsymbol{v}=\\boldsymbol{0}$ のため誘導電流は流れない。',
+        ],
+        answer: 3,
+        explanation:
+          '回転導体円板の起電力は $\\int_0^a \\omega r B\\,dr = \\frac{1}{2}B\\omega a^2$（2025大問2(2)）。外部回路ごと一体回転させると一周線積分が $0$ で打ち消し合います。またスイッチ付き回路は $\\partial_t\\boldsymbol{B}=\\boldsymbol{0}$ かつ導線自体が静止（$\\boldsymbol{v}=\\boldsymbol{0}$）のため $\\boldsymbol{F}=\\boldsymbol{0}$ で誘導電流は発生しません。',
+      },
+
+      // --- Category 3: wave-poynting (Q09 - Q12) ---
+      {
+        id: 'em-q09',
+        no: 'Q09',
+        category: 'wave-poynting',
+        categoryLabel: '変位電流・ポインティング',
+        lecture: '2024/2025 大問4',
+        tag: 'コンデンサ磁場',
+        question: '半径 $R$・間隔 $d$ の円形平行平板コンデンサに交流電圧 $V(t) = V_0\\sin\\omega t$ をかけたとき、極板間の全変位電流 $I_d(t)$ と中心軸から距離 $r\\,(< R)$ の磁束密度 $B(r,t)$ として**正しいもの**はどれか。',
+        options: [
+          '$I_d(t) = \\dfrac{\\varepsilon_0\\pi R^2\\omega V_0}{d}\\cos\\omega t$、$B(r,t) = \\dfrac{\\mu_0\\varepsilon_0\\omega V_0 r}{2d}\\cos\\omega t$',
+          '$I_d(t) = \\dfrac{\\varepsilon_0\\pi R^2 V_0}{d}\\sin\\omega t$、$B(r,t) = \\dfrac{\\mu_0\\varepsilon_0\\omega V_0 R^2}{2 d r}\\cos\\omega t$',
+          '$I_d(t) = \\dfrac{\\varepsilon_0\\pi R^2\\omega V_0}{d}\\cos\\omega t$、$B(r,t) = \\dfrac{\\mu_0\\varepsilon_0\\omega V_0 r}{2\\pi d}\\cos\\omega t$',
+          '$I_d(t) = \\dfrac{\\varepsilon_0\\omega V_0}{d}\\cos\\omega t$、$B(r,t) = \\dfrac{\\mu_0\\varepsilon_0\\omega V_0 r^2}{2d}\\sin\\omega t$',
+        ],
+        answer: 0,
+        explanation:
+          '$E=\\frac{V_0}{d}\\sin\\omega t$ より $i_d = \\varepsilon_0\\frac{dE}{dt} = \\frac{\\varepsilon_0\\omega V_0}{d}\\cos\\omega t$。全面積 $\\pi R^2$ を掛けて $I_d = \\frac{\\varepsilon_0\\pi R^2\\omega V_0}{d}\\cos\\omega t$。また $r<R$ では $2\\pi r B = \\mu_0(\\pi r^2 i_d)$ より $\\pi$ が約分されて $B(r,t) = \\frac{\\mu_0\\varepsilon_0\\omega V_0 r}{2d}\\cos\\omega t$ となります（2024・2025 大問4 で2年連続出題）。',
+      },
+      {
+        id: 'em-q10',
+        no: 'Q10',
+        category: 'wave-poynting',
+        categoryLabel: '変位電流・ポインティング',
+        lecture: '2024 大問4(1)(2)',
+        tag: '単位・オーダー',
+        question: '周波数 $50\\,\\text{Hz}$ の交流電場を加えたとき、銅（$\\sigma = 6\\times 10^7\\,\\text{S/m}$）と石英ガラス（$\\sigma = 10^{-15}\\,\\text{S/m}$）における「変位電流と伝導電流の比 $|i_d / i|$」（有効数字1桁）の組み合わせとして**正しいもの**はどれか。',
+        options: [
+          '銅：$5\\times 10^{-17}$、石英：$3\\times 10^{-6}$',
+          '銅：$5\\times 10^{-17}$、石英：$3\\times 10^6$',
+          '銅：$5\\times 10^{16}$、石英：$3\\times 10^{-6}$',
+          '銅：$2\\times 10^7$、石英：$3\\times 10^{-15}$',
+        ],
+        answer: 1,
+        explanation:
+          '$\\left|\\frac{i_d}{i}\\right| = \\frac{\\varepsilon_0\\omega}{\\sigma}$ に $\\omega = 2\\pi\\times 50 \\approx 314.2\\,\\text{s}^{-1}$、$\\varepsilon_0\\omega \\approx 2.78\\times 10^{-9}\\,\\text{S/m}$ を代入すると、銅では $\\frac{2.78\\times 10^{-9}}{6\\times 10^7} \\approx 5\\times 10^{-17}$、絶縁体の石英では $\\frac{2.78\\times 10^{-9}}{10^{-15}} \\approx 3\\times 10^6$ となります。',
+      },
+      {
+        id: 'em-q11',
+        no: 'Q11',
+        category: 'wave-poynting',
+        categoryLabel: '変位電流・ポインティング',
+        lecture: '2025 大問4(2)(3)',
+        tag: 'レーザ集光計算',
+        question: '面積 $5\\,\\text{m}^2$ で太陽光（$1000\\,\\text{W/m}^2$）を集光し、変換効率 $18\\%$ の単一波長レーザ光（直径 $200\\,\\mu\\text{m}$ の平行ビーム）を得たとき（2025 大問4(3)）、このビームの放射強度 $\\overline{S}$ と電場・磁場の強さ（実効値）の計算手順として**正しいもの**はどれか。',
+        options: [
+          '$\\overline{S} = 1000\\times 0.18 = 180\\,\\text{W/m}^2$ だけを用いて $E_{\\text{rms}} = \\sqrt{\\overline{S}/(\\varepsilon_0 c)}$ を計算する。',
+          'レーザ全仕事率 $P = 900\\,\\text{W}$、ビーム**半径**としてそのまま $200\\times 10^{-6}\\,\\text{m}$ を代入し $A = 4\\pi\\times 10^{-8}\\,\\text{m}^2$ とする。',
+          'レーザ全仕事率 $P = 900\\,\\text{W}$、ビーム**半径** $r_b = 1.0\\times 10^{-4}\\,\\text{m}$ より断面積 $A = \\pi\\times 10^{-8}\\,\\text{m}^2$ として $\\overline{S} = P/A \\approx 2.865\\times 10^{10}\\,\\text{W/m}^2$ から $E_{\\text{rms}} = \\sqrt{\\overline{S}/(\\varepsilon_0 c)} \\approx 3.28\\times 10^6\\,\\text{V/m}$、$B_{\\text{rms}} = E_{\\text{rms}}/c \\approx 1.09\\times 10^{-2}\\,\\text{T}$ を得る。',
+          '磁束密度は $B = c E$（光速を掛ける）で求め、単位は書かなくても減点されない。',
+        ],
+        answer: 2,
+        explanation:
+          'よくある致命的ミスは「直径 $200\\,\\mu\\text{m}$ をそのまま半径 $r$ にして断面積が4倍になる」「$B = c E$ と掛けてしまう（正しくは $B = E/c$）」「単位を書き忘れる（過去問に『単位が無いと減点します』と明記）」の3つです。正しくは $P=900\\,\\text{W}$、$r_b=1.0\\times 10^{-4}\\,\\text{m}$ です。',
+      },
+      {
+        id: 'em-q12',
+        no: 'Q12',
+        category: 'wave-poynting',
+        categoryLabel: '変位電流・ポインティング',
+        lecture: 'テキスト 12.5–12.7',
+        tag: '電磁波・偏光',
+        question: 'テキスト第12章（ポインティングベクトル・偏光板・球面波/平面波）に関する記述として**誤っているもの**はどれか。',
+        options: [
+          'ジュール熱が発生しない空間領域では、エネルギー保存則 $\\dfrac{d}{dt}U_{em} + \\int_S \\boldsymbol{S}\\cdot\\boldsymbol{n}\\,dS = 0$（連続の方程式 $\\dfrac{\\partial u_{em}}{\\partial t} + \\nabla\\cdot\\boldsymbol{S} = 0$）が成り立つ。',
+          '右に進む電磁波と同じ向きに電場 $\\boldsymbol{E}$ を保ったまま「左に進む電磁波」を作るには、$\\boldsymbol{S}=\\frac{1}{\\mu_0}\\boldsymbol{E}\\times\\boldsymbol{B}$ の向きが逆になるよう磁場 $\\boldsymbol{B}$ の向きをすべて反転させる必要がある。',
+          '直線偏光の透過強度 $U_e = U_0\\cos^2\\theta$ より、偏りのない自然光を偏光板に通すと、エネルギー（光の強度）は $U_0 / 2$ と半分になる。',
+          '電流 $I$ が流れる円柱導線の内部では、ポインティング・ベクトル $\\boldsymbol{S}$ は導線の中心軸から外側へ向かって放射状に**流出**している。',
+        ],
+        answer: 3,
+        explanation:
+          'テキスト 12.7 問6 の通り、一様電場 $\\boldsymbol{E}$ が軸方向・磁場 $\\boldsymbol{B}$ が周方向である円柱導線では、$\\boldsymbol{S} = \\frac{1}{\\mu_0}\\boldsymbol{E}\\times\\boldsymbol{B}$ は導線の側面から中心軸へ向かって**半径方向内向き（流入）**になり、内部でジュール熱として消費されます（ノート P.18 と対比して整理しておきましょう）。',
+      },
+    ],
+  },
 };

@@ -178,6 +178,7 @@ function renderRichTable(table) {
  */
 function renderRichContent(container, rc) {
   const hasExam = Array.isArray(rc.examHighlights) && rc.examHighlights.length > 0;
+  const hasStrategy = Boolean(rc.examStrategy && (rc.examStrategy.rules?.length || rc.examStrategy.trendTable));
   const hasEssays = Array.isArray(rc.essayDrills) && rc.essayDrills.length > 0;
   const hasMaxwell = Array.isArray(rc.maxwellEquations) && rc.maxwellEquations.length > 0;
   const hasUnits = Array.isArray(rc.units) && rc.units.length > 0;
@@ -201,6 +202,7 @@ function renderRichContent(container, rc) {
     <!-- Sticky Quick Jump Navigation -->
     <nav class="quick-toc" id="quick-toc" aria-label="ページ内目次">
       ${hasExam ? `<a href="#exam-focus" class="toc-pill toc-pill-hot">${rc.examFocusTocLabel || '◎ 定期試験 必出3テーマ'}</a>` : ''}
+      ${hasStrategy ? `<a href="#exam-strategy" class="toc-pill toc-pill-hot">${rc.examStrategy.tocLabel || '過去問分析＆減点回避'}</a>` : ''}
       ${hasEssays ? `<a href="#essay-drills" class="toc-pill">${rc.essayTocLabel || '論述対策（単極誘導・スイッチ回路）'}</a>` : ''}
       ${hasMaxwell ? `<a href="#maxwell-table" class="toc-pill">${rc.maxwellTocLabel || 'マクスウェルの方程式'}</a>` : ''}
       ${hasUnits ? `<a href="#unit-notes" class="toc-pill">${rc.unitsTocLabel || '単元別ノート解説'}</a>` : ''}
@@ -240,6 +242,44 @@ function renderRichContent(container, rc) {
           )
           .join('')}
       </div>
+    </section>
+    `
+        : ''
+    }
+
+    ${
+      hasStrategy
+        ? `
+    <!-- 1.5 Exam Strategy & Past Exam Trap Guard -->
+    <section class="subject-section" id="exam-strategy">
+      <div class="section-head-row">
+        <div>
+          <p class="section-kicker kicker-hot">${rc.examStrategy.kicker || 'PAST EXAM ANALYSIS & SCORING RULES'}</p>
+          <h2 class="section-heading">${rc.examStrategy.heading || '過去問分析＆0点・減点回避ルール'}</h2>
+        </div>
+      </div>
+
+      ${
+        Array.isArray(rc.examStrategy.rules) && rc.examStrategy.rules.length > 0
+          ? `
+        <div class="strategy-rules-grid">
+          ${rc.examStrategy.rules
+            .map(
+              (r) => `
+              <article class="strategy-rule-card">
+                <span class="strategy-rule-badge ${r.severity === 'danger' ? 'rule-badge-danger' : 'rule-badge-warn'}">${r.badge}</span>
+                <h3 class="strategy-rule-title">${fmt(r.title)}</h3>
+                <p class="strategy-rule-detail jp-text">${fmt(r.detail)}</p>
+              </article>
+            `
+            )
+            .join('')}
+        </div>
+      `
+          : ''
+      }
+
+      ${rc.examStrategy.trendTable ? renderRichTable(rc.examStrategy.trendTable) : ''}
     </section>
     `
         : ''
@@ -542,7 +582,7 @@ function renderRichContent(container, rc) {
         ${rc.exercises
           .map(
             (group) => `
-            <div class="exercise-group">
+            <div class="exercise-group" ${group.id ? `id="${group.id}"` : ''}>
               <h3 class="exercise-group-title">${group.set}</h3>
               <div class="exercise-list">
                 ${group.items
@@ -551,8 +591,12 @@ function renderRichContent(container, rc) {
                     <article class="exercise-card">
                       <div class="exercise-q-row">
                         <span class="exercise-no">${ex.no}</span>
-                        <p class="exercise-q jp-text">${ex.question}</p>
+                        <div class="exercise-q-wrap">
+                          ${ex.badge ? `<span class="exercise-badge">${ex.badge}</span>` : ''}
+                          <p class="exercise-q jp-text">${fmt(ex.question)}</p>
+                        </div>
                       </div>
+                      ${ex.svg ? `<div class="unit-diagram-panel">${ex.svg}</div>` : ''}
                       <div class="exercise-accordions">
                         <details class="mini-accordion">
                           <summary><span>ヒント（使う公式）</span>${CHEVRON_SVG}</summary>
@@ -620,6 +664,7 @@ function renderRichContent(container, rc) {
   const tocLinks = Array.from(container.querySelectorAll('.toc-pill'));
   const observedSections = [
     'exam-focus',
+    'exam-strategy',
     'essay-drills',
     'maxwell-table',
     'unit-notes',
