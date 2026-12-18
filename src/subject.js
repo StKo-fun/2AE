@@ -109,8 +109,8 @@ if (glossaryGridEl) {
     .map(
       (g) => `
         <div class="glossary-card">
-          <h3 class="glossary-term">${g.term}</h3>
-          <p class="glossary-desc jp-text">${g.desc}</p>
+          <h3 class="glossary-term">${escapeHtml(g.term)}</h3>
+          <p class="glossary-desc jp-text">${escapeHtml(g.desc)}</p>
         </div>
       `
     )
@@ -136,10 +136,18 @@ if (pagerNavEl) {
 }
 
 /**
+ * Escape raw '<' characters for safe innerHTML injection while preserving math text
+ */
+function escapeHtml(text = '') {
+  return String(text).replace(/</g, '&lt;');
+}
+
+/**
  * Convert simple **bold** and `inline code` markers for clean readability
  */
 function fmt(text = '') {
-  return text
+  return String(text)
+    .replace(/<(?!br\s*\/?>)/gi, '&lt;')
     .replace(/\*\*(.+?)\*\*/g, '<strong>$1</strong>')
     .replace(/`([^`\n]+)`/g, '<code class="inline-code">$1</code>');
 }
@@ -235,7 +243,7 @@ function renderRichContent(container, rc) {
               <span class="exam-tag">${item.tag}</span>
               <h3 class="exam-card-title">${fmt(item.title)}</h3>
               <p class="exam-card-summary jp-text">${fmt(item.summary)}</p>
-              <div class="formula-box">${item.keyFormula}</div>
+              <div class="formula-box">${escapeHtml(item.keyFormula)}</div>
               <span class="exam-jump">詳しい解説へ ↓</span>
             </a>
           `
@@ -372,14 +380,14 @@ function renderRichContent(container, rc) {
               <div class="maxwell-forms">
                 <div class="form-row">
                   <span class="form-label">積分形</span>
-                  <div class="form-math">${eq.integral}</div>
+                  <div class="form-math">${escapeHtml(eq.integral)}</div>
                 </div>
                 <div class="form-row">
                   <span class="form-label">微分形</span>
-                  <div class="form-math">${eq.differential}</div>
+                  <div class="form-math">${escapeHtml(eq.differential)}</div>
                 </div>
               </div>
-              <p class="maxwell-meaning jp-text">${eq.meaning}</p>
+              <p class="maxwell-meaning jp-text">${fmt(eq.meaning)}</p>
             </div>
           `
           )
@@ -434,7 +442,7 @@ function renderRichContent(container, rc) {
                       <h4 class="unit-block-heading">${fmt(b.heading)}</h4>
                       <p class="unit-block-body jp-text">${fmt(b.body)}</p>
                       ${b.table ? renderRichTable(b.table) : ''}
-                      ${b.formula ? `<div class="formula-box">${b.formula}</div>` : ''}
+                      ${b.formula ? `<div class="formula-box">${escapeHtml(b.formula)}</div>` : ''}
                       ${b.svg ? `<div class="unit-diagram-panel">${b.svg}</div>` : ''}
                     </div>
                   `
@@ -877,8 +885,11 @@ function setupInteractiveQuiz(container, items) {
 /**
  * Trigger KaTeX auto-render once KaTeX scripts finish loading
  */
+let mathRendered = false;
 function renderAllMath() {
+  if (mathRendered) return;
   if (typeof window.renderMathInElement === 'function') {
+    mathRendered = true;
     window.renderMathInElement(document.body, {
       delimiters: [
         { left: '$$', right: '$$', display: true },
@@ -889,8 +900,8 @@ function renderAllMath() {
   }
 }
 
-if (document.readyState === 'complete') {
-  renderAllMath();
-} else {
-  window.addEventListener('load', renderAllMath);
+renderAllMath();
+if (!mathRendered) {
+  document.addEventListener('DOMContentLoaded', renderAllMath, { once: true });
+  window.addEventListener('load', renderAllMath, { once: true });
 }
