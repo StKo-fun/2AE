@@ -3,6 +3,7 @@ import { ELECTRONICS_2_CONTENT } from './electronics2Content.js';
 import { PRECISION_MACHINING_CONTENT } from './precisionMachiningContent.js';
 import { COMPUTER_SYSTEM_1_CONTENT } from './computerSystem1Content.js';
 import { PROGRAMMING_PRACTICE_2_CONTENT } from './programmingPractice2Content.js';
+import { INFORMATION_THEORY_CONTENT } from './informationTheoryContent.js';
 
 export const SUBJECTS = [
   {
@@ -223,34 +224,26 @@ export const SUBJECTS = [
     name: '情報理論',
     enName: 'INFORMATION THEORY',
     accent: '#f9a8d4',
+    statusBadge: '後半重点＋全12小テスト・中間対策',
     iconSvg: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.35" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="7" height="14" rx="1.5"/><path d="M14 7h7M14 12h7M14 17h5"/><path d="M6.5 9v6"/></svg>`,
-    shortDesc: '情報量・エントロピー・情報源符号化（ハフマン符号等）・通信路容量と誤り訂正符号の基礎を整理します。',
+    shortDesc: '全13回講義・時間内課題(1)〜(12)・中間試験を完全網羅！後半の通信路容量・線形符号・シンドローム・巡回符号（課題12解答付）を重点対策。',
     overview:
-      'シャノンの情報理論を出発点に、自己情報量・エントロピー・相互情報量の定義から、クラフトの不等式やハフマン符号などの情報源符号化、通信路容量と誤り訂正符号の基礎までを体系的にまとめるページです。',
-    lectures: [
-      {
-        number: '第1回',
-        category: 'explanation',
-        categoryLabel: '本編解説',
-        title: '自己情報量とエントロピー（平均情報量）の基礎',
-        summary: '事象の生起確率から情報量を定義し、情報源の不確かさを表すエントロピーの性質を整理します。',
-        supplement:
-          '対数の底に 2 を用いるビット（bit）単位の扱いと、条件付きエントロピー・結合エントロピー・相互情報量の関係を図式（ベン図）で直観的に理解するのがポイントです。',
-      },
-      {
-        number: '補足',
-        category: 'supplement',
-        categoryLabel: '発展・補足',
-        title: '情報源符号化と通信路符号化の考え方',
-        summary: 'データ圧縮（ハフマン符号・シャノン-ファノ符号）と雑音下での信頼性向上（通信路容量・誤り訂正）の違いを補足します。',
-        supplement:
-          '平均符号長の下限を与えるシャノンの情報源符号化定理と、誤り確率を任意に小さくできる通信路符号化定理の対比を押さえておくと全体像がつかめます。',
-      },
-    ],
+      '全13回の講義資料と時間内課題（1）〜（12）・中間試験を統合した期末試験対策ページです。小テストと同形式で出題される後半範囲（相互情報量・通信路容量・線形ブロック符号・検査行列・シンドローム・巡回符号/CRC・RS/LDPC/Polar符号）を重点的に解説し、解答未配布の課題（12）完全解答と前半（マルコフ・ハフマン・SFE）の総復習、4択確認テスト24問を収録しています。',
+    richContent: INFORMATION_THEORY_CONTENT,
+    lectures: [],
     glossary: [
-      { term: 'エントロピー H(X)', desc: '情報源が出力する記号1個あたりの平均情報量。確率分布が一様なときに最大となる。' },
-      { term: '相互情報量 I(X; Y)', desc: '一方の確率変数 Y を観測することで得られる、もう一方 X に関する情報量。通信路容量の定義に用いる。' },
-      { term: 'ハフマン符号', desc: '出現確率の高い記号に短い符号語を割り当てることで平均符号長を最小化する代表的な最適接頭符号。' },
+      { term: '相互情報量 I(X; Y)', desc: '出力 Y を観測することで入力 X について減少するあいまいさ。I(X;Y) = H(X)-H(X|Y) = H(Y)-H(Y|X) ≥ 0。' },
+      { term: '2元対称通信路（BSC）の容量', desc: 'ビット誤り率 p のとき C(p) = 1 - h(p) = 1 + p log₂ p + (1-p) log₂(1-p)。入力等確率 P_X(0)=P_X(1)=1/2 で達成。' },
+      { term: '通信路符号化定理（第2定理）', desc: '情報伝送速度 R < C であれば、任意の ε > 0 に対し復号誤り率 P_e < ε を満たす符号が存在する（R > C なら P_e → 1）。' },
+      { term: '最小距離 d と最小重み w_min', desc: '線形符号では任意の2符号語の差も符号語になるため、最小距離 d_min は非ゼロ符号語の最小ハミング重み w_min と一致する。' },
+      { term: '誤り訂正数 t とシングルトン限界', desc: '最小距離 d なら t = ⌊(d-1)/2⌋ 個以下を訂正、d-1 個以下を検出可能。任意の (n,k) 符号で d ≤ n-k+1（等号達成が MDS 符号）。' },
+      { term: '組織符号と検査行列 H', desc: '行基本変形で G = [I_k | P] とすると、F₂ 上の検査行列は H = [P^T | I_(n-k)] となり GH^T = O を満たす。' },
+      { term: 'シンドローム s = r H^T', desc: '受信語 r = c + e に対し s = e H^T と誤り語のみに依存。s = 0 なら符号語、1ビット誤りなら s^T が H の誤り位置の列と一致。' },
+      { term: '巡回符号と CRC', desc: 'x^n - 1 の約数である生成多項式 g(x)（次数 n-k）で定義。r(x) mod g(x) = 0 で誤り検出し、長さ n-k 以下のバースト誤りを100%検出。' },
+      { term: 'Reed-Solomon（RS）符号', desc: '拡大体 F_q 上の巡回符号（n = q-1）で MDS 符号（d = n-k+1）。t = (n-k)/2 個のシンボル誤りを訂正でき、CD/DVD/QRコードに利用。' },
+      { term: 'LDPC 符号と Polar 符号', desc: 'LDPC は疎な検査行列とタナーグラフ上の BP/消失復号。Polar は通信路分極（C(W⁰)=1-2ε+ε², C(W¹)=1-ε²）により容量の良い路だけで送信。' },
+      { term: 'マルコフ情報源の定常分布', desc: 'wP = w かつ Σw_i = 1 を解いて定常分布 w を求め、情報源エントロピーを H(S) = Σ w_i H(S_i) で計算する。' },
+      { term: 'クラフトの不等式とハフマン符号', desc: '瞬時符号の必要十分条件は Σ q^(-l_i) ≤ 1。ハフマン符号は瞬時符号の中で平均符号長最短であり、m次拡大 S^m で H(S) へ収束する。' },
     ],
   },
 ];
