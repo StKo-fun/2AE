@@ -4,6 +4,7 @@ import { PRECISION_MACHINING_CONTENT } from './precisionMachiningContent.js';
 import { COMPUTER_SYSTEM_1_CONTENT } from './computerSystem1Content.js';
 import { PROGRAMMING_PRACTICE_2_CONTENT } from './programmingPractice2Content.js';
 import { INFORMATION_THEORY_CONTENT } from './informationTheoryContent.js';
+import { ELECTRICAL_STATISTICS_CONTENT } from './electricalStatisticsContent.js';
 
 export const SUBJECTS = [
   {
@@ -104,34 +105,26 @@ export const SUBJECTS = [
     name: '電気統計学',
     enName: 'ELECTRICAL STATISTICS',
     accent: '#c4b5fd',
+    statusBadge: '過去問17年分＋全14回レジュメ対応',
     iconSvg: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.35" stroke-linecap="round" stroke-linejoin="round"><path d="M3 19h18"/><path d="M4 17c3 0 4.5-11 8-11s5 11 8 11"/><line x1="12" y1="6" x2="12" y2="19" stroke-dasharray="2 2"/></svg>`,
-    shortDesc: '確率分布・データ解析・推定や検定など、工学データの扱い方をわかりやすく補足します。',
+    shortDesc: '過去問17年分（2008〜2024）×講義第2〜14回完全統合！毎年必出の変数変換・離散/連続分布・積率母関数・3公理/チェビシェフ/ポアソン再生性を徹底対策。',
     overview:
-      '測定誤差の扱いや確率変数、正規分布・ポアソン分布などの主要分布、統計的推定・仮説検定まで、電気・電子工学で活きる統計の考え方を整理します。',
-    lectures: [
-      {
-        number: '第1回',
-        category: 'explanation',
-        categoryLabel: '本編解説',
-        title: '記述統計とデータのばらつき',
-        summary: '平均・分散・標準偏差の意味と、測定データの整理方法を確認します。',
-        supplement:
-          '標本分散で n ではなく n-1 で割る理由（不偏分散）など、授業中につまずきやすいポイントを具体例で補足していきます。',
-      },
-      {
-        number: '補足',
-        category: 'supplement',
-        categoryLabel: '発展・補足',
-        title: '正規分布と標準化の考え方',
-        summary: '異なる尺度のデータを標準正規分布へ変換して確率を読み取る手順を補足します。',
-        supplement:
-          'ノイズ解析や品質管理で頻繁に登場する「±1σ・±2σ・±3σ」の区間確率の感覚を身につけておくと実践で役立ちます。',
-      },
-    ],
+      '授業レジュメ（第2〜14回）と過去問17年分（2008〜2024年度）を徹底分析した試験得点特化ページです。17年連続100%出題の「変数変換 Y=g(X)」「離散・連続分布の期待値/分散」に加え、頻出の積率母関数・3公理証明・チェビシェフの不等式・独立性＆ポアソン再生性を、最新2024年度過去問完全解答と4択ドリル24問で攻略します。',
+    richContent: ELECTRICAL_STATISTICS_CONTENT,
+    lectures: [],
     glossary: [
-      { term: '期待値・分散', desc: '確率変数の中心的な値（平均）と、そこからの散らばり具合を表す指標。' },
-      { term: '中心極限定理', desc: '独立な確率変数の和が、サンプル数の増加に伴い正規分布に近づく定理。' },
-      { term: '信頼区間', desc: '標本データから母集団の真のパラメータが含まれると推定される範囲。' },
+      { term: '変数変換 Y = g(X)', desc: '分布関数 F_Y(y) = Pr{g(X) ≤ y} を場合分けして求め、y で微分して f_Y(y) を得る。負の線形変換 Y=aX+b (a<0) では不等号が反転し 1/|a| が付く。' },
+      { term: '積率母関数 φ(θ) = E[e^(θX)]', desc: 'k階微分に θ=0 を代入すると k次モーメント E[X^k] = φ^(k)(0) が得られる。標準正規分布では φ(θ) = e^(θ²/2)。' },
+      { term: '確率母関数 G(s) = Σ P_k s^k', desc: '非負整数値をとる離散分布に有効。E[X] = G\'(1)、Var[X] = G\'\'(1) + G\'(1) - {G\'(1)}²（+G\'(1) を忘れないこと！）。' },
+      { term: '確率の3公理と排反分解', desc: '①0≤P(A)≤1、②P(I)=1, P(∅)=0、③排反加法性。加法定理や単調性の証明では共通部分が空の和集合へ分解して公理(3)を適用する。' },
+      { term: 'チェビシェフの不等式', desc: '任意の分布で Pr{|X-μ| > kσ} < 1/k² が成り立つ。連続分布では分散の積分を3区間に分割して証明する（過去問5回出題）。' },
+      { term: '独立確率変数と分散の加法性', desc: '独立なら f_XY(x,y) = f_X(x)f_Y(y) より E[XY] = E[X]E[Y] が成り立ち、交差項が消えて Var[X+Y] = Var[X] + Var[Y]。' },
+      { term: 'ポアソン分布の再生性', desc: '独立な X_i ~ Po(λ_i) の和 X = Σ X_i の確率母関数は積 e^((Σλ_i)(s-1)) となり、Po(Σλ_i) に従う（2013・2024年出題）。' },
+      { term: '幾何分布 P_i = p(1-p)^i', desc: 'i = 0, 1, 2, ... 始まり（成功までの失敗回数）。G(s) = p/(1-(1-p)s) より E[X] = (1-p)/p、Var[X] = (1-p)/p²。' },
+      { term: 'ガンマ関数 Γ(s) と積分公式', desc: 'Γ(s) = ∫₀^∞ x^(s-1)e^(-x)dx。自然数 n で Γ(n) = (n-1)!、すなわち ∫₀^∞ x^n e^(-x)dx = n! は f(x)=xe^(-x) の計算で必須。' },
+      { term: 'ワイブル分布と指数分布', desc: 'ハザード関数 h(t)=ct^α から導かれる寿命分布 W(p, θ)。p>1 で摩耗故障、p=1 で故障率一定の指数分布 EP(θ) に一致する。' },
+      { term: '分布関数の右連続性', desc: 'F(x) = Pr{X ≤ x} は非減少かつすべての点で右連続。離散分布では跳び点があるため左連続とは限らない。' },
+      { term: '変動係数 σ / μ と相関係数 r', desc: '変動係数は平均の異なるデータの広がりを比較する無次元量。相関係数 r = s_XY/(s_X s_Y) は -1 ≤ r ≤ 1 で直線近接度を表す。' },
     ],
   },
   {
