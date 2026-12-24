@@ -1,4 +1,5 @@
 import { ELECTROMAGNETICS_CONTENT } from './electromagneticsContent.js';
+import { ELECTRONICS_2_CONTENT } from './electronics2Content.js';
 import { COMPUTER_SYSTEM_1_CONTENT } from './computerSystem1Content.js';
 
 export const SUBJECTS = [
@@ -33,37 +34,29 @@ export const SUBJECTS = [
   {
     id: 'electronics',
     code: '02',
-    name: 'エレクトロニクスの基礎',
-    enName: 'FUNDAMENTALS OF ELECTRONICS',
+    name: 'エレクトロニクスの基礎2',
+    enName: 'FUNDAMENTALS OF ELECTRONICS 2',
     accent: '#93c5fd',
+    statusBadge: 'EXAM READY · 全13回 & 過去問/レポート & 4択20問',
     iconSvg: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.35" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h5l3-5v10l-3-5"/><path d="M12 12h8"/><path d="M16 8v8"/></svg>`,
-    shortDesc: '半導体・ダイオード・トランジスタなど、電子デバイスの動作原理を基礎から補足します。',
+    shortDesc: '統計力学（常盤先生・全13回）と過去問・レポート1全5題を完全収録！証明ドリル4題と4択20問で高得点を狙えます。',
     overview:
-      'キャリア（電子・正孔）の振る舞いから、pn接合、ダイオード、トランジスタの増幅・スイッチング動作まで、電子回路の土台となる原理をまとめます。',
-    lectures: [
-      {
-        number: '第1回',
-        category: 'explanation',
-        categoryLabel: '本編解説',
-        title: '半導体とキャリア（電子・正孔）の基礎',
-        summary: '真性半導体と n型・p型半導体の違い、ドーピングの役割を整理します。',
-        supplement:
-          '価電子帯・伝導帯のエネルギーバンド図の見方や、なぜ不純物をわずかに混ぜるだけで電気伝導度が大きく変わるのかを補足していきます。',
-      },
-      {
-        number: '補足',
-        category: 'supplement',
-        categoryLabel: '発展・補足',
-        title: 'pn接合と空乏層のしくみ',
-        summary: 'ダイオードが電流を一方向だけに流す理由をステップごとに確認します。',
-        supplement:
-          '順方向バイアスと逆方向バイアスをかけたときの空乏層の幅の変化を、電流-電圧（I-V）特性と結びつけて理解するのがポイントです。',
-      },
-    ],
+      '講義資料全13回（担当：常盤和靖 先生／教科書：裳華房『統計力学』岡部豊 著）をもとに、熱力学の復習・マクスウェルの関係式・3大統計集団・固体比熱（デバイの T³ 則）・格子欠陥・ラングミューア吸着・ボース/フェルミ統計・理想フェルミ気体の低温電子比熱までを体系化。2019年度過去問・レポート1公式解答例（全5題）・4択問題演習（全20問）を収録しています。',
+    richContent: ELECTRONICS_2_CONTENT,
+    lectures: [],
     glossary: [
-      { term: '正孔（ホール）', desc: '電子が抜けた穴を正の電荷を持つ粒子のようにみなしたもの。' },
-      { term: '空乏層', desc: 'pn接合の界面付近で自由キャリアがほとんど存在しなくなった領域。' },
-      { term: 'トランジスタ', desc: '微小な入力信号で大きな電流を制御し、増幅やスイッチングを行う能動素子。' },
+      { term: 'エルゴード仮説', desc: '熱平衡状態である物理量の長時間平均が、位相空間における母集団に対する位相平均に等しいという考え方。' },
+      { term: '等確率の原理', desc: 'エネルギー一定の孤立系において、実現可能なすべての微視状態が等しい出現確率を持つという統計力学の根本仮定。' },
+      { term: 'ボルツマンの関係式 S = k_B ln W(E)', desc: '熱力学的重率（微視状態数）W(E) とエントロピー S を結びつける基本式。スターリングの公式と組んで用いる。' },
+      { term: 'マクスウェルの関係式', desc: 'U, H, F, G が完全微分であることから導かれる偏微分関係式4式。特に (∂S/∂V)_T = (∂p/∂T)_V は証明問題で最頻出。' },
+      { term: '正準集団（カノニカル）と分配関数 Z', desc: '温度 T・体積 V・粒子数 N 一定の平衡系。Z = Σ g_j e^(−βE_j) から F = −k_B T ln Z, ⟨E⟩ = −∂lnZ/∂β, p = k_B T(∂lnZ/∂V)_T,N を導く。' },
+      { term: '大正準集団（グランドカノニカル）と Z_G', desc: 'T, V, 化学ポテンシャル μ 一定（粒子数も変動）の系。Ω = −pV = −k_B T ln Z_G、⟨N⟩ = k_B T(∂lnZ_G/∂μ)_V,T。' },
+      { term: 'アインシュタインモデルとデバイの T³ 則', desc: '単一振動数モデルでは低温で指数減衰しすぎるが、デバイモデル（g(ω) ∝ ω²）は低温で C_V ∝ T³ を再現する。' },
+      { term: 'フレンケル欠陥の平衡濃度', desc: '原子が格子点から隙間へ移動する欠陥。生成エネルギーを ε とすると平衡数は n ≅ √(NN\') exp(−ε / 2k_B T)。' },
+      { term: 'ラングミューアの等温吸着式', desc: '固体表面サイトへの分子吸着率を大正準集団で導いた式。低温・高圧ほど吸着が進み高圧極限で1に近づく。' },
+      { term: 'ボース粒子とフェルミ粒子', desc: '同種粒子の交換で波動関数が対称ならボース粒子（光子・フォノン・⁴He）、反対称ならフェルミ粒子（電子・陽子・中性子・³He）。' },
+      { term: 'パウリの排他原理', desc: '反対称波動関数を持つフェルミ粒子は、同じ1粒子量子状態を2個以上占有できない（最大1個）という原理。' },
+      { term: '熱的ド・ブロイ波長 λ_T とフェルミ縮退', desc: 'λ_T = h / √(2πmk_B T)。粒子平均間隔が λ_T より長いと古典近似が成立。低温フェルミ気体では自由度が凍結し C_V = γT となる。' },
     ],
   },
   {
