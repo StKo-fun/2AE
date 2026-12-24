@@ -1,5 +1,6 @@
-# Exclude heavy PDF source materials
+# Exclude heavy PDF & local course source materials
 *.pdf
+プログラミング2/
 
 # Dependencies & OS files
 node_modules/
