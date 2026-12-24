@@ -65,15 +65,16 @@ if (mobileMenuBtn && mobileDrawer) {
   });
 }
 
-// Render the 7 subject cards in a symmetric 6-column Bento Grid
+// Render the 8 subject cards in a symmetric 6-column Bento Grid
 const BENTO_SPAN_BY_INDEX = [
   'subject-card--featured', // 01: span 4
   'subject-card--span2',    // 02: span 2 (row 1 complete: 4+2 = 6)
   'subject-card--span2',    // 03: span 2
   'subject-card--span2',    // 04: span 2
   'subject-card--span2',    // 05: span 2 (row 2 complete: 2+2+2 = 6)
-  'subject-card--span3',    // 06: span 3
-  'subject-card--span3',    // 07: span 3 (row 3 complete: 3+3 = 6)
+  'subject-card--span2',    // 06: span 2
+  'subject-card--span2',    // 07: span 2
+  'subject-card--span2',    // 08: span 2 (row 3 complete: 2+2+2 = 6)
 ];
 
 const FEATURED_FIELD_ART = `

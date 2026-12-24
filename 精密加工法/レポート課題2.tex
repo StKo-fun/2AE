@@ -1,0 +1,467 @@
+% !TEX program = lualatex
+\documentclass[a4paper,10pt]{ltjsarticle}
+
+% ============================================================
+% パッケージ読み込み
+% ============================================================
+\usepackage[haranoaji]{luatexja-preset}
+\usepackage[top=10mm,bottom=9mm,left=13mm,right=13mm,headheight=10pt,headsep=2.5mm,footskip=5mm]{geometry}
+\usepackage{fancyhdr}
+\usepackage{amsmath,amssymb}
+\usepackage{tabularx}
+\usepackage{array}
+\usepackage{float}
+\usepackage{caption}
+\usepackage{subcaption}
+\usepackage{enumitem}
+\usepackage{tcolorbox}
+\tcbuselibrary{skins}
+\usepackage{tikz}
+\usetikzlibrary{
+  arrows.meta,
+  fit,
+  backgrounds
+}
+
+% ============================================================
+% 【提出者情報マクロ】必要に応じて書き換えてください
+% ============================================================
+\newcommand{\CourseName}{精密加工法}
+\newcommand{\ReportTitle}{レポート課題 2}
+\newcommand{\Department}{2AE}                  % 学科・クラス
+\newcommand{\StudentID}{0000000}               % ← 学籍番号を記入してください
+\newcommand{\StudentName}{氏名　記入欄}         % ← 氏名を記入してください
+\newcommand{\SubmitDate}{2027年1月14日}        % ← 提出日を記入してください
+
+% ============================================================
+% 全体フォント・余白設定（A4・1枚構成）
+% ============================================================
+\makeatletter
+\renewcommand{\normalsize}{\@setfontsize\normalsize{8.35pt}{11.1pt}}
+\makeatother
+\normalsize
+\setlength{\parindent}{1\zw}
+\setlength{\parskip}{0pt}
+\setlength{\abovedisplayskip}{2pt}
+\setlength{\belowdisplayskip}{2pt}
+\setlength{\intextsep}{2.2pt}
+\setlength{\textfloatsep}{2.2pt}
+
+\setlist[itemize]{topsep=1pt,itemsep=0.6pt,parsep=0pt,leftmargin=1.4\zw}
+
+% ============================================================
+% 配色・キャプション・ヘッダ設定
+% ============================================================
+\definecolor{mainblue}{RGB}{24,74,132}
+\definecolor{subblue}{RGB}{235,243,252}
+\definecolor{accentred}{RGB}{185,45,45}
+\definecolor{accentgreen}{RGB}{32,120,75}
+\definecolor{accentorange}{RGB}{195,105,20}
+\definecolor{workgray}{RGB}{224,230,236}
+\definecolor{filmgray}{RGB}{162,175,188}
+\definecolor{resistpurple}{RGB}{132,96,176}
+\definecolor{resistlight}{RGB}{196,176,222}
+\definecolor{uvviolet}{RGB}{120,68,186}
+\definecolor{oxblue}{RGB}{185,215,245}
+\definecolor{plasmaglow}{RGB}{232,208,248}
+\definecolor{plasmaborder}{RGB}{138,78,178}
+\definecolor{metalgray}{RGB}{182,190,198}
+\definecolor{protectamber}{RGB}{218,148,42}
+
+\captionsetup{font=scriptsize,labelfont=bf,labelsep=quad,skip=2.4pt,margin=1mm}
+\captionsetup[sub]{font=scriptsize,labelfont=bf,skip=1.2pt}
+\renewcommand{\figurename}{図}
+
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\footnotesize\color{black!70}\CourseName \quad \ReportTitle}
+\fancyhead[R]{\footnotesize\color{black!70}\Department \quad \StudentID \quad \StudentName}
+\fancyfoot[C]{\footnotesize\thepage\ / 1}
+\renewcommand{\headrulewidth}{0.4pt}
+\renewcommand{\footrulewidth}{0pt}
+
+% 課題見出し環境
+\newcommand{\problemsection}[2]{%
+  \vspace{2pt}
+  \noindent
+  \begin{tcolorbox}[
+    enhanced,
+    colback=subblue,
+    colframe=mainblue,
+    boxrule=0pt,
+    leftrule=3pt,
+    arc=1pt,
+    top=1.5pt,bottom=1.5pt,left=5.5pt,right=5.5pt,
+    before skip=3pt,after skip=2.5pt
+  ]
+    \textbf{\small\color{mainblue} 課題 #1：\ #2}
+  \end{tcolorbox}
+}
+
+\begin{document}
+\thispagestyle{fancy}
+
+% タイトル・提出者情報
+\begin{center}
+  \vspace{-3mm}
+  {\large\bfseries \CourseName \quad \ReportTitle}
+\end{center}
+\vspace{-2mm}
+\noindent
+{\scriptsize
+\renewcommand{\arraystretch}{1.1}%
+\begin{tabularx}{\textwidth}{|>{\bfseries\centering\arraybackslash}p{14mm}|>{\centering\arraybackslash}p{12mm}|>{\bfseries\centering\arraybackslash}p{14mm}|>{\centering\arraybackslash}p{22mm}|>{\bfseries\centering\arraybackslash}p{10mm}|>{\centering\arraybackslash}X|>{\bfseries\centering\arraybackslash}p{12mm}|>{\centering\arraybackslash}p{22mm}|}
+  \hline
+  学科・組 & \Department & 学籍番号 & \StudentID & 氏名 & \StudentName & 提出日 & \SubmitDate \\
+  \hline
+\end{tabularx}%
+}
+\vspace{0.8mm}
+
+% ------------------------------------------------------------
+% 課題 1
+% ------------------------------------------------------------
+\problemsection{1}{半導体製造プロセスの前工程（ウエハプロセス）}
+
+前工程（ウエハプロセス）では、図\ref{fig:frontend_flow}に示す5工程を繰り返してSiウエハ上にトランジスタと多層配線を形成する。
+
+\begin{figure}[H]
+  \centering
+  \begin{tikzpicture}[
+    >=Stealth,
+    x=1cm, y=0.78cm,
+    stepbox/.style={draw=mainblue, fill=subblue, rounded corners=1.8pt, thick, font=\scriptsize, align=center, minimum width=22mm, minimum height=7.2mm, inner sep=1.5pt},
+    litbox/.style={draw=accentred!90, fill=accentred!8, rounded corners=1.8pt, thick, font=\scriptsize, align=center, minimum width=24mm, minimum height=7.2mm, inner sep=1.5pt}
+  ]
+    \node[font=\scriptsize, align=center] (in) at (-7.45, 0) {Siウエハ\\[-1pt]マスク};
+    \node[stepbox] (clean) at (-5.2, 0) {① \textbf{洗浄}};
+    \node[stepbox] (dep)   at (-2.65, 0) {② \textbf{成膜}};
+    \node[litbox]  (litho) at (0.0, 0) {③ \textbf{露光}（リソ）};
+    \node[stepbox] (etch)  at (2.65, 0) {④ \textbf{エッチング}};
+    \node[stepbox] (imp)   at (5.2, 0) {⑤ \textbf{不純物注入}};
+    \node[font=\scriptsize, text=accentgreen!90!black] (out) at (7.45, 0) {後工程へ};
+
+    \draw[->, thick, mainblue] (in.east) -- (clean.west);
+    \draw[->, thick, mainblue] (clean.east) -- (dep.west);
+    \draw[->, thick, mainblue] (dep.east) -- (litho.west);
+    \draw[->, thick, mainblue] (litho.east) -- (etch.west);
+    \draw[->, thick, mainblue] (etch.east) -- (imp.west);
+    \draw[->, thick, accentgreen!90!black] (imp.east) -- (out.west);
+
+    % 繰り返し矢印
+    \draw[->, thick, accentorange] (imp.south) -- ++(0,-0.42) -| (clean.south);
+    \node[fill=white, inner sep=1pt, font=\fontsize{6pt}{6.5pt}\selectfont, text=accentorange!95!black] at (0,-0.42) {繰り返し積層};
+
+    \begin{scope}[on background layer]
+      \node[draw=mainblue, fill=subblue!22, dashed, semithick, rounded corners=2.5pt, fit=(clean)(imp), inner xsep=5pt, inner ysep=6pt, yshift=-3pt] (febox) {};
+    \end{scope}
+    \node[fill=mainblue, text=white, font=\fontsize{6pt}{6.5pt}\selectfont\bfseries, rounded corners=1.2pt, inner xsep=4pt, inner ysep=0.8pt] at (febox.north west) [xshift=20mm, yshift=0pt] {前工程（ウエハプロセス）};
+  \end{tikzpicture}
+  \caption{半導体製造プロセス（前工程）のフロー}
+  \label{fig:frontend_flow}
+\end{figure}
+
+\begin{itemize}
+  \item \textbf{洗浄}：微細なごみ・金属・油脂を各工程ごとに除去し、歩留まりを向上させる。
+  \item \textbf{成膜}：絶縁膜や配線膜を形成する（熱酸化による $\mathrm{SiO_2}$ 膜、スパッタによる金属配線、CVDによるポリSi膜等）。
+  \item \textbf{露光}：レジスト塗布後にマスクパターンを光学的に転写・現像する。全工程の $1/2\sim 2/3$ を占め、デザインルールを決める最重要工程である。
+  \item \textbf{エッチング}：レジストをマスクとして不要な膜や基板を選択除去し、パターンを実構造へ転写する。
+  \item \textbf{不純物注入}：BやP等をイオン注入（または熱拡散）で導入し、p型・n型半導体領域を形成する。
+\end{itemize}
+
+% ------------------------------------------------------------
+% 課題 2
+% ------------------------------------------------------------
+\problemsection{2}{露光の原理とネガ型・ポジ型レジスト}
+
+露光は、フォトレジストを塗布したウエハへ回路パターンを描いた\textbf{フォトマスク}越しに紫外光等で\textbf{光照射}し、光化学反応で潜像を作った後、\textbf{現像}液で不要部を除去して保護マスクパターンを形成する工程である（量産では縮小投影露光を用いる）。
+
+\begin{figure}[H]
+  \centering
+  \begin{subfigure}[b]{0.48\textwidth}
+    \centering
+    \begin{tikzpicture}[>=Stealth, x=0.92cm, y=0.58cm]
+      \foreach \x in {-2.0,-1.55,-1.15, 1.15,1.55,2.0}{\draw[->, semithick, uvviolet] (\x, 2.35) -- (\x, 1.25);}
+      \foreach \x in {-0.70,-0.35,0,0.35,0.70}{\draw[->, semithick, uvviolet] (\x, 2.35) -- (\x, 1.88);}
+      \node[font=\fontsize{6pt}{6.5pt}\selectfont, text=uvviolet, above] at (0, 2.32) {\textbf{光照射}};
+
+      \fill[oxblue!45, draw=black!50, thin] (-2.35, 1.72) rectangle (2.35, 1.85);
+      \fill[black!82] (-0.95, 1.62) rectangle (0.95, 1.72);
+      \node[font=\fontsize{5.8pt}{6.5pt}\selectfont, right] at (2.38, 1.76) {\textbf{フォトマスク}};
+
+      \fill[workgray] (-2.2, 0.45) rectangle (2.2, 0.80);
+      \fill[resistpurple!85] (-2.2, 0.80) rectangle (-0.95, 1.22);
+      \fill[resistlight]     (-0.95, 0.80) rectangle (0.95, 1.22);
+      \fill[resistpurple!85] (0.95, 0.80) rectangle (2.2, 1.22);
+      \draw[thin, black!75] (-2.2, 0.45) rectangle (2.2, 1.22);
+      \draw[thin, black!55] (-2.2, 0.80) -- (2.2, 0.80);
+      \node[font=\fontsize{5.6pt}{6pt}\selectfont, white] at (-1.58, 1.01) {露光};
+      \node[font=\fontsize{5.6pt}{6pt}\selectfont, black!85] at (0, 1.01) {未露光};
+      \node[font=\fontsize{5.6pt}{6pt}\selectfont, white] at (1.58, 1.01) {露光};
+      \node[font=\fontsize{5.8pt}{6.5pt}\selectfont, right] at (2.24, 1.01) {レジスト};
+      \node[font=\fontsize{5.8pt}{6.5pt}\selectfont, right] at (2.24, 0.62) {Si基板};
+
+      \draw[->, line width=1.6pt, mainblue!75] (0, 0.36) -- (0, -0.18);
+      \node[font=\fontsize{6pt}{6.5pt}\selectfont\bfseries, right, text=mainblue] at (0.10, 0.09) {\textbf{現像}};
+
+      \fill[workgray] (-2.2, -1.05) rectangle (2.2, -0.70);
+      \fill[resistpurple!85] (-2.2, -0.70) rectangle (-0.95, -0.28);
+      \fill[resistpurple!85] (0.95, -0.70) rectangle (2.2, -0.28);
+      \draw[thin, black!75] (-2.2, -1.05) rectangle (2.2, -0.70);
+      \draw[thin, black!75] (-2.2, -0.70) rectangle (-0.95, -0.28);
+      \draw[thin, black!75] (0.95, -0.70) rectangle (2.2, -0.28);
+      \node[font=\fontsize{5.6pt}{6pt}\selectfont, text=accentred!90!black] at (0, -0.49) {溶解};
+    \end{tikzpicture}
+    \subcaption{\textbf{ネガ型レジスト}（反転パターン）}
+  \end{subfigure}
+  \hfill
+  \begin{subfigure}[b]{0.48\textwidth}
+    \centering
+    \begin{tikzpicture}[>=Stealth, x=0.92cm, y=0.58cm]
+      \foreach \x in {-2.0,-1.55,-1.15, 1.15,1.55,2.0}{\draw[->, semithick, uvviolet] (\x, 2.35) -- (\x, 1.25);}
+      \foreach \x in {-0.70,-0.35,0,0.35,0.70}{\draw[->, semithick, uvviolet] (\x, 2.35) -- (\x, 1.88);}
+      \node[font=\fontsize{6pt}{6.5pt}\selectfont, text=uvviolet, above] at (0, 2.32) {\textbf{光照射}};
+
+      \fill[oxblue!45, draw=black!50, thin] (-2.35, 1.72) rectangle (2.35, 1.85);
+      \fill[black!82] (-0.95, 1.62) rectangle (0.95, 1.72);
+      \node[font=\fontsize{5.8pt}{6.5pt}\selectfont, right] at (2.38, 1.76) {\textbf{フォトマスク}};
+
+      \fill[workgray] (-2.2, 0.45) rectangle (2.2, 0.80);
+      \fill[resistlight]     (-2.2, 0.80) rectangle (-0.95, 1.22);
+      \fill[resistpurple!85] (-0.95, 0.80) rectangle (0.95, 1.22);
+      \fill[resistlight]     (0.95, 0.80) rectangle (2.2, 1.22);
+      \draw[thin, black!75] (-2.2, 0.45) rectangle (2.2, 1.22);
+      \draw[thin, black!55] (-2.2, 0.80) -- (2.2, 0.80);
+      \node[font=\fontsize{5.6pt}{6pt}\selectfont, black!85] at (-1.58, 1.01) {露光};
+      \node[font=\fontsize{5.6pt}{6pt}\selectfont, white] at (0, 1.01) {未露光};
+      \node[font=\fontsize{5.6pt}{6pt}\selectfont, black!85] at (1.58, 1.01) {露光};
+      \node[font=\fontsize{5.8pt}{6.5pt}\selectfont, right] at (2.24, 1.01) {レジスト};
+      \node[font=\fontsize{5.8pt}{6.5pt}\selectfont, right] at (2.24, 0.62) {Si基板};
+
+      \draw[->, line width=1.6pt, mainblue!75] (0, 0.36) -- (0, -0.18);
+      \node[font=\fontsize{6pt}{6.5pt}\selectfont\bfseries, right, text=mainblue] at (0.10, 0.09) {\textbf{現像}};
+
+      \fill[workgray] (-2.2, -1.05) rectangle (2.2, -0.70);
+      \fill[resistpurple!85] (-0.95, -0.70) rectangle (0.95, -0.28);
+      \draw[thin, black!75] (-2.2, -1.05) rectangle (2.2, -0.70);
+      \draw[thin, black!75] (-0.95, -0.70) rectangle (0.95, -0.28);
+      \node[font=\fontsize{5.6pt}{6pt}\selectfont, text=accentred!90!black] at (-1.58, -0.49) {溶解};
+      \node[font=\fontsize{5.6pt}{6pt}\selectfont, text=accentred!90!black] at (1.58, -0.49) {溶解};
+    \end{tikzpicture}
+    \subcaption{\textbf{ポジ型レジスト}（同一パターン）}
+  \end{subfigure}
+  \caption{露光（\textbf{光照射}・\textbf{現像}）におけるレジストの反応}
+  \label{fig:resist_types}
+\end{figure}
+
+\begin{itemize}
+  \item \textbf{ネガ型レジスト}（図\ref{fig:resist_types}(a)）：\textbf{光照射}部が硬化して不溶となり、\textbf{現像}で未露光部が溶解除去されるため、遮光部と反転したパターンが残る。
+  \item \textbf{ポジ型レジスト}（図\ref{fig:resist_types}(b)）：\textbf{光照射}部が可溶化して\textbf{現像}で除去され、未露光部が残るため遮光部と同一形状が得られ、高解像度化に有利である。
+\end{itemize}
+
+% ------------------------------------------------------------
+% 課題 3
+% ------------------------------------------------------------
+\problemsection{3}{露光における解像度の式と光源波長の変遷}
+
+縮小投影露光における解像度 $R$、\textbf{開口数} $NA$、焦点深度 $DOF$ は図\ref{fig:resolution}(a)の光学系で次式となる。
+\begin{equation}
+  R = k_1 \frac{\lambda}{NA}, \qquad NA = n\sin\theta, \qquad DOF = k_2 \frac{\lambda}{(NA)^2}
+  \label{eq:res}
+\end{equation}
+ここで $\lambda$ は光源\textbf{波長}、$n$ はレンズ–ウエハ間媒質の屈折率、$\theta$ は最大入射半角、$k_1, k_2$ はプロセスファクタである。
+
+\begin{figure}[H]
+  \centering
+  \begin{subfigure}[b]{0.40\textwidth}
+    \centering
+    \begin{tikzpicture}[>=Stealth, x=0.84cm, y=0.72cm]
+      \draw[dash dot, black!60, thin] (-2.75, 0) -- (2.55, 0);
+      \node[font=\fontsize{5.6pt}{6pt}\selectfont, above] at (-2.48, 0.03) {光軸};
+
+      \fill[workgray!80, draw=black!75, thin] (-2.25, -1.15) rectangle (-2.13, 1.15);
+      \fill[black!82] (-2.13, 0.34) rectangle (-2.05, 0.68);
+      \fill[black!82] (-2.13, -0.68) rectangle (-2.05, -0.34);
+      \node[font=\fontsize{5.8pt}{6.4pt}\selectfont, above] at (-2.18, 1.16) {マスク};
+
+      \fill[oxblue!65, draw=mainblue, thick] (-0.45, 0) ellipse (0.17 and 1.16);
+      \node[font=\fontsize{5.8pt}{6.4pt}\selectfont, above, text=mainblue] at (-0.45, 1.17) {投影レンズ};
+
+      \draw[very thick, black!80] (1.55, -1.20) -- (1.55, 1.20);
+      \node[font=\fontsize{5.8pt}{6.4pt}\selectfont, above] at (1.55, 1.21) {結像面};
+
+      \draw[thin, black!55] (-2.05, 0.52) -- (-0.45, 1.05);
+      \draw[thin, black!55] (-2.05, -0.52) -- (-0.45, -1.05);
+      \draw[thick, mainblue] (-0.45, 1.05) -- (1.55, 0) -- (2.40, -0.45);
+      \draw[thick, mainblue] (-0.45, -1.05) -- (1.55, 0) -- (2.40, 0.45);
+      \draw[thin, accentred!80, densely dashed] (-0.45, 1.05) -- (1.55, -0.24);
+      \draw[thin, accentred!80, densely dashed] (-0.45, -1.05) -- (1.55, 0.24);
+
+      \draw[thick, accentgreen!90!black] (0.95, 0) arc[start angle=180, end angle=152.3, radius=0.60];
+      \node[font=\fontsize{6pt}{6.5pt}\selectfont, text=accentgreen!80!black] at (0.76, 0.20) {$\theta$};
+      \draw[<->, thick, accentred] (1.68, -0.24) -- (1.68, 0.24);
+      \node[font=\fontsize{6pt}{6.5pt}\selectfont, text=accentred, right] at (1.70, 0.03) {$R$};
+      \draw[dashed, accentorange, thin] (2.05, -0.75) -- (2.05, 0.75);
+      \draw[<->, thick, accentorange] (1.55, -0.72) -- (2.05, -0.72);
+      \node[font=\fontsize{5.8pt}{6.4pt}\selectfont, text=accentorange!90!black, below] at (1.80, -0.74) {$DOF$};
+    \end{tikzpicture}
+    \subcaption{投影レンズ光学系}
+  \end{subfigure}
+  \hfill
+  \begin{subfigure}[b]{0.57\textwidth}
+    \centering
+    \begin{tikzpicture}[>=Stealth, x=0.98cm, y=0.72cm]
+      % x = (year-1980)*0.19, y = 1.62*(log10(nm)-1)
+      \draw[fill=white, draw=black!75, thick] (0,0) rectangle (7.6, 3.24);
+      \foreach \nm/\lbl in {20/20, 50/, 100/100, 200/200, 500/, 1000/1\,000}{
+        \pgfmathsetmacro{\yy}{1.62*(ln(\nm)/ln(10)-1)}
+        \draw[black!16, very thin] (0,\yy) -- (7.6,\yy);
+        \ifx\lbl\empty\else\node[font=\fontsize{5.5pt}{6pt}\selectfont, left] at (-0.04,\yy) {\lbl};\fi
+      }
+      \node[font=\fontsize{5.5pt}{6pt}\selectfont, left] at (-0.04, 0) {10};
+      \foreach \yr in {1980,1990,2000,2010,2020}{
+        \pgfmathsetmacro{\xx}{(\yr-1980)*0.19}
+        \draw[black!16, very thin] (\xx,0) -- (\xx,3.24);
+        \node[font=\fontsize{5.5pt}{6pt}\selectfont, below] at (\xx,-0.04) {\yr};
+      }
+      \node[font=\fontsize{5.8pt}{6.4pt}\selectfont, below] at (3.8, -0.38) {量産時期 〔年〕};
+      \node[font=\fontsize{5.8pt}{6.4pt}\selectfont, rotate=90, above] at (-0.78, 1.62) {波長・設計基準 〔nm〕};
+
+      \draw[very thick, mainblue]
+        (0.00, 2.656) -- (1.14, 2.656) -- (1.14, 2.531) -- (2.85, 2.531)
+        -- (2.85, 2.259) -- (4.37, 2.259) -- (4.37, 2.083) -- (5.51, 2.083)
+        -- (5.51, 1.826) -- (7.40, 1.826);
+      \draw[very thick, accentred, densely dashed] (6.80, 0.211) -- (7.60, 0.211);
+
+      \node[font=\fontsize{5.5pt}{6pt}\selectfont, text=mainblue, above right] at (0.04, 2.68) {g線 (436)};
+      \node[font=\fontsize{5.5pt}{6pt}\selectfont, text=mainblue, below] at (1.98, 2.50) {\textbf{i線} (365)};
+      \node[font=\fontsize{5.5pt}{6pt}\selectfont, text=mainblue, above] at (3.62, 2.28) {\textbf{KrF} (248)};
+      \node[font=\fontsize{5.5pt}{6pt}\selectfont, text=mainblue, above right] at (4.38, 2.11) {\textbf{ArF} (193)};
+      \node[font=\fontsize{5.5pt}{6pt}\selectfont, text=mainblue, below] at (6.52, 1.79) {\textbf{ArF}+液浸};
+      \node[font=\fontsize{5.5pt}{6pt}\selectfont, text=accentred, fill=white, inner sep=0.4pt, above left] at (7.58, 0.36) {EUV (13.5)};
+
+      \foreach \yr/\nm in {1986/1000,1989/800,1992/500,1995/350,1997/250,1999/180,2001/130,2003/90,2005/65,2007/45,2009/32,2011.5/22,2014/14,2018/10}{
+        \pgfmathsetmacro{\xx}{(\yr-1980)*0.19}
+        \pgfmathsetmacro{\yy}{1.62*(ln(\nm)/ln(10)-1)}
+        \fill[accentorange!90!black] (\xx,\yy) circle (1.35pt);
+      }
+      \node[font=\fontsize{5.2pt}{5.8pt}\selectfont, text=accentorange!90!black, right] at (4.82, 1.32) {65};
+      \node[font=\fontsize{5.2pt}{5.8pt}\selectfont, text=accentorange!90!black, left]  at (5.43, 0.82) {32};
+      \node[font=\fontsize{5.2pt}{5.8pt}\selectfont, text=accentorange!90!black, above left] at (7.10, 0.00) {10};
+
+      \draw[very thick, mainblue] (0.25, 0.62) -- (0.72, 0.62);
+      \node[font=\fontsize{5.5pt}{6pt}\selectfont, right] at (0.76, 0.62) {露光\textbf{波長}};
+      \fill[accentorange!90!black] (0.48, 0.28) circle (1.35pt);
+      \node[font=\fontsize{5.5pt}{6pt}\selectfont, right] at (0.76, 0.28) {設計基準};
+    \end{tikzpicture}
+    \subcaption{光源\textbf{波長}と設計基準の推移（単位：nm）}
+  \end{subfigure}
+  \caption{解像度の光学系および光源\textbf{波長}の変遷}
+  \label{fig:resolution}
+\end{figure}
+
+式\eqref{eq:res}より、微細化（$R$ の低減）には短\textbf{波長}化・高 $NA$ 化・低 $k_1$ 化が有効だが、高 $NA$ 化は $DOF$ を $(NA)^2$ に反比例して急減させるため短\textbf{波長}化が不可欠である。図\ref{fig:resolution}(b)の通り、光源は水銀ランプのg線（$436\,\mathrm{nm}$）から\textbf{i線}（$365\,\mathrm{nm}$）、深紫外の\textbf{KrF}（$248\,\mathrm{nm}$）、\textbf{ArF}（$193\,\mathrm{nm}$）エキシマレーザへと短\textbf{波長}化した。その後は純水（$n\approx 1.44$）で $NA>1$ とする\textbf{ArF}液浸露光と超解像技術で $10\,\mathrm{nm}$ 世代まで微細化が進み、現在はEUV（$13.5\,\mathrm{nm}$）へ移行している。
+
+% ------------------------------------------------------------
+% 課題 4
+% ------------------------------------------------------------
+\problemsection{4}{ドライエッチングの概要（RIE と等方性・異方性）}
+
+ドライエッチングは、減圧反応槽内の反応性ガスを高周波（RF）でプラズマ化し、\textbf{イオン}やラジカルで\textbf{レジストマスク}開口部の薄膜を除去する加工法である。代表的な平行平板型 \textbf{RIE}（反応性イオンエッチング、図\ref{fig:rie}(a)）では、ウエハを置くカソード側へRFを印加することでシースに大きな負の自己バイアス（$V_{\mathrm{DC}}$）が生じ、正\textbf{イオン}が基板へ垂直に加速される（減圧により平均自由工程を長く保ち衝突を抑える）。
+
+\begin{figure}[H]
+  \centering
+  \begin{subfigure}[b]{0.42\textwidth}
+    \centering
+    \begin{tikzpicture}[>=Stealth, x=0.78cm, y=0.62cm]
+      \draw[very thick, black!75, fill=black!3] (-2.75, -0.78) rectangle (2.20, 1.65);
+      \draw[->, thick, accentgreen!85!black] (-1.3, 2.08) -- (-0.4, 2.08) -- (-0.4, 1.42);
+      \node[font=\fontsize{5.4pt}{6pt}\selectfont, left, text=accentgreen!80!black] at (-1.34, 2.08) {反応ガス};
+      \draw[thick, fill=metalgray] (-1.35, 1.22) rectangle (0.55, 1.42);
+      \node[font=\fontsize{5.2pt}{5.8pt}\selectfont, right] at (0.58, 1.32) {アノード};
+      \draw[thick] (0.05, 1.42) -- (0.05, 1.85) -- (0.35, 1.85) -- (0.35, 1.72);
+      \draw[thick] (0.20, 1.72) -- (0.50, 1.72);
+      \draw[thick] (0.26, 1.65) -- (0.44, 1.65);
+
+      \fill[plasmaglow, draw=plasmaborder, semithick, rounded corners=7pt] (-1.55, 0.25) rectangle (0.75, 0.96);
+      \node[font=\fontsize{5.8pt}{6.4pt}\selectfont\bfseries, text=plasmaborder!85!black] at (-0.40, 0.60) {プラズマ};
+
+      \foreach \x in {-1.05,-0.62,-0.18,0.25}{\draw[->, semithick, accentred] (\x, 0.22) -- (\x, -0.14);}
+      \fill[oxblue, draw=mainblue, semithick] (-1.20, -0.26) rectangle (0.40, -0.16);
+      \node[font=\fontsize{5.2pt}{5.8pt}\selectfont, left, text=mainblue] at (-1.24, -0.20) {ウエハ};
+      \draw[thick, fill=metalgray] (-1.45, -0.50) rectangle (0.65, -0.26);
+      \node[font=\fontsize{5.2pt}{5.8pt}\selectfont, right] at (0.68, -0.38) {カソード};
+      \node[font=\fontsize{5.1pt}{5.8pt}\selectfont, left, text=plasmaborder!85!black] at (-1.18, 0.06) {シース};
+      \node[font=\fontsize{5.1pt}{5.8pt}\selectfont, right, text=accentred] at (0.44, 0.06) {$V_{\mathrm{DC}}$（負）};
+
+      \draw[thick] (-0.40, -0.50) -- (-0.40, -1.04);
+      \draw[thick, fill=subblue] (-0.40, -1.30) circle (0.26);
+      \node[font=\fontsize{5.4pt}{6pt}\selectfont\bfseries, text=mainblue] at (-0.40, -1.30) {RF};
+      \node[font=\fontsize{5.2pt}{5.8pt}\selectfont, right] at (-0.08, -1.30) {$13.56\,\mathrm{MHz}$};
+      \draw[thick] (-0.40, -1.56) -- (-0.40, -1.68);
+      \draw[thick] (-0.58, -1.68) -- (-0.22, -1.68);
+      \draw[thick] (-0.51, -1.75) -- (-0.29, -1.75);
+
+      \draw[->, thick, black!70] (-2.30, -0.78) -- (-2.30, -1.38);
+      \node[font=\fontsize{5.2pt}{5.8pt}\selectfont, below] at (-2.30, -1.39) {排気};
+    \end{tikzpicture}
+    \subcaption{平行平板型 \textbf{RIE} 装置}
+  \end{subfigure}
+  \hfill
+  \begin{subfigure}[b]{0.55\textwidth}
+    \centering
+    \begin{tikzpicture}[>=Stealth, x=0.80cm, y=0.62cm]
+      % 左：等方性・異方性の比較
+      \node[font=\fontsize{5.6pt}{6.2pt}\selectfont\bfseries, text=mainblue] at (-1.95, 1.85) {(i) \textbf{異方性}};
+      \fill[workgray] (-2.75, 0.45) rectangle (-1.15, 0.72);
+      \fill[filmgray] (-2.28, 0.72) rectangle (-1.62, 1.15);
+      \fill[resistpurple!85] (-2.28, 1.15) rectangle (-1.62, 1.62);
+      \draw[thin, black!75] (-2.75, 0.45) rectangle (-1.15, 0.72);
+      \draw[thin, black!75] (-2.28, 0.72) rectangle (-1.62, 1.62);
+      \draw[thin, black!55] (-2.28, 1.15) -- (-1.62, 1.15);
+
+      \node[font=\fontsize{5.6pt}{6.2pt}\selectfont\bfseries, text=accentred!90!black] at (-1.95, 0.08) {(ii) \textbf{等方性}};
+      \fill[workgray] (-2.75, -1.32) rectangle (-1.15, -1.05);
+      \fill[filmgray] (-2.38, -1.05) -- (-2.12, -0.62) -- (-1.78, -0.62) -- (-1.52, -1.05) -- cycle;
+      \fill[resistpurple!85] (-2.28, -0.62) rectangle (-1.62, -0.16);
+      \draw[thin, black!75] (-2.75, -1.32) rectangle (-1.15, -1.05);
+      \draw[thin, black!75] (-2.38, -1.05) -- (-2.12, -0.62) -- (-1.78, -0.62) -- (-1.52, -1.05) -- cycle;
+      \draw[thin, black!75] (-2.28, -0.62) rectangle (-1.62, -0.16);
+      \draw[densely dashed, accentred, thin] (-2.28, -1.10) -- (-2.28, -0.62);
+      \node[font=\fontsize{5pt}{5.6pt}\selectfont, text=accentred, below] at (-1.95, -1.34) {サイドエッチ};
+
+      \draw[dashed, black!35, thin] (-0.85, -1.55) -- (-0.85, 2.02);
+
+      % 右：異方性メカニズム
+      \node[font=\fontsize{5.6pt}{6.2pt}\selectfont\bfseries, text=mainblue] at (1.50, 1.85) {異方性のメカニズム};
+      \fill[workgray] (-0.52, -1.15) rectangle (3.45, -0.72);
+      \fill[filmgray] (1.45, -0.72) rectangle (3.45, 0.25);
+      \fill[resistpurple!85] (1.45, 0.25) rectangle (3.45, 1.15);
+      \draw[thin, black!75] (-0.52, -1.15) rectangle (3.45, -0.72);
+      \draw[thin, black!75] (1.45, -0.72) rectangle (3.45, 1.15);
+      \draw[thin, black!55] (1.45, 0.25) -- (3.45, 0.25);
+      \node[font=\fontsize{5.4pt}{6pt}\selectfont, white, align=center] at (2.45, 0.70) {\textbf{レジスト}\\[-1pt]\textbf{マスク}};
+      \node[font=\fontsize{5.2pt}{5.8pt}\selectfont, black!85] at (2.45, -0.24) {被エッチング膜};
+      \node[font=\fontsize{5.4pt}{6pt}\selectfont, black!85] at (1.46, -0.94) {Si基板};
+
+      \draw[->, very thick, accentred] (-0.20, 1.56) -- (-0.20, -0.68);
+      \draw[->, very thick, accentred] (0.28, 1.56) -- (0.28, -0.68);
+      \node[font=\fontsize{5.1pt}{5.7pt}\selectfont, text=accentred!90!black, fill=white, inner sep=0.5pt, right] at (-0.42, 1.38) {① 直進\textbf{イオン}};
+
+      \fill[protectamber] (1.33, -0.72) rectangle (1.45, 0.25);
+      \draw[<-, semithick, protectamber!90!black] (1.32, -0.20) -- (1.02, 0.16);
+      \node[font=\fontsize{5pt}{5.6pt}\selectfont, text=protectamber!85!black, fill=white, inner sep=0.4pt, align=center] at (0.88, 0.42) {② 側壁\\[-1pt]保護膜};
+
+      \draw[->, semithick, accentgreen!85!black] (0.04, -0.68) -- (0.04, 0.24);
+      \node[font=\fontsize{4.9pt}{5.5pt}\selectfont, text=accentgreen!80!black, fill=white, inner sep=0.4pt] at (0.04, -0.44) {生成物};
+      \node[font=\fontsize{5.1pt}{5.7pt}\selectfont, text=mainblue] at (1.46, -1.42) {底面のみ反応・脱離を促進};
+    \end{tikzpicture}
+    \subcaption{\textbf{等方性}・\textbf{異方性}の比較と原理}
+  \end{subfigure}
+  \caption{平行平板型 \textbf{RIE} と\textbf{異方性}エッチングの概要}
+  \label{fig:rie}
+\end{figure}
+
+加工形状（図\ref{fig:rie}(b)）は異方性ファクター $A_f = 1 - R_l/R_v$（$R_l$：横、$R_v$：縦エッチレート）で表される。全方向へ進みマスク下を削る\textbf{等方性}エッチング（$A_f \approx 0$）に対し、\textbf{RIE} は①垂直加速された\textbf{イオン}の直進性による底面反応・生成物脱離の促進、②堆積物等による側壁保護膜での横方向反応抑制、の2作用により\textbf{レジストマスク}寸法に忠実な\textbf{異方性}エッチング（$A_f \approx 1$）を実現する。
+
+\end{document}

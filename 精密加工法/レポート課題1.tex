@@ -1,0 +1,728 @@
+% !TEX program = lualatex
+\documentclass[a4paper,10pt]{ltjsarticle}
+
+% ============================================================
+% パッケージ読み込み
+% ============================================================
+\usepackage[haranoaji]{luatexja-preset}
+\usepackage[top=15mm,bottom=14mm,left=15mm,right=15mm,headheight=12pt,headsep=4mm,footskip=7mm]{geometry}
+\usepackage{fancyhdr}
+\usepackage{amsmath,amssymb,mathtools}
+\usepackage{bm}
+\usepackage{booktabs}
+\usepackage{tabularx}
+\usepackage{array}
+\usepackage{multirow}
+\usepackage{float}
+\usepackage{caption}
+\usepackage{subcaption}
+\usepackage{enumitem}
+\usepackage{tcolorbox}
+\tcbuselibrary{skins}
+\usepackage{tikz}
+\usetikzlibrary{
+  arrows.meta,
+  calc,
+  patterns,
+  angles,
+  quotes,
+  positioning
+}
+
+% ============================================================
+% 【提出者情報マクロ】必要に応じて以下を書き換えてください
+% ============================================================
+\newcommand{\CourseName}{精密加工法}
+\newcommand{\ReportTitle}{レポート課題 1}
+\newcommand{\Department}{2AE}                  % 学科・クラス
+\newcommand{\StudentID}{0000000}               % ← 学籍番号を記入してください
+\newcommand{\StudentName}{氏名　記入欄}         % ← 氏名を記入してください
+\newcommand{\SubmitDate}{2026年12月10日}       % ← 提出日を記入してください
+
+% ============================================================
+% 全体フォント・余白の最適化（A4・3枚構成）
+% ============================================================
+\makeatletter
+\renewcommand{\normalsize}{\@setfontsize\normalsize{9.3pt}{13.3pt}}
+\makeatother
+\normalsize
+\setlength{\parindent}{1\zw}
+\setlength{\parskip}{0pt}
+\setlength{\abovedisplayskip}{3.5pt}
+\setlength{\belowdisplayskip}{3.5pt}
+\setlength{\intextsep}{4pt}
+\setlength{\textfloatsep}{4pt}
+
+\setlist[itemize]{topsep=2pt,itemsep=1pt,parsep=0pt,leftmargin=1.8\zw}
+\setlist[enumerate]{topsep=2pt,itemsep=1.5pt,parsep=0pt,leftmargin=1.8\zw}
+
+% ============================================================
+% 配色・キャプション・ヘッダ設定
+% ============================================================
+\definecolor{mainblue}{RGB}{24,74,132}
+\definecolor{subblue}{RGB}{235,243,252}
+\definecolor{accentred}{RGB}{185,45,45}
+\definecolor{accentgreen}{RGB}{32,120,75}
+\definecolor{accentorange}{RGB}{195,105,20}
+\definecolor{workgray}{RGB}{228,233,238}
+\definecolor{toolsteel}{RGB}{195,205,215}
+\definecolor{diamondcyan}{RGB}{165,220,245}
+\definecolor{padbeige}{RGB}{238,225,198}
+\definecolor{bindergray}{RGB}{150,156,164}
+
+\captionsetup{
+  font=footnotesize,
+  labelfont=bf,
+  labelsep=quad,
+  skip=2.5pt,
+  margin=2mm
+}
+\captionsetup[sub]{font=scriptsize,labelfont=bf,skip=1.5pt}
+
+\renewcommand{\figurename}{図}
+\renewcommand{\tablename}{表}
+
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\footnotesize\color{black!70}\CourseName \quad \ReportTitle}
+\fancyhead[R]{\footnotesize\color{black!70}\Department \quad \StudentID \quad \StudentName}
+\fancyfoot[C]{\footnotesize\thepage\ / 3}
+\renewcommand{\headrulewidth}{0.4pt}
+\renewcommand{\footrulewidth}{0pt}
+
+% 課題見出し環境
+\newcommand{\problemsection}[2]{%
+  \vspace{2.5pt}
+  \noindent
+  \begin{tcolorbox}[
+    enhanced,
+    colback=subblue,
+    colframe=mainblue,
+    boxrule=0pt,
+    leftrule=3.2pt,
+    arc=1pt,
+    top=2.2pt,bottom=2.2pt,left=6pt,right=6pt,
+    before skip=3pt,after skip=3pt
+  ]
+    \textbf{\normalsize\color{mainblue} 課題 #1：\ #2}
+  \end{tcolorbox}
+}
+
+% 小見出し（インラインまたはコンパクト見出し）
+\newcommand{\subhead}[1]{%
+  \vspace{2pt}
+  \noindent{\textbf{\color{mainblue}■\ #1}}\par\vspace{1pt}
+}
+
+\begin{document}
+
+% ============================================================
+% 【1ページ目】タイトル ＋ 課題 0 ＋ 課題 1
+% ============================================================
+\thispagestyle{fancy}
+\begin{center}
+  \vspace{-2mm}
+  {\Large\bfseries \CourseName \quad \ReportTitle}\\[2pt]
+  {\footnotesize （機械加工原理・表面粗さ・鏡面切削・研削砥石の自生作用・研磨加工）}
+\end{center}
+\vspace{-1.5mm}
+\noindent
+{\footnotesize
+\renewcommand{\arraystretch}{1.15}%
+\begin{tabularx}{\textwidth}{|>{\bfseries\centering\arraybackslash}p{16mm}|>{\centering\arraybackslash}p{14mm}|>{\bfseries\centering\arraybackslash}p{16mm}|>{\centering\arraybackslash}p{24mm}|>{\bfseries\centering\arraybackslash}p{12mm}|>{\centering\arraybackslash}X|>{\bfseries\centering\arraybackslash}p{14mm}|>{\centering\arraybackslash}p{24mm}|}
+  \hline
+  学科・組 & \Department & 学籍番号 & \StudentID & 氏名 & \StudentName & 提出日 & \SubmitDate \\
+  \hline
+\end{tabularx}%
+}
+\vspace{1mm}
+
+% ------------------------------------------------------------
+% 課題 0
+% ------------------------------------------------------------
+\problemsection{0}{直線切れ刃工具における理論仕上げ面粗さ (3.3) 式の導出}
+
+工具の直線切れ刃形状が理想的に加工面へ転写される旋削加工（図\ref{fig:straight_edge}(a)）を考える。直線切れ刃工具の刃先角（前切れ刃と横切れ刃がなす角）を $\varepsilon\ [\mathrm{rad}]$、送り方向に平行な水平基準線と前切れ刃がなす角（作用前切れ刃角）を $\theta\ [\mathrm{rad}]$、工作物1回転あたりの送り量を $f$ とする。このとき加工面には送りピッチ $f$ ごとに周期的なノコギリ刃状の断面プロフィルが形成される。隣り合う2つの加工面山頂を $A, B$（水平距離 $AB = f$）、位置 $A$ から延びる前切れ刃と1回転後に $f$ だけ移動した位置 $B$ の横切れ刃との交点（谷底）を $C$ とし、点 $C$ から線分 $AB$ に下ろした垂線の足を $D$ とすると、垂線長 $CD$ が求める理論仕上げ面粗さ $H$ に等しい（図\ref{fig:straight_edge}(b)、$CD = H$）。
+
+\begin{figure}[H]
+  \centering
+  \begin{subfigure}[b]{0.47\textwidth}
+    \centering
+    \begin{tikzpicture}[scale=0.80,>=Stealth]
+      \pgfmathsetmacro{\th}{22}
+      \pgfmathsetmacro{\ep}{112}
+      \pgfmathsetmacro{\ph}{180-\ep-\th}
+      \pgfmathsetmacro{\fval}{2.15}
+      \pgfmathsetmacro{\hval}{\fval/(1/tan(\th)+1/tan(\ph))}
+      \pgfmathsetmacro{\xC}{\hval/tan(\th)}
+
+      \path[pattern=north east lines, pattern color=black!40]
+        (-2.65,0.62) -- (-2.65,{-tan(\th)*(-2.65+\fval)})
+        -- (-\fval,0) -- ({-\fval+\xC},{-\hval})
+        -- (0,0) -- (\xC,{-\hval}) -- (\fval,0)
+        -- ({\fval+\xC*0.52},{-\hval*0.52}) -- ({\fval+\xC*0.52},0.62) -- cycle;
+
+      \draw[thick,mainblue]
+        (-2.65,{-tan(\th)*(-2.65+\fval)}) -- (-\fval,0) -- ({-\fval+\xC},{-\hval})
+        -- (0,0) -- (\xC,{-\hval}) -- (\fval,0) -- ({\fval+\xC*0.52},{-\hval*0.52});
+
+      \coordinate (Tip) at (\xC,-\hval);
+      \coordinate (ToolL) at ($(Tip) + ({180-\ph}:1.50)$);
+      \coordinate (ToolR) at ($(Tip) + (\th:1.60)$);
+
+      \fill[toolsteel,opacity=0.85] (Tip) -- (ToolL) -- ($(Tip)+(-1.02,-1.35)$) -- ($(Tip)+(1.25,-1.35)$) -- (ToolR) -- cycle;
+      \draw[thick] (ToolL) -- (Tip) -- (ToolR);
+      \draw[thin,black!70] (ToolL) -- ($(Tip)+(-1.02,-1.35)$);
+      \draw[thin,black!70] (ToolR) -- ($(Tip)+(1.25,-1.35)$);
+
+      \draw[dashed,thin] ($(Tip)+(-1.35,0)$) -- ($(Tip)+(1.75,0)$);
+      \draw[thin,accentred] ($(Tip)+(0.85,0)$) arc (0:\th:0.85);
+      \node[accentred,font=\scriptsize] at ($(Tip)+(1.08,0.20)$) {$\theta$};
+      \draw[thin,mainblue] ($(Tip)+(\th:0.40)$) arc (\th:{180-\ph}:0.40);
+      \node[mainblue,font=\scriptsize,fill=white,inner sep=0.6pt] at ($(Tip)+(78:0.56)$) {$\varepsilon$};
+
+      \draw[thin,dashed] (-\fval+\xC,-\hval) -- (-\fval+\xC,0.88);
+      \draw[thin,dashed] (\xC,-\hval) -- (\xC,0.88);
+      \draw[<->,thick] ({-\fval+\xC},0.78) -- (\xC,0.78) node[midway,fill=white,inner sep=1pt,font=\scriptsize] {$f$};
+
+      \draw[thin,dashed] (\fval,0) -- ({\fval+0.82},0);
+      \draw[thin,dashed] (\xC,-\hval) -- ({\fval+0.82},-\hval);
+      \draw[->,thin] ({\fval+0.62},0.34) -- ({\fval+0.62},0);
+      \draw[->,thin] ({\fval+0.62},{-\hval-0.34}) -- ({\fval+0.62},-\hval);
+      \node[right,font=\scriptsize] at ({\fval+0.65},{-0.5*\hval}) {$H$};
+
+      \node[font=\scriptsize,fill=white,inner sep=1pt] at (-1.55,0.38) {加工物};
+      \node[font=\scriptsize] at ($(Tip)+(0.08,-1.02)$) {工具};
+    \end{tikzpicture}
+    \subcaption{直線切れ刃工具による加工面プロフィル}
+  \end{subfigure}
+  \hfill
+  \begin{subfigure}[b]{0.51\textwidth}
+    \centering
+    \begin{tikzpicture}[scale=0.78,>=Stealth]
+      \pgfmathsetmacro{\th}{24}
+      \pgfmathsetmacro{\ep}{108}
+      \pgfmathsetmacro{\ph}{180-\ep-\th}
+      \pgfmathsetmacro{\fval}{5.4}
+      \pgfmathsetmacro{\hval}{\fval/(1/tan(\th)+1/tan(\ph))}
+      \pgfmathsetmacro{\xC}{\hval/tan(\th)}
+
+      \coordinate (A) at (0,0);
+      \coordinate (B) at (\fval,0);
+      \coordinate (C) at (\xC,-\hval);
+      \coordinate (D) at (\xC,0);
+
+      \fill[subblue!70] (A) -- (B) -- (C) -- cycle;
+      \draw[dashed,black!50] ($(A)+(-0.45,0)$) -- ($(B)+(0.55,0)$);
+
+      \draw[thick,accentred] (C) -- (D);
+      \node[left=1.5pt,font=\scriptsize,accentred] at ($(C)!0.58!(D)$) {$H$};
+      \draw[thin] ($(D)+(-0.17,0)$) -- ($(D)+(-0.17,-0.17)$) -- ($(D)+(0,-0.17)$);
+
+      \draw[very thick,mainblue] (A) -- (B);
+      \draw[very thick,mainblue] (A) -- (C) -- (B);
+
+      \fill[black] (A) circle (1.4pt) node[above left=0.5pt,font=\scriptsize] {$A$};
+      \fill[black] (B) circle (1.4pt) node[above right=0.5pt,font=\scriptsize] {$B$};
+      \fill[black] (C) circle (1.4pt) node[below=2pt,font=\scriptsize] {$C$};
+      \fill[black] (D) circle (1.4pt) node[above=1.5pt,font=\scriptsize] {$D$};
+
+      \pic[draw=accentred,thick,angle radius=7.5mm,angle eccentricity=1.36,"$\theta$"{font=\scriptsize,accentred}] {angle = C--A--B};
+      \pic[draw=accentgreen,thick,angle radius=4.2mm] {angle = A--B--C};
+      \node[font=\scriptsize,accentgreen,anchor=west] at ($(B)+(0.08,-0.45)$) {$\pi-\varepsilon-\theta$};
+      \draw[->,thin,accentgreen] ($(B)+(0.05,-0.40)$) .. controls ($(B)+(-0.18,-0.32)$) .. ($(B)+(-0.40,-0.16)$);
+
+      \pic[draw=mainblue,thick,angle radius=4.0mm] {angle = B--C--A};
+      \node[font=\scriptsize,mainblue] at ($(C)+(-0.26,0.50)$) {$\varepsilon$};
+
+      \draw[thin,dashed] (A) -- (0,0.75);
+      \draw[thin,dashed] (B) -- (\fval,0.75);
+      \draw[<->,thick] (0,0.65) -- (\fval,0.65) node[midway,fill=white,inner sep=1pt,font=\scriptsize] {$f = AD + DB$};
+
+      \draw[thin,dashed] (C) -- (\xC,{-\hval-0.62});
+      \draw[thin,dashed] (A) -- (0,{-\hval-0.62});
+      \draw[thin,dashed] (B) -- (\fval,{-\hval-0.62});
+      \draw[<->,thin,accentred] (0,{-\hval-0.52}) -- (\xC,{-\hval-0.52}) node[midway,below=1.5pt,xshift=-7pt,font=\scriptsize] {$AD = H\cot\theta$};
+      \draw[<->,thin,accentgreen] (\xC,{-\hval-0.52}) -- (\fval,{-\hval-0.52}) node[midway,below=1.5pt,xshift=16pt,font=\scriptsize] {$DB = H\cot(\pi-\varepsilon-\theta)$};
+    \end{tikzpicture}
+    \subcaption{拡大幾何学モデル $\triangle ABC$}
+  \end{subfigure}
+  \caption{直線切れ刃工具の形状転写モデルと理論仕上げ面粗さ $H$ の幾何学的関係}
+  \label{fig:straight_edge}
+\end{figure}
+
+工具刃先の谷底における水平基準線（平角 $\pi$）に対する角度の和より、前切れ刃と水平線のなす角が $\theta$、刃先角が $\varepsilon$ であるため、横切れ刃と水平線のなす角は $\pi - \varepsilon - \theta$ となる。工具の平行移動より、$\triangle ABC$ において $\angle CAB = \theta$、$\angle CBA = \pi - \varepsilon - \theta$ が成り立つ。垂線 $CD = H$ で分けられた2つの直角三角形 $\triangle ADC$ と $\triangle BDC$ に三角比を適用すると、
+\begin{equation*}
+  \tan\theta = \frac{H}{AD} \implies AD = H\cot\theta, \qquad
+  \tan(\pi - \varepsilon - \theta) = \frac{H}{DB} \implies DB = H\cot(\pi - \varepsilon - \theta)
+\end{equation*}
+を得る。ここで $AB = AD + DB = f$ であるから、上式を代入して $H$ について解くことで次式 (3.3) が導出される。
+\begin{equation}
+  f = H\cot\theta + H\cot(\pi - \varepsilon - \theta) = H\bigl\{\cot\theta + \cot(\pi - \varepsilon - \theta)\bigr\}
+  \quad \Longrightarrow \quad
+  H = \frac{f}{\bigl\{\cot\theta + \cot(\pi - \varepsilon - \theta)\bigr\}} \tag{3.3}
+\end{equation}
+（なお、$\pi - \varepsilon - \theta > \pi/2$ で点 $D$ が点 $B$ の外側にくる場合も $\cot(\pi - x) = -\cot x$ より $f = AD - H\cot(\varepsilon + \theta) = H\{\cot\theta + \cot(\pi - \varepsilon - \theta)\}$ となるため、両切れ刃が転写される条件 $0 < \theta < \pi,\ \varepsilon + \theta < \pi$ の下で (3.3) 式は一般に成立する。）
+
+% ------------------------------------------------------------
+% 課題 1
+% ------------------------------------------------------------
+\problemsection{1}{工作機械の母性の原理と創成加工・成形加工の精度比較}
+
+\textbf{工作機械の母性の原理}とは、「加工される部品（工作物）の寸法精度・形状精度・面精度は、その部品を加工する工作機械自身の運動精度（回転軸運動精度・直線運動精度）や位置決め精度・剛性といった固有の\textbf{機械精度}が転写されて決まり、母なる工作機械の\textbf{機械精度}を超える精度の部品は通常の機械加工のみでは得られない」という基本原理である。
+
+所定の輪郭形状を得る方法には、図\ref{fig:generation_vs_forming} に示す\textbf{創成加工}と\textbf{成形加工}があり、以下の理由から\textbf{創成加工}の方が高精度な加工が行える。
+
+\begin{figure}[H]
+  \centering
+  \begin{subfigure}[b]{0.48\textwidth}
+    \centering
+    \begin{tikzpicture}[scale=0.76,>=Stealth]
+      \draw[dash dot,black!65] (-2.5,0) -- (2.5,0);
+      \draw[->,thick,mainblue] (-2.15,0.40) arc (140:220:0.40 and 0.65);
+      \node[left,font=\scriptsize,mainblue] at (-2.28,0) {回転};
+
+      \draw[thick,fill=workgray!55]
+        (-1.80,0.60) -- (-0.92,0.60)
+        .. controls (-0.62,0.60) and (-0.45,1.12) .. (0,1.12)
+        .. controls (0.45,1.12) and (0.62,0.60) .. (0.92,0.60)
+        -- (1.80,0.60) -- (1.80,-0.60) -- (0.92,-0.60)
+        .. controls (0.62,-0.60) and (0.45,-1.12) .. (0,-1.12)
+        .. controls (-0.45,-1.12) and (-0.62,-0.60) .. (-0.92,-0.60)
+        -- (-1.80,-0.60) -- cycle;
+
+      \draw[dashed,accentred,thick]
+        (-1.80,-0.60) -- (-0.92,-0.60)
+        .. controls (-0.62,-0.60) and (-0.45,-1.12) .. (0,-1.12)
+        .. controls (0.45,-1.12) and (0.62,-0.60) .. (0.92,-0.60) -- (1.80,-0.60);
+
+      \coordinate (Tip) at (0.36,-0.94);
+      \draw[thick,fill=toolsteel]
+        (Tip) -- ($(Tip)+(-0.18,-0.40)$) -- ($(Tip)+(-0.18,-0.92)$)
+        -- ($(Tip)+(0.20,-0.92)$) -- ($(Tip)+(0.20,-0.40)$) -- cycle;
+      \fill[accentred] (Tip) circle (2.0pt);
+      \node[right,font=\scriptsize,accentred] at ($(Tip)+(0.24,-0.20)$) {微小な点接触};
+
+      \draw[->,very thick,accentred] (-0.80,-2.02) .. controls (-0.25,-2.15) and (0.35,-2.15) .. (0.85,-1.98);
+      \node[below,font=\scriptsize,accentred] at (0.0,-2.14) {送り（NC運動軌跡）};
+      \node[left,font=\scriptsize] at (0.14,-1.55) {\textbf{バイト}};
+    \end{tikzpicture}
+    \subcaption{\textbf{創成加工}（単刃\textbf{バイト}の運動軌跡による創成）}
+  \end{subfigure}
+  \hfill
+  \begin{subfigure}[b]{0.48\textwidth}
+    \centering
+    \begin{tikzpicture}[scale=0.76,>=Stealth]
+      \draw[dash dot,black!65] (-2.5,0) -- (2.5,0);
+      \draw[->,thick,mainblue] (-2.15,0.40) arc (140:220:0.40 and 0.65);
+      \node[left,font=\scriptsize,mainblue] at (-2.28,0) {回転};
+
+      \draw[thick,fill=workgray!55]
+        (-1.80,0.60) -- (-0.92,0.60)
+        .. controls (-0.62,0.60) and (-0.45,1.12) .. (0,1.12)
+        .. controls (0.45,1.12) and (0.62,0.60) .. (0.92,0.60)
+        -- (1.80,0.60) -- (1.80,-0.60) -- (0.92,-0.60)
+        .. controls (0.62,-0.60) and (0.45,-1.12) .. (0,-1.12)
+        .. controls (-0.45,-1.12) and (-0.62,-0.60) .. (-0.92,-0.60)
+        -- (-1.80,-0.60) -- cycle;
+
+      \draw[thick,fill=toolsteel]
+        (-1.72,-0.92) -- (-0.92,-0.92)
+        .. controls (-0.62,-0.92) and (-0.45,-1.44) .. (0,-1.44)
+        .. controls (0.45,-1.44) and (0.62,-0.92) .. (0.92,-0.92)
+        -- (1.72,-0.92) -- (1.72,-1.92) -- (-1.72,-1.92) -- cycle;
+      \node[font=\fontsize{6.5pt}{7.5pt}\selectfont,black!85] at (0,-1.68) {\textbf{総型バイト}（広幅接触）};
+
+      \foreach \x/\y in {-1.20/-0.92, -0.56/-1.10, 0/-1.44, 0.56/-1.10, 1.20/-0.92}{
+        \draw[->,thin,accentred] (\x,\y+0.23) -- (\x,\y+0.04);
+      }
+
+      \draw[->,very thick,accentred] (0,-2.42) -- (0,-1.94);
+      \node[right,font=\scriptsize,accentred] at (0.12,-2.22) {送り（切込み）};
+    \end{tikzpicture}
+    \subcaption{\textbf{成形加工}（\textbf{総型バイト}輪郭の一括転写）}
+  \end{subfigure}
+  \caption{\textbf{創成加工}と\textbf{成形加工}における工具接触状態と送り運動の違い}
+  \label{fig:generation_vs_forming}
+\end{figure}
+
+\begin{enumerate}
+  \item \textbf{切削抵抗とたわみ・振動・熱変形の違い}：\textbf{成形加工}では目的形状の反転輪郭をもつ\textbf{総型バイト}を押し当てて全面を一度に削るため接触幅が広く、切削抵抗が著しく増大する。これにより工具・工作物・機械系の弾性たわみやびびり振動、切削熱による膨張変形が生じて実効的な\textbf{機械精度}が低下する。一方、\textbf{創成加工}では単刃の\textbf{バイト}が微小な点で接触しながら送られるため切削抵抗や発熱が小さく、たわみ・振動・熱変形を抑えて工作機械本来の高い\textbf{機械精度}を発揮できる。
+  \item \textbf{工具製作誤差と摩耗の転写}：複雑輪郭の\textbf{総型バイト}は高精度な刃先製作が難しく、製作誤差や偏摩耗がそのまま製品形状へ転写される。対して\textbf{創成加工}は単純形状の\textbf{バイト}を高精度に仕上げやすく、高精度なNC送り制御（\textbf{機械精度}）によって正確な輪郭を創成できる。
+\end{enumerate}
+
+\newpage
+% ============================================================
+% 【2ページ目】課題 2 ＋ 課題 3 ＋ 課題 4
+% ============================================================
+
+% ------------------------------------------------------------
+% 課題 2
+% ------------------------------------------------------------
+\problemsection{2}{表面粗さの定義}
+
+断面曲線から長波長のうねり成分を除去した曲線を\textbf{粗さ曲線}といい、評価区間として抜き取った長さを\textbf{基準長さL}とする。この区間内で偏差の二乗和が最小（山と谷の面積が等しく $\int_0^L f(x)\,dx = 0$）となる直線を\textbf{平均線}（$x$ 軸）とし、高さ変位を $y = f(x)$ と表す（図\ref{fig:roughness_def}）。
+
+\begin{figure}[H]
+  \centering
+  \begin{subfigure}[b]{0.48\textwidth}
+    \centering
+    \begin{tikzpicture}[scale=0.78,>=Stealth]
+      \def\Lval{5.2}
+      \pgfmathdeclarefunction{roughf}{1}{%
+        \pgfmathparse{0.34*sin(360*(#1)/\Lval) + 0.28*sin(1080*(#1)/\Lval + 30) + 0.20*sin(1800*(#1)/\Lval - 25) + 0.13*sin(2880*(#1)/\Lval + 55)}%
+      }
+      \fill[subblue,draw=none,domain=0:\Lval,samples=200]
+        (0,0) -- plot (\x,{abs(roughf(\x))}) -- (\Lval,0) -- cycle;
+      \draw[dashed,accentred,thick] (0,0.34) -- (\Lval,0.34);
+      \draw[<->,thick,accentred] (-0.28,0) -- (-0.28,0.34) node[midway,left=1pt,font=\scriptsize] {$R_a$};
+
+      \draw[thick,black!45,dashed,domain=0:\Lval,samples=200] plot (\x,{roughf(\x)});
+      \draw[very thick,mainblue,domain=0:\Lval,samples=200] plot (\x,{abs(roughf(\x))});
+
+      \draw[thick,->] (-0.50,0) -- ({\Lval+0.45},0) node[right,font=\scriptsize] {$x$};
+      \draw[thick,->] (0,-0.98) -- (0,1.08) node[above,font=\scriptsize] {$y$};
+      \node[right,font=\scriptsize,black!80] at ({\Lval+0.06},-0.24) {\textbf{平均線}};
+      \draw[->,thin,black!70] ({\Lval+0.10},-0.15) -- ({\Lval+0.02},-0.02);
+
+      \draw[thin,dashed] (\Lval,-1.08) -- (\Lval,0.95);
+      \draw[<->,thick] (0,-1.02) -- (\Lval,-1.02) node[midway,fill=white,inner sep=1pt,font=\scriptsize] {\textbf{基準長さL}};
+
+      \node[font=\scriptsize,mainblue,anchor=west] at (1.35,0.92) {$|f(x)|$（絶対値折り返し）};
+      \node[font=\fontsize{6.5pt}{7.5pt}\selectfont,black!75,fill=white,inner sep=0.8pt,anchor=west] at (0.18,-0.74) {\textbf{粗さ曲線} $f(x)$};
+    \end{tikzpicture}
+    \subcaption{\textbf{算術平均粗さRa}の定義}
+  \end{subfigure}
+  \hfill
+  \begin{subfigure}[b]{0.48\textwidth}
+    \centering
+    \begin{tikzpicture}[scale=0.78,>=Stealth]
+      \def\Lval{5.2}
+      \pgfmathdeclarefunction{roughf}{1}{%
+        \pgfmathparse{0.34*sin(360*(#1)/\Lval) + 0.28*sin(1080*(#1)/\Lval + 30) + 0.20*sin(1800*(#1)/\Lval - 25) + 0.13*sin(2880*(#1)/\Lval + 55)}%
+      }
+      \draw[very thick,mainblue,domain=0:\Lval,samples=200] plot (\x,{roughf(\x)});
+      \def\ymax{0.835}
+      \def\ymin{-0.785}
+      \draw[dashed,accentred,thick] (0,\ymax) -- ({\Lval+0.50},\ymax);
+      \draw[dashed,accentgreen,thick] (0,\ymin) -- ({\Lval+0.50},\ymin);
+
+      \draw[thick] (-0.20,0) -- ({\Lval+0.22},0);
+      \node[left,font=\scriptsize,black!80] at (-0.22,0) {\textbf{平均線}};
+      \draw[thick,->] (0,-0.98) -- (0,1.08) node[above,font=\scriptsize] {$y$};
+
+      \draw[<->,thick,accentred] (3.00,0) -- (3.00,\ymax) node[midway,right=1pt,font=\scriptsize,fill=white,inner sep=0.8pt] {$R_p$};
+      \draw[<->,thick,accentgreen] (3.82,0) -- (3.82,\ymin) node[midway,right=1pt,font=\scriptsize,fill=white,inner sep=0.8pt] {$R_v$};
+      \draw[<->,very thick,black] ({\Lval+0.32},\ymin) -- ({\Lval+0.32},\ymax) node[midway,right=1.5pt,font=\scriptsize] {$R_{\max}$};
+
+      \draw[thin,dashed] (\Lval,-0.98) -- (\Lval,0.95);
+      \draw[<->,thick] (0,-0.92) -- (\Lval,-0.92) node[midway,fill=white,inner sep=1pt,font=\scriptsize] {\textbf{基準長さL}};
+      \node[font=\scriptsize,mainblue,anchor=west] at (1.30,0.98) {\textbf{粗さ曲線} $f(x)$};
+    \end{tikzpicture}
+    \subcaption{\textbf{最大高さRmax}（現行JISの $R_z$）の定義}
+  \end{subfigure}
+  \caption{\textbf{粗さ曲線}における\textbf{算術平均粗さRa}および\textbf{最大高さRmax}の定義}
+  \label{fig:roughness_def}
+\end{figure}
+
+\begin{itemize}
+  \item \textbf{\textbf{算術平均粗さRa}}：\textbf{基準長さL}における\textbf{平均線}から\textbf{粗さ曲線}までの偏差の絶対値 $|f(x)|$ を平均した値であり、$R_a = \dfrac{1}{L}\displaystyle\int_0^L |f(x)|\,dx$ で定義される。突発的な傷の影響を受けにくく、面全体の平均的な粗さを安定して評価できる。
+  \item \textbf{\textbf{最大高さRmax}}：\textbf{基準長さL}における\textbf{平均線}から最高山頂までの高さ $R_p$ と最深谷底までの深さ $R_v$ の和 $R_{\max} = R_p + R_v = \max_{0\le x\le L}f(x) - \min_{0\le x\le L}f(x)$（旧JISの $R_{\max}, R_y$、現行JISの $R_z$）であり、光学面や密着面など局所的な最大凹凸が問題となる評価に適する。
+\end{itemize}
+
+% ------------------------------------------------------------
+% 課題 3
+% ------------------------------------------------------------
+\problemsection{3}{鏡面切削加工}
+
+円弧刃先（半径 $R$）による理論\textbf{表面粗さ}は $R_{\max} \fallingdotseq f^2/(8R)$ で表されるが、超硬や焼結体工具は結晶粒界による刃先の微小欠けがあるため微小切込みに限界がある。これに対し\textbf{鏡面切削}は、空気静圧スピンドル等を備えた超精密旋盤と、結晶粒界をもたず原子レベルで鋭利かつ平滑な切れ刃を形成できる単結晶\textbf{ダイヤモンドバイト}を用いて行われる（図\ref{fig:mirror_cutting}(a)）。微小切込み・微小送り $f$ でも刃先を破損せず安定してせん断切削できるため、研磨なしで数$\,\mathrm{nm}\ R_a$（数十$\,\mathrm{nm}\ R_{\max}$ 未満）の\textbf{表面粗さ}とサブミクロンの形状精度をもつ光学鏡面が直接得られる。
+
+\begin{figure}[H]
+  \centering
+  \begin{subfigure}[b]{0.50\textwidth}
+    \centering
+    \begin{tikzpicture}[scale=0.75,>=Stealth]
+      \draw[thick,fill=black!10] (-3.55,-0.78) rectangle (-1.92,0.78);
+      \node[font=\fontsize{6.5pt}{7.8pt}\selectfont,align=center] at (-2.73,0) {空気静圧\\スピンドル};
+      \draw[thick,fill=toolsteel] (-1.92,-0.48) rectangle (-1.65,0.48);
+      \draw[thick,fill=workgray!75] (-1.65,-0.95) rectangle (-0.15,0.95);
+      \node[font=\fontsize{6.5pt}{7.8pt}\selectfont,align=center] at (-0.90,0.45) {\textbf{アルミニウム}\\（工作物）};
+      \draw[dash dot,black!60] (-3.72,0) -- (0.35,0);
+
+      \draw[->,thick,mainblue] (-1.22,1.08) arc (125:55:0.60);
+      \node[font=\scriptsize,mainblue] at (-0.90,1.38) {高速回転};
+
+      \draw[very thick,mainblue] (-0.15,-0.95) -- (-0.15,0.95);
+      \draw[->,accentred,thick] (0.72,0.80) -- (-0.15,0.36);
+      \draw[->,accentred,thick] (-0.15,0.36) -- (0.72,-0.06);
+      \node[font=\scriptsize,accentred,align=left,anchor=west] at (0.75,0.70) {鏡面反射};
+
+      \coordinate (Tip) at (-0.15,-0.46);
+      \fill[diamondcyan,draw=mainblue,thick] (Tip) -- ($(Tip)+(0.42,0.15)$) -- ($(Tip)+(0.42,-0.20)$) -- cycle;
+      \draw[thick,fill=toolsteel] ($(Tip)+(0.42,0.20)$) rectangle ($(Tip)+(1.58,-0.32)$);
+      \node[font=\scriptsize] at ($(Tip)+(1.00,-0.06)$) {ホルダ};
+      \draw[<-,thin,mainblue] ($(Tip)+(0.22,-0.15)$) -- ($(Tip)+(0.35,-0.64)$)
+        node[below,font=\scriptsize] {単結晶\textbf{ダイヤモンドバイト}};
+
+      \draw[->,thick,accentgreen] (1.68,-0.88) -- (1.68,-0.12);
+      \node[right,font=\scriptsize,accentgreen] at (1.72,-0.50) {微小送り $f$};
+    \end{tikzpicture}
+    \subcaption{単結晶\textbf{ダイヤモンドバイト}による\textbf{鏡面切削}}
+  \end{subfigure}
+  \hfill
+  \begin{subfigure}[b]{0.47\textwidth}
+    \centering
+    \begin{tikzpicture}[scale=0.75,>=Stealth]
+      \node[font=\scriptsize] at (0,1.48) {数$\,\mathrm{nm}\ R_a$（数十$\,\mathrm{nm}\ R_{\max}$未満の\textbf{表面粗さ}）};
+      \draw[thick,fill=workgray!60] (-2.30,1.24) rectangle (2.30,0.82);
+      \draw[very thick,mainblue] (-2.30,0.82) -- (2.30,0.82);
+      \node[font=\scriptsize,mainblue] at (0,0.56) {粒界のない鋭利な切れ刃がそのまま転写};
+
+      \draw[dashed,black!35] (-2.50,0.32) -- (2.50,0.32);
+      \node[font=\scriptsize\bfseries,mainblue] at (0,0.08) {応用例：非球面\textbf{ピックアップレンズ}と成形金型};
+
+      \draw[thick,fill=black!20] (-2.25,-0.84) rectangle (-2.00,-0.60);
+      \node[font=\scriptsize,below] at (-1.95,-0.86) {半導体レーザ};
+      \draw[thick,fill=diamondcyan!65]
+        (-0.32,-0.22) .. controls (0.05,-0.22) and (0.18,-0.46) .. (0.18,-0.72)
+        .. controls (0.18,-0.98) and (0.05,-1.22) .. (-0.32,-1.22)
+        .. controls (-0.56,-0.98) and (-0.56,-0.46) .. (-0.32,-0.22);
+      \draw[thin,accentred] (-2.00,-0.72) -- (-0.48,-0.38) -- (0.10,-0.38) -- (1.45,-0.72);
+      \draw[thin,accentred] (-2.00,-0.72) -- (1.45,-0.72);
+      \draw[thin,accentred] (-2.00,-0.72) -- (-0.48,-1.06) -- (0.10,-1.06) -- (1.45,-0.72);
+      \draw[thick,fill=workgray!80] (1.45,-1.20) rectangle (1.68,-0.24);
+      \node[font=\scriptsize,right] at (1.72,-0.72) {光ディスク};
+      \node[font=\scriptsize,below] at (-0.08,-1.24) {非球面\textbf{ピックアップレンズ}};
+    \end{tikzpicture}
+    \subcaption{極小の\textbf{表面粗さ}と\textbf{ピックアップレンズ}への応用}
+  \end{subfigure}
+  \caption{\textbf{鏡面切削}の加工機構と\textbf{表面粗さ}・光学部品への応用}
+  \label{fig:mirror_cutting}
+\end{figure}
+
+鉄系材料はダイヤモンドの炭素が鉄へ熱化学的に拡散して激しく工具摩耗するため不向きであるが、\textbf{アルミニウム}合金、無酸素銅、無電解ニッケルめっき、光学プラスチック等の軟質非鉄材料に最適である。遅い研磨に頼らず高速かつ高い形状自由度で鏡面が得られるため、\textbf{アルミニウム}製ポリゴンミラーやHDD基板・感光ドラムの直接加工、光ディスク用非球面\textbf{ピックアップレンズ}およびその成形金型の加工に広く応用される。
+
+% ------------------------------------------------------------
+% 課題 4
+% ------------------------------------------------------------
+\problemsection{4}{砥石の自生作用}
+
+研削用の\textbf{砥石}は、微小切れ刃である硬質な\textbf{固定砥粒}、それを保持する\textbf{固定剤（バインダ）}、および気孔の3要素からなる。研削の進行に伴って切れ刃が鈍化しても、図\ref{fig:self_sharpening} のサイクルにより自動的に新しい切れ刃が現れて切れ味が維持される現象を\textbf{砥石}の\textbf{自生作用}という。
+
+\begin{figure}[H]
+  \centering
+  \begin{tikzpicture}[scale=0.85,>=Stealth]
+    \foreach \idx/\title/\xoff in {
+      1/{(1) 初期状態}/0,
+      2/{(2) \textbf{砥粒の摩耗}}/3.35,
+      3/{(3) 目つぶれ・抵抗増}/6.70,
+      4/{(4) 摩耗砥粒の\textbf{脱落}}/10.05,
+      5/{(5) 新しい刃の露出}/13.40
+    }{
+      \begin{scope}[shift={(\xoff,0)}]
+        \draw[rounded corners=2pt,black!30,fill=white] (-1.52,-1.32) rectangle (1.52,1.42);
+        \node[font=\scriptsize\bfseries,mainblue] at (0,1.20) {\title};
+
+        \ifnum\idx<5
+          \fill[bindergray!38] (-1.44,-1.08) rectangle (-0.12,0.94);
+          \draw[thick,black!70] (-0.12,-1.08) -- (-0.12,0.94);
+        \else
+          \fill[bindergray!38] (-1.44,-1.08) rectangle (-0.34,0.94);
+          \draw[thick,black!70] (-0.34,-1.08) -- (-0.34,0.94);
+        \fi
+
+        \draw[thick,fill=diamondcyan!80] (-0.82,0.52) -- (-0.42,0.66) -- (-0.58,0.32) -- cycle;
+        \draw[thick,fill=diamondcyan!80] (-0.78,-0.60) -- (-0.38,-0.42) -- (-0.54,-0.78) -- cycle;
+
+        \ifnum\idx=1
+          \draw[thick,fill=mainblue!70] (-0.25,0.45) -- (0.28,0.56) -- (-0.18,0.25) -- cycle;
+          \draw[thick,fill=mainblue!70] (-0.25,-0.12) -- (0.30,0.00) -- (-0.18,-0.32) -- cycle;
+          \draw[thick,fill=mainblue!70] (-0.25,-0.72) -- (0.25,-0.60) -- (-0.18,-0.90) -- cycle;
+          \draw[dashed,black!55] (0.40,-1.02) -- (0.40,0.94);
+          \node[font=\scriptsize,align=center] at (0.95,0.22) {\textbf{固定砥粒}\\(鋭利)};
+          \node[font=\fontsize{5.6pt}{6.8pt}\selectfont,align=center] at (-0.84,-0.08) {\textbf{固定剤}\\(バインダ)};
+        \fi
+        \ifnum\idx=2
+          \draw[thick,fill=accentorange!65] (-0.28,0.45) -- (0.10,0.52) -- (0.10,0.35) -- (-0.20,0.25) -- cycle;
+          \draw[thick,fill=accentorange!65] (-0.28,-0.12) -- (0.10,-0.05) -- (0.10,-0.22) -- (-0.20,-0.32) -- cycle;
+          \draw[thick,fill=accentorange!65] (-0.28,-0.72) -- (0.10,-0.65) -- (0.10,-0.81) -- (-0.20,-0.90) -- cycle;
+          \node[font=\scriptsize,accentorange,align=center] at (0.80,0.20) {先端平坦化\\(摩耗)};
+        \fi
+        \ifnum\idx=3
+          \draw[thick,fill=accentred!55] (-0.28,0.45) -- (0.02,0.50) -- (0.02,0.33) -- (-0.20,0.25) -- cycle;
+          \draw[thick,fill=accentred!55] (-0.28,-0.12) -- (0.02,-0.07) -- (0.02,-0.24) -- (-0.20,-0.32) -- cycle;
+          \draw[thick,fill=accentred!55] (-0.28,-0.72) -- (0.02,-0.67) -- (0.02,-0.83) -- (-0.20,-0.90) -- cycle;
+          \draw[->,very thick,accentred] (0.48,0.42) -- (0.08,0.42);
+          \draw[->,very thick,accentred] (0.48,-0.15) -- (0.08,-0.15);
+          \draw[->,very thick,accentred] (0.48,-0.75) -- (0.08,-0.75);
+          \node[font=\scriptsize,accentred,align=center] at (0.88,0.74) {研削抵抗増};
+        \fi
+        \ifnum\idx=4
+          \draw[dashed,black!60,fill=white] (-0.16,0.48) arc (90:270:0.13 and 0.14) -- cycle;
+          \draw[dashed,black!60,fill=white] (-0.16,-0.09) arc (90:270:0.13 and 0.14) -- cycle;
+          \draw[thick,fill=accentred!40] (0.46,0.28) -- (0.72,0.34) -- (0.72,0.16) -- (0.52,0.10) -- cycle;
+          \draw[->,thick,accentred] (0.08,0.40) -- (0.42,0.26);
+          \draw[thick,fill=accentred!40] (0.46,-0.28) -- (0.72,-0.22) -- (0.72,-0.40) -- (0.52,-0.46) -- cycle;
+          \draw[->,thick,accentred] (0.08,-0.18) -- (0.42,-0.32);
+          \draw[thick,fill=accentorange!65] (-0.28,-0.72) -- (0.02,-0.65) -- (0.02,-0.83) -- (-0.20,-0.90) -- cycle;
+          \node[font=\scriptsize,accentred,align=center] at (0.78,0.72) {古い砥粒\\\textbf{脱落}};
+        \fi
+        \ifnum\idx=5
+          \draw[->,thin,black!60] (-0.10,0.78) -- (-0.32,0.78);
+          \node[font=\scriptsize] at (0.65,0.78) {結合剤後退};
+          \draw[thick,fill=mainblue!70] (-0.44,-0.72) -- (0.15,-0.60) -- (-0.36,-0.90) -- cycle;
+          \node[font=\scriptsize,mainblue,align=center] at (0.60,0.05) {新たな鋭利\\切れ刃出現};
+        \fi
+      \end{scope}
+    }
+    \foreach \x in {1.54, 4.89, 8.24, 11.59}{
+      \draw[->,very thick,mainblue] (\x,0) -- (\x+0.26,0);
+    }
+  \end{tikzpicture}
+  \caption{\textbf{砥石}の\textbf{自生作用}の進行サイクル（初期状態〜\textbf{砥粒の摩耗}〜\textbf{脱落}〜新切れ刃露出）}
+  \label{fig:self_sharpening}
+\end{figure}
+
+初期状態では鋭利な\textbf{固定砥粒}が工作物を削るが、加工を続けると摩擦や熱で刃先が平坦化する\textbf{砥粒の摩耗}（目つぶれ）が生じ、切れ味が低下して砥粒1個に働く研削抵抗が増大する。この抵抗が\textbf{固定剤（バインダ）}の保持力を超えると、摩耗した古い砥粒が破砕・\textbf{脱落}し、同時に表層の\textbf{固定剤（バインダ）}も後退して内部から新しい鋭利な\textbf{固定砥粒}が露出する。これにより高硬度材でも目直しを頻繁に行わずに連続研削できるが、保持力が強すぎると目つぶれ（研削焼け）、弱すぎると早期\textbf{脱落}（目こぼれ）を招くため適切な結合度選定が重要である。
+
+\newpage
+% ============================================================
+% 【3ページ目】課題 5 ＋ 課題 6
+% ============================================================
+
+% ------------------------------------------------------------
+% 課題 5
+% ------------------------------------------------------------
+\problemsection{5}{研磨加工と研磨後の表面粗さ}
+
+\subhead{研磨加工の原理・プレストンの法則と非球面加工}
+研磨加工（ポリシング）は、発泡ポリウレタンや不織布などの柔軟・弾性的な\textbf{研磨パッド}と工作物の間に、$\mathrm{CeO_2}$ や $\mathrm{SiO_2}$ 等の微細な\textbf{遊離砥粒}を分散させた加工液（スラリー）を供給し、圧力 $P$ を掛けながら相対運動（速度 $V$）を与える加工法である（図\ref{fig:polishing}(a)）。弾性的な\textbf{研磨パッド}が砥粒の高さを均一に受け止めるため、表面の凸部トップのみが選択的かつメカノケミカル作用を伴って微小除去され平坦化が進む。単位時間あたりの除去深さ（\textbf{加工速度}）は\textbf{プレストンの法則}（$dh/dt = kPV$、総除去量 $\Delta h = \int kPV\,dt$）に従い圧力・相対速度・時間に比例する。原子〜ナノ単位の微小除去であるため、切削や研削に比べて\textbf{加工速度}は極めて遅いが、加工変質層の極めて少ない高品質面が得られる。
+
+\begin{figure}[H]
+  \centering
+  \begin{subfigure}[b]{0.48\textwidth}
+    \centering
+    \begin{tikzpicture}[scale=0.80,>=Stealth]
+      \draw[thick,fill=padbeige] (-2.75,0.54) rectangle (2.75,1.18);
+      \node[font=\scriptsize] at (0,0.86) {\textbf{研磨パッド}（軟質・弾性体）};
+      \draw[->,very thick,accentred] (0,1.62) -- (0,1.22);
+      \node[right,font=\scriptsize,accentred] at (0.08,1.44) {圧力 $P$};
+      \draw[->,very thick,mainblue] (-2.00,1.40) -- (-1.05,1.40);
+      \node[left,font=\scriptsize,mainblue] at (-2.05,1.40) {速度 $V$};
+
+      \fill[diamondcyan!35] (-2.75,0.02) rectangle (2.75,0.54);
+      \foreach \gx/\gy in {-2.2/0.25, -1.52/0.30, -0.85/0.22, -0.20/0.32, 0.42/0.25, 1.05/0.29, 1.68/0.24, 2.28/0.30}{
+        \draw[thick,fill=white] (\gx,\gy) circle (0.10);
+        \fill[mainblue] (\gx,\gy) circle (0.028);
+      }
+      \draw[<-,thin,mainblue] (2.38,0.30) -- (2.82,0.30) node[right,font=\scriptsize,align=left] {\textbf{遊離砥粒}\\(スラリー)};
+
+      \fill[workgray!70]
+        (-2.75,-0.75) -- (-2.75,0.02) -- (-2.3,0.15) -- (-1.90,0.00) -- (-1.45,0.17) -- (-1.05,0.01)
+        -- (-0.62,0.15) -- (-0.20,0.18) -- (0.20,0.00) -- (0.60,0.14) -- (1.02,0.17) -- (1.48,0.01)
+        -- (1.92,0.13) -- (2.35,0.02) -- (2.75,0.08) -- (2.75,-0.75) -- cycle;
+      \draw[thick]
+        (-2.75,0.02) -- (-2.3,0.15) -- (-1.90,0.00) -- (-1.45,0.17) -- (-1.05,0.01)
+        -- (-0.62,0.15) -- (-0.20,0.18) -- (0.20,0.00) -- (0.60,0.14) -- (1.02,0.17) -- (1.48,0.01)
+        -- (1.92,0.13) -- (2.35,0.02) -- (2.75,0.08);
+      \draw[thick] (-2.75,-0.75) rectangle (2.75,0.02);
+
+      \draw[dashed,accentred,thick] (-2.65,0.12) -- (2.65,0.12);
+      \node[font=\fontsize{6.4pt}{7.5pt}\selectfont,accentred] at (0,-0.22) {凸部のトップを選択的に除去 $\rightarrow$ 平坦鏡面化};
+      \node[font=\scriptsize] at (0,-0.56) {加工物};
+    \end{tikzpicture}
+    \subcaption{\textbf{研磨パッド}と\textbf{遊離砥粒}による平坦化機構}
+  \end{subfigure}
+  \hfill
+  \begin{subfigure}[b]{0.48\textwidth}
+    \centering
+    \begin{tikzpicture}[scale=0.80,>=Stealth]
+      \draw[thick,fill=toolsteel] (-0.30,0.68) rectangle (0.30,1.28);
+      \draw[thick,fill=padbeige] (-0.40,0.46) rectangle (0.40,0.68);
+      \draw[<-,thin,black!75] (0.44,0.60) -- (0.86,0.68) node[right,font=\scriptsize] {小径\textbf{研磨パッド}};
+      \draw[->,thick,accentred] (0,1.60) -- (0,1.32) node[midway,right,font=\scriptsize] {$P$};
+
+      \draw[->,very thick,mainblue] (-1.38,1.02) -- (-0.42,1.02);
+      \draw[->,very thick,mainblue] (0.42,1.02) -- (1.38,1.02);
+      \node[left,font=\scriptsize,mainblue,align=center] at (-1.42,1.02) {送り速度制御\\(\textbf{滞留時間制御})};
+
+      \draw[dashed,black!65] (-2.2,0.34) -- (2.2,0.34) node[right,font=\scriptsize] {基準面};
+
+      \fill[subblue,domain=-2.05:2.05,samples=50]
+        plot (\x,{0.15 - 0.15*cos(120*\x) - 0.04*\x*\x})
+        -- plot[domain=2.05:-2.05] (\x,{-0.50 + 0.14*\x*\x - 0.015*\x*\x*\x*\x}) -- cycle;
+      \draw[thick,black!75,domain=-2.05:2.05,samples=50] plot (\x,{0.15 - 0.15*cos(120*\x) - 0.04*\x*\x});
+      \draw[very thick,accentred,domain=-2.05:2.05,samples=50] plot (\x,{-0.50 + 0.14*\x*\x - 0.015*\x*\x*\x*\x});
+
+      \draw[<->,thin,mainblue] (0,-0.48) -- (0,-0.01);
+      \draw[<-,thin,mainblue] (0.04,-0.25) -- (1.15,-0.25) node[right,font=\scriptsize,fill=white,inner sep=0.8pt] {加工代 $(Z_2 - Z_1)$};
+
+      \node[left,font=\scriptsize] at (-2.10,0.02) {$Z_1$ (前加工面)};
+      \node[below,font=\scriptsize,accentred] at (0,-0.58) {$Z_2$ (目標とする\textbf{非球面形状})};
+    \end{tikzpicture}
+    \subcaption{小径工具の\textbf{滞留時間制御}による\textbf{非球面形状}加工}
+  \end{subfigure}
+  \caption{研磨加工の除去モデルおよび\textbf{滞留時間制御}による\textbf{非球面形状}創成}
+  \label{fig:polishing}
+\end{figure}
+
+従来の大径定盤研磨では平面や球面しか加工できないが、小径の\textbf{研磨パッド}を用い、前加工面 $Z_1$ と目標の\textbf{非球面形状} $Z_2$ との偏差（加工代 $Z_2 - Z_1$）に応じて各座標の工具送り速度を増減させる\textbf{滞留時間制御}（多く削る箇所は遅く送り滞留時間を長くするNC制御）を行うことで、高精度な\textbf{非球面形状}の創成・修正が可能となる（図\ref{fig:polishing}(b)）。
+
+\subhead{研磨後の表面粗さ}
+研磨後の表面粗さは機械加工法の中で最も小さく優れており、ガラス光学素子やシリコンウエハ、金属ミラー等において算術平均粗さ $R_a$ で数$\,\mathrm{nm}$〜サブナノメートル（$0.1\sim\text{数}\,\mathrm{nm}$）、最大高さ $R_{\max}$（PV値）でも数$\,\mathrm{nm}$〜$0.5\,\mathrm{nm}$ オーダに達する。可視光波長より2桁以上小さいため、レイリー散乱等の光散乱損失が極小化された理想的な鏡面が得られる。
+
+% ------------------------------------------------------------
+% 課題 6
+% ------------------------------------------------------------
+\problemsection{6}{切削加工・研削加工・研磨加工の特徴と表面粗さの比較}
+
+機械的除去加工である\textbf{切削}、\textbf{研削}、\textbf{研磨}は、この順に1刃（1砥粒）あたりの除去単位が微小化するため、\textbf{表面粗さ}は向上する（小さくなる）反面、\textbf{加工速度}は低下するトレードオフの関係にある。表\ref{tab:machining_comparison} に各加工法の特徴をまとめる。
+
+\begin{table}[H]
+  \centering
+  \caption{\textbf{切削}加工・\textbf{研削}加工・\textbf{研磨}加工の特徴、\textbf{加工速度}および\textbf{表面粗さ}の比較}
+  \label{tab:machining_comparison}
+  \renewcommand{\arraystretch}{1.24}
+  \footnotesize
+  \begin{tabularx}{\textwidth}{>{\bfseries\raggedright\arraybackslash}p{24mm} | >{\raggedright\arraybackslash}X | >{\raggedright\arraybackslash}X | >{\raggedright\arraybackslash}X}
+    \toprule
+    \multicolumn{1}{c|}{\textbf{比較項目}} & \multicolumn{1}{c|}{\textbf{\textbf{切削}（切削加工）}} & \multicolumn{1}{c|}{\textbf{\textbf{研削}（研削加工）}} & \multicolumn{1}{c}{\textbf{\textbf{研磨}（研磨加工）}} \\
+    \midrule
+    工具・砥粒形態 &
+    定形の幾何学的切れ刃をもつ工具（バイト、フライス、ドリル等） &
+    固定剤（バインダ）で固定砥粒を結合した砥石 &
+    軟質な研磨パッドとスラリー中に分散した遊離砥粒 \\
+    \hline
+    加工原理と\newline 除去機構 &
+    切れ刃によるせん断変形を伴う除去と運動軌跡による形状創成 &
+    高速回転する多数の微小切れ刃による微小切削（自生作用で維持） &
+    凸部トップの選択的微小除去・メカノケミカル作用（プレストン則） \\
+    \hline
+    \textbf{加工速度}\newline （生産能率） &
+    \textbf{高い（速い）}\newline 切込み・送りを大きくとれ、大量除去や高能率な形状創成に最適 &
+    \textbf{中程度}\newline 微小除去の集積のため\textbf{切削}より遅いが、\textbf{研磨}より大幅に速い &
+    \textbf{低い（極めて遅い）}\newline 原子〜$\mathrm{nm}$単位の微小除去のため最も長時間を要する \\
+    \hline
+    \textbf{表面粗さ}\newline （仕上がり面） &
+    一般：$R_a \approx 0.8\sim 12.5\,\mu\mathrm{m}$\newline $R_{\max} \approx 3\sim 100\,\mu\mathrm{m}$\newline ※単結晶ダイヤモンド鏡面切削では数$\,\mathrm{nm}\ R_a$、数十$\,\mathrm{nm}\ R_{\max}$未満 &
+    一般〜精密：\newline $R_a \approx 0.05\sim 1.6\,\mu\mathrm{m}$\newline $R_{\max} \approx 0.2\sim 6\,\mu\mathrm{m}$\newline （精密研削では $0.4\,\mu\mathrm{m}$ 以下） &
+    一般〜超精密：\newline $R_a \le 0.1\,\mu\mathrm{m}$ 〜 数$\,\mathrm{nm}$・サブ$\,\mathrm{nm}$\newline $R_{\max} \approx$ 数$\,\mathrm{nm}$〜$0.5\,\mathrm{nm}$\newline （全加工法中で最良の鏡面） \\
+    \hline
+    形状自由度と\newline 加工変質層 &
+    3次元複雑形状・穴・溝の自由度が極めて高い（加工変質層は大） &
+    寸法・形状精度に優れる（過大負荷時の研削焼けに注意） &
+    平面・球面が基本だが小径パッドの滞留時間制御で非球面も可（変質層極小） \\
+    \hline
+    対象材料と\newline 代表的な用途 &
+    一般金属・樹脂部品全般（軟質非鉄金属は鏡面切削で光学部品へ） &
+    焼入れ鋼、超硬合金、セラミックス等の高硬度材の精密仕上げ &
+    ガラスレンズ、シリコンウエハ、光学ミラー等の最終鏡面仕上げ \\
+    \bottomrule
+  \end{tabularx}
+\end{table}
+
+\vspace{2pt}
+\noindent
+実際の製造工程では、\textbf{加工速度}が高い\textbf{切削}で粗〜中仕上げを行い、高硬度材や高い寸法精度を要する箇所に\textbf{研削}を用い、最終的にナノオーダの\textbf{表面粗さ}が求められる光学面等に\textbf{研磨}を施す段階的プロセスが組まれる（なお軟質非鉄金属では単結晶ダイヤモンド鏡面切削により高\textbf{加工速度}と鏡面\textbf{表面粗さ}の両立・工程集約が可能である）。
+
+\end{document}

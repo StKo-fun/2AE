@@ -231,6 +231,42 @@ export const SUBJECTS = [
       { term: 'アルゴリズム', desc: 'ある問題を解決するための計算手順や処理の流れを体系化したもの。' },
     ],
   },
+  {
+    id: 'information-theory',
+    code: '08',
+    name: '情報理論',
+    enName: 'INFORMATION THEORY',
+    accent: '#f9a8d4',
+    iconSvg: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.35" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="7" height="14" rx="1.5"/><path d="M14 7h7M14 12h7M14 17h5"/><path d="M6.5 9v6"/></svg>`,
+    shortDesc: '情報量・エントロピー・情報源符号化（ハフマン符号等）・通信路容量と誤り訂正符号の基礎を整理します。',
+    overview:
+      'シャノンの情報理論を出発点に、自己情報量・エントロピー・相互情報量の定義から、クラフトの不等式やハフマン符号などの情報源符号化、通信路容量と誤り訂正符号の基礎までを体系的にまとめるページです。',
+    lectures: [
+      {
+        number: '第1回',
+        category: 'explanation',
+        categoryLabel: '本編解説',
+        title: '自己情報量とエントロピー（平均情報量）の基礎',
+        summary: '事象の生起確率から情報量を定義し、情報源の不確かさを表すエントロピーの性質を整理します。',
+        supplement:
+          '対数の底に 2 を用いるビット（bit）単位の扱いと、条件付きエントロピー・結合エントロピー・相互情報量の関係を図式（ベン図）で直観的に理解するのがポイントです。',
+      },
+      {
+        number: '補足',
+        category: 'supplement',
+        categoryLabel: '発展・補足',
+        title: '情報源符号化と通信路符号化の考え方',
+        summary: 'データ圧縮（ハフマン符号・シャノン-ファノ符号）と雑音下での信頼性向上（通信路容量・誤り訂正）の違いを補足します。',
+        supplement:
+          '平均符号長の下限を与えるシャノンの情報源符号化定理と、誤り確率を任意に小さくできる通信路符号化定理の対比を押さえておくと全体像がつかめます。',
+      },
+    ],
+    glossary: [
+      { term: 'エントロピー H(X)', desc: '情報源が出力する記号1個あたりの平均情報量。確率分布が一様なときに最大となる。' },
+      { term: '相互情報量 I(X; Y)', desc: '一方の確率変数 Y を観測することで得られる、もう一方 X に関する情報量。通信路容量の定義に用いる。' },
+      { term: 'ハフマン符号', desc: '出現確率の高い記号に短い符号語を割り当てることで平均符号長を最小化する代表的な最適接頭符号。' },
+    ],
+  },
 ];
 
 export function getSubjectById(id) {
