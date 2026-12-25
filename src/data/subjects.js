@@ -5,6 +5,7 @@ import { COMPUTER_SYSTEM_1_CONTENT } from './computerSystem1Content.js';
 import { PROGRAMMING_PRACTICE_2_CONTENT } from './programmingPractice2Content.js';
 import { INFORMATION_THEORY_CONTENT } from './informationTheoryContent.js';
 import { ELECTRICAL_STATISTICS_CONTENT } from './electricalStatisticsContent.js';
+import { CIRCUITS_2_CONTENT } from './circuits2Content.js';
 
 export const SUBJECTS = [
   {
@@ -69,34 +70,26 @@ export const SUBJECTS = [
     name: '電気回路2',
     enName: 'ELECTRIC CIRCUITS 2',
     accent: '#a5f3fc',
+    statusBadge: '5〜8章 各大問1題対応＋確認テスト1〜14',
     iconSvg: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.35" stroke-linecap="round" stroke-linejoin="round"><path d="M2 12h3l2-5 3 10 3-10 2 5h7"/><circle cx="19" cy="12" r="2"/></svg>`,
-    shortDesc: '直流・交流回路の解析手法、フェーザ表示、過渡現象の解き方をステップ別に解説します。',
+    shortDesc: '試験形式「5〜8章 各大問1題」に完全対応！磁気結合・2端子対行列・周波数特性/1階過渡・ラプラス/s領域RLCを授業ノート全28P＆確認テスト1〜14で攻略。',
     overview:
-      'オームの法則・キルヒホッフの法則を出発点に、テブナンの定理、複素数を用いた交流回路計算、RLC回路の過渡応答や周波数特性までを体系的に補足します。',
-    lectures: [
-      {
-        number: '第1回',
-        category: 'explanation',
-        categoryLabel: '本編解説',
-        title: 'キルヒホッフの法則と回路方程式',
-        summary: '節点電流則（KCL）と閉路電圧則（KVL）の立て方のコツを整理します。',
-        supplement:
-          '複雑な回路でも迷わず立式できるように、基準節点の選び方やループ電流法の使い分けを具体例つきでまとめていきます。',
-      },
-      {
-        number: '補足',
-        category: 'supplement',
-        categoryLabel: '発展・補足',
-        title: '交流回路とフェーザ表示のメリット',
-        summary: '三角関数の微分・積分を複素数の四則演算に置き換える考え方を補足します。',
-        supplement:
-          'インダクタ（jωL）とキャパシタ（1/jωC）の位相の進み・遅れを複素平面上で視覚化すると、インピーダンス計算がスムーズになります。',
-      },
-    ],
+      '手書き授業ノート（全28ページ）と採点済み確認テスト1〜14（全32ページ）を統合した期末試験対策ページです。ノートP.27の予告「5章〜8章の各章から大問1つ（計4題）」に直結する磁気結合・理想変圧器・2端子対回路（Z/Y/F/h）・周波数特性/1階過渡・ラプラス変換/s領域RLCを、図解ドリル5問・厳選12題・4択24問で仕上げます。',
+    richContent: CIRCUITS_2_CONTENT,
+    lectures: [],
     glossary: [
-      { term: 'インピーダンス Z', desc: '交流回路における電流の流れにくさを複素数で表した量。' },
-      { term: 'フェーザ表示', desc: '正弦波交流の振幅と位相を複素ベクトルとして表現する手法。' },
-      { term: '共振周波数', desc: '誘導性リアクタンスと容量性リアクタンスが打ち消し合う周波数。' },
+      { term: 'ドット規則（和動・差動結合）', desc: '2電流が両ドットに同時流入/流出なら +jωM（和動）、一方流入・他方流出なら -jωM（差動）。結合係数は k = M/√(L₁L₂)。' },
+      { term: '理想変圧器のインピーダンス変換', desc: '巻数比 1:n で V₂ = nV₁, I₁ = nI₂。2次側負荷 Z_L は1次側から Z_in = Z_L / n² に見える。' },
+      { term: '2端子対行列（Z・Y・F・h）', desc: 'Zは直列和、Yは並列和、Fは縦続積、hはトランジスタ解析。F行列のみ出力電流 I₂\' を流出向きで定義する。' },
+      { term: '相反条件と対称条件', desc: '受動相反回路では Z₁₂=Z₂₁, Y₁₂=Y₂₁, AD-BC=1, h₁₂=-h₂₁ が成立。対称回路ではさらに Z₁₁=Z₂₂, A=D が成り立つ。' },
+      { term: 'カットオフ周波数 f_c = 1/(2πCR)', desc: 'RCフィルタの利得が最大値の 1/√2（-3 dB、電力半分）になる周波数。LPFで位相 -45°、HPFで +45°。' },
+      { term: '初期値の連続性（i_L と v_C）', desc: 'エネルギー連続性より t=-0→+0 で i_L と v_C は連続。直流定常（t=-0）では L 短絡・C 開放として初期値を求める。' },
+      { term: '時定数 τ（RC と L/R）', desc: '1階過渡応答 y(t) = y_∞ + (y_0 - y_∞)e^(-t/τ) の収束速度。t = τ で変化量の 63.2% に達する（放電は 36.8%）。' },
+      { term: '周期方形波のラプラス変換', desc: '1周期分 E_0(s) を 1 - e^(-Ts) で割る。半周期 T/2 オンの方形波は因数分解約分で E / {s(1 + e^(-Ts/2))}。' },
+      { term: 's領域等価回路（初期値電源）', desc: 'V_L(s) = sLI(s) - Li_L(0)（逆向き電圧源）、V_C(s) = (1/sC)I(s) + v_C(0)/s（同向き電圧源）。' },
+      { term: 'RLC直列回路の3応答モード', desc: '判別式 (R/2L)² - 1/(LC) が正なら過制動、0（R=2√(L/C)）なら臨界制動 te^(-αt)、負なら減衰振動 e^(-αt)sin(ω_d t)。' },
+      { term: 'LC無損失振動', desc: '初期電圧 E の C と L の直列閉回路は角周波数 ω₀ = 1/√(LC)、最大電流 E√(C/L) で正弦振動する。' },
+      { term: '交流回路の無過渡条件', desc: '投入位相が定常電流の位相と一致し、t=0 の定常値が初期値に一致するとき、指数減衰する過渡項の係数が0になる。' },
     ],
   },
   {
